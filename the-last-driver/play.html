@@ -142,6 +142,7 @@ body.inmenu #controls, body.inmenu #info, body.inmenu .round, body.inmenu #lifeb
   gap: clamp(10px, 2.2vh, 20px); padding: calc(var(--top) + 64px) 16px calc(18px + env(safe-area-inset-bottom, 0px)); /* +64: o logo nao sobe atras do botao "?" (top: --top+6, 50 px) */
   background: linear-gradient(180deg, #0000 0%, #0000 35%, #140d0acc 100%); }
 #nuiLogo { width: min(84vw, 470px, 52vh); height: auto; aspect-ratio: 512 / 308; filter: drop-shadow(0 6px 0 #000a) drop-shadow(0 0 18px #000c); flex: none; }
+#nuiMenu > #nuiLogo { margin-bottom: auto; } #nuiMenu > .nbtns { margin-bottom: auto; }   /* 2026-11-28 (dito por ele): logo no alto; o espaco livre fica entre logo e botoes e embaixo */
 .nchips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .nchip { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 10px; border-radius: 23px; background: var(--panel); border: 4px solid #ffffffd0; box-shadow: 0 5px 0 #000a; }
 .nchip small { font: 700 16px/1 var(--nf); text-transform: uppercase; letter-spacing: .06em; color: #ffe9a8; }
