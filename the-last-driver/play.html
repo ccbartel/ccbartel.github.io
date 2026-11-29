@@ -436,6 +436,27 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 @media (prefers-reduced-motion: reduce) { #nui .nround.nhint { animation: nhintg .45s ease-in-out 2; } }
 /* tutorial de controles (2026-11-22): mao mostra cada controle e espera a pessoa fazer */
 #nuiTut { position: absolute; inset: 0; pointer-events: none; z-index: 6; --s: var(--kb, 1); }
+/* 2026-11-29 (pedido dele: pulos e municao escondidos nas capsulas de cima): 3 PROTOTIPOS para ele escolher (tecla H ou botao em Testes).
+   1 = preso no carro (embaixo dele) | 2 = cantos de baixo | 3 = pente ao lado da arma + setas embaixo do para-choque */
+#hudx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+#hudx[hidden] { display: none; }
+body.hudx-on:not(.setas) #nuiHud .nctl.r { visibility: hidden; }
+#hudx .hx { position: absolute; display: flex; align-items: center; gap: 4px; filter: drop-shadow(0 2px 0 #000c) drop-shadow(0 0 4px #000a); transition: opacity .2s; }
+#hudx .hx.zero { opacity: .45; }
+#hudx .hx.pop { animation: hxPop .35s ease-out; } @keyframes hxPop { 40% { scale: 1.3; } }
+#hudx .hx.hit { animation: hxHit .3s ease-out; } @keyframes hxHit { 30% { translate: 0 -4px; } }
+#hudx .hb { width: 18px; height: 42px; flex: none; } #hudx .ha { width: 30px; height: 36px; flex: none; color: #ffd84d; }
+#hudx .hn { font: 700 30px/1 var(--nf); color: #fff; -webkit-text-stroke: 5px #1d1714; paint-order: stroke fill; margin-left: 2px; }
+#hudx .hic { width: 34px; height: 26px; color: #fff; flex: none; }
+#hudx .flyj { position: absolute; width: 30px; height: 36px; animation: hxFlyJ .8s cubic-bezier(.2,.9,.3,1) forwards; } #hudx .flyj svg { width: 100%; height: 100%; }
+@keyframes hxFlyJ { 0% { scale: 1; opacity: 1; } 25% { scale: 1.5; } 60% { opacity: 1; } 100% { translate: 0 -140px; scale: 1.1; opacity: 0; } }
+#hudx .fly { position: absolute; width: 18px; height: 42px; animation: hxFly .6s ease-out forwards; } @keyframes hxFly { to { translate: 0 -46px; rotate: 50deg; opacity: 0; } }
+/* 2: cantos de baixo, grande */
+#hudx.m2 .hx { gap: 8px; } #hudx.m2 .hic { width: 64px; height: 48px; } #hudx.m2 .hn { font-size: 46px; -webkit-text-stroke: 8px #1d1714; }
+#hudx.m2 .gA .hic { width: 30px; height: 56px; }
+/* 3: pente vertical ao lado da arma */
+#hudx.m3 .gA { flex-direction: column-reverse; gap: 1px; } #hudx.m3 .gA .hb { width: 40px; height: 17px; }
+
 #nuiTut .tarw, #nuiTut .trip { display: none; position: absolute; pointer-events: none; }
 #nuiTut.g1 .thand { animation: ntutu 1.3s ease-in-out infinite; }
 #nuiTut.g1 .tarw { display: block; width: 110px; height: 110px; margin: -55px 0 0 -55px; scale: var(--s); color: #ffd84d; filter: drop-shadow(0 0 3px #000) drop-shadow(0 5px 0 #000a); animation: ntuta 1.3s ease-in-out infinite; }
@@ -453,6 +474,17 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 #nuiTut.touch .tstk, #nuiTut.touch .thand, #nuiTut.ok .tstk, #nuiTut.ok .thand { display: none; }
 #nuiTut.pcm .thand, #nuiTut.pcm .tstk { display: none !important; }
 #nuiTut .tlbl.big { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 22px; }
+#nuiTut .tlbl.hero { transform: translate(-50%, -50%); gap: 18px; padding: 22px 30px; border-radius: 30px; border-width: 5px; background: #1d1714f0; animation: ntHero .8s ease-in-out infinite; }
+#nuiTut .tlbl.hero::after { content: ''; position: absolute; inset: -6px; border-radius: 34px; border: 6px solid #ffd84d; animation: ntRing .8s ease-out infinite; pointer-events: none; }
+#nuiTut .tlbl.hero .nkc { min-width: 104px; height: 104px; font-size: 64px; border-radius: 18px; animation: nkcb .8s ease-in-out infinite; }
+@keyframes ntHero { 0%, 100% { scale: 1; } 50% { scale: 1.12; } }
+@keyframes ntRing { 0% { scale: 1; opacity: .9; } 100% { scale: 1.35; opacity: 0; } }
+#nuiTut.g1 .thand, #nuiTut.g2 .thand { width: 120px; }
+#nuiTut.g1 .tarw { width: 150px !important; height: 150px !important; margin: -75px 0 0 -75px !important; }
+#nuiTut.g2 .trip { width: 170px !important; height: 170px !important; margin: -85px 0 0 -85px !important; border-width: 14px !important; }
+#nuiTut.g1::before, #nuiTut.g2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #0000 0 22%, #0007 70%); animation: ntDim .8s ease-in-out infinite alternate; }
+@keyframes ntDim { from { opacity: .7; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #nuiTut .tlbl.hero, #nuiTut .tlbl.hero::after, #nuiTut .tlbl.hero .nkc { animation: none !important; } }
 #nuiTut .tlbl.big .nms { width: 52px; height: 68px; } #nuiTut .tlbl.big .narr { width: 58px; height: 30px; flex: none; } #nuiTut .tlbl.big small { font: 700 20px/1 var(--nf); opacity: .8; }
 .nms.mv { animation: ngs 1.6s ease-in-out infinite; } .nms.l path[fill], .nms.r path[fill] { animation: nmsb .9s ease-in-out infinite; }
 @keyframes nmsb { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
@@ -652,6 +684,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
       <button class="nround act" id="nuiJump" data-ia="jump" aria-label="Pular"><svg viewBox="0 0 32 24" aria-hidden="true"><path fill="none" stroke="#ffd84d" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 3" d="M3 20C7 6 23 2 28 9"/><path fill="#ffd84d" d="m28 4 2.6 6.8-7 .3z"/><path fill="currentColor" d="M9 13.5 11 10h7l3 3.5h2.2c.6 0 1 .4 1 1V17h-1.6a2.2 2.2 0 0 0-4.3 0h-5.6a2.2 2.2 0 0 0-4.3 0H6.2v-2.5c0-.6.4-1 1-1z"/><circle cx="10.3" cy="17.4" r="1.6" fill="currentColor"/><circle cx="20.3" cy="17.4" r="1.6" fill="currentColor"/></svg><em id="nuiNJump">0</em><span class="nhk nkb" aria-hidden="true">S</span><span class="nhk ntouch" aria-hidden="true"><svg viewBox="0 0 16 20"><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M8 18V4M3.5 8.5 8 4l4.5 4.5"/></svg></span></button>
       <button class="nround act" id="nuiGun" data-ia="gun" aria-label="Atirar"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M4 9a2 2 0 0 1 4 0v11H4z"/><path d="M10 7a2 2 0 0 1 4 0v13h-4z"/><path d="M16 9a2 2 0 0 1 4 0v11h-4z"/></g><g fill="#ffd84d"><rect x="4" y="15" width="4" height="1.6"/><rect x="10" y="15" width="4" height="1.6"/><rect x="16" y="15" width="4" height="1.6"/></g></svg><em id="nuiNGun">0</em><span class="nhk nkb" aria-hidden="true">A</span><span class="nhk ntouch" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2" fill="#fff"/><circle cx="10" cy="10" r="7.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/></svg></span></button>
     </div>
+    <div id="hudx" hidden aria-hidden="true"></div>
     <div id="nuiTut" hidden aria-hidden="true"><div class="tstk"><i></i></div><i class="tarw"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 12h5v3h8v-3h5zM8 17h8v2H8zm0 3h8v1.5H8z"/></svg></i><i class="trip"></i><img class="thand" src="p/mao.png" alt=""><b class="tlbl"></b></div>
   </section>
   <div id="nuiLoadArt" class="nloadart" hidden aria-hidden="true"></div>
@@ -802,6 +835,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <button id="bDrive" aria-pressed="true">Dirigir</button>
         <button id="bNew">Nova rua</button>
         <button id="bMoney">+ $ 50.000</button>
+        <button id="bHudx">HUD pulos/balas: atual</button>
         <button id="bReset">Zerar save</button>
       </div>
       <button class="go" id="tPlay">Play</button>
@@ -816,6 +850,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=ca26295a"></script>
+<script type="module" src="game.js?v=e2e6513c"></script>
 
 </body></html>
