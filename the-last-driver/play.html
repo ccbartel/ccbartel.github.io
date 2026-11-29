@@ -33,7 +33,7 @@
 html, body { height: 100%; }
 [hidden] { display: none !important; }
 #info, #controls, #menu, #dist, #coinbox, #lifebox, #bJumpR, #bGunR, #popup, #hit, #toast { display: none !important; }
-body.lv-scene > :not(#stage):not(#loading):not(script):not(#nui):not(#menu) { display: none !important; }
+body.lv-scene > :not(#stage):not(#loading):not(script):not(#nui):not(#menu):not(#anotaBox):not(#anotaBadge):not(#testToast) { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-label); overflow: hidden; }
 #stage { position: fixed; inset: 0; }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; }
@@ -249,6 +249,8 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 #loading { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 70px 20px 30px;
   background: radial-gradient(120% 80% at 50% 40%, #4a1d0c 0%, #2a120a 55%, #140d0a 100%); font-family: "Oswald", "Arial Narrow", Impact, sans-serif; color: #fff; z-index: 8; }
 #loading[hidden] { display: none !important; }
+/* 2026-11-28 (pedido dele): menu sem a rua 3D - fundo = ilustracao da capa (ja baixada pelo loading) */
+#titleBg { display: none; } body.lv-title2d #titleBg { display: block; position: fixed; inset: 0; z-index: 0; } body.lv-title2d #titleBg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0006 0%, #0003 40%, #000a 100%); } body.lv-title2d #stage canvas { visibility: hidden; }
 #loading img { width: min(84vw, 460px, 50vh); height: auto; aspect-ratio: 512 / 308; filter: drop-shadow(0 6px 0 #000a); }
 /* v3: ilustracao nova (carro no centro, terco de baixo = asfalto escuro com a barra e a dica); logo pequeno no alto, fora do carro */
 #loading, .nloadart { background: #0d0b0a url(p/gui/loading_paisagem.webp) center / cover no-repeat; }
@@ -592,7 +594,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
 }
 </style>
 
-<div id="stage"></div>
+<div id="stage"><div id="titleBg" class="nloadart"></div></div>
 <div id="loading"><img src="p/tex/3399cf1cc1f6c4304b9a012854043c56.webp" alt="The Last Driver"><div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="nuiLBar"></i></div><div class="lpct" id="nuiLPct">0%</div><p class="ltip" id="nuiLTip"></p><div id="err"></div></div>
 <div id="vinheta" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 48%, transparent 58%, rgba(12,8,5,.42) 100%)"></div>
 <div id="nui">
@@ -813,6 +815,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=9c823f82"></script>
+<script type="module" src="game.js?v=e68925bb"></script>
 
 </body></html>
