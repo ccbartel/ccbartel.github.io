@@ -257,7 +257,7 @@
       dlg.addEventListener("close", function () { if (!nameMode) return; var c = nameCb; nameMode = false; nameCb = null; dlg.classList.remove("nmode"); if (c) c(false); }); /* Esc ou toque fora na janela do apelido = cancelar */
     }
     initLike();
-    if (S() && S().event) { S().game(GAME); S().event(GAME, "open"); }
+    if (S() && S().event) { S().game(GAME); S().event(GAME, "open", window.BB_GAME ? {mode: "page-" + window.BB_GAME} : undefined); } /* Bumpets: cada pagina/modo abre com o proprio nome (painel de numeros separa os modos) */
     document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-share]") : null; if (b && S() && S().event) S().event(GAME, "share"); }, true);
     window.addEventListener("bg-play", hideCta);
     // o aviso so vale na tela de resultado: qualquer botao do jogo (Jogar de novo, menu...) o esconde; compartilhar e ranking nao
