@@ -7,7 +7,17 @@
   body:not(.setas) #nuiHud .nnotes { top: calc(var(--top) + 208px * var(--k, 1)) !important; }   /* 2026-11-28: avisos (ABATE DUPLO etc.) abaixo das pilulas de municao, que agora ficam no canto de cima */
   #nuiHud .nhaz { left: calc(50% + 46px * var(--k, 1)) !important; translate: -50% 0; top: calc(var(--top) + 110px * var(--k, 1)) !important; transform-origin: center; }   /* 2026-11-28: aviso de perigo centralizado abaixo da vida (ao lado saia da tela) */
 }
-</style><style>#nuiHelpB{display:none!important}</style></head><body>
+</style><script>/* 2026-12-01 (pedido dele: no PC em 16:9 / monitor 4K a interface ficava pequena): tela DEITADA = a pagina inteira cresce pela altura
+   (referencia 720 px de altura, que ele aprovou); em pe fica como esta. As medidas vw/vh do CSS sao divididas pelo mesmo zoom (senao cresceriam 2x). ?uiz=1 desliga. */
+(function () {
+  var off = /[?&]uiz=1(?:&|$)/.test(location.search);
+  function z() { if (off) return 1; var w = innerWidth, h = innerHeight; return w >= h ? Math.max(1, Math.min(3, h / 720)) : 1; }
+  function aplica() { var k = z(); document.documentElement.style.zoom = k === 1 ? '' : String(k); document.documentElement.style.setProperty('--uiz', String(k)); window.UIZ = k; }
+  function css() { var ss = document.querySelectorAll('style'); for (var i = 0; i < ss.length; i++) { var st = ss[i]; if (st.dataset.uiz && st.textContent.length === +st.dataset.uiz) continue; st.textContent = st.textContent.replace(/(-?\d*\.?\d+)(vw|vh|vmin|vmax|dvh|svh|lvh)\b(?!\/var\(--uiz)/g, 'calc($1$2/var(--uiz,1))'); st.dataset.uiz = String(st.textContent.length); } }
+  css(); aplica(); addEventListener('resize', aplica); document.addEventListener('DOMContentLoaded', css);   // estilos que chegam aos pedacos: refaz no fim
+  new MutationObserver(css).observe(document.documentElement, { childList: true, subtree: true });
+})();</script>
+<style>#nuiHelpB{display:none!important}</style></head><body>
 <title>The Last Driver</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/icon.png">
@@ -285,6 +295,13 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 /* paineis em tela cheia (pausa, fim, como jogar) */
 .nfull { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: calc(var(--top) + 8px) 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: #000b; pointer-events: auto; overflow-y: auto; }
 .nfull .npanel { max-height: 100%; overflow-y: auto; margin: auto; }
+#nui .noff { display: none; } #nui [aria-pressed="false"] .noff { display: inline; } #nui .nrow.nsnd .nbtn.sm svg { display: block; } #nui .bMus[aria-pressed], #nui .bFx[aria-pressed] { background: var(--panel); color: #fff; } #nui .bMus[aria-pressed="false"], #nui .bFx[aria-pressed="false"] { opacity: .6; }
+/* 2026-12-01 (pedido dele): fim da 1a partida = so a Garagem (aprender o fluxo: comprar a 1a blindagem) */
+#nui .nfg { display: none; } #nuiEnd.nforce .nfg { display: block; }
+#nuiEnd.nforce #nuiAgain, #nuiEnd.nforce #nuiEMenu, #nuiEnd.nforce #nuiShare, #nuiEnd.nforce #nuiERank { display: none !important; }
+#nuiEnd.ntut #nuiEGarage, #nuiEnd.ntut #nuiEMenu { display: none !important; }
+#nuiEnd.nforce #nuiEGarage { height: 66px; animation: npulse .8s ease-in-out infinite alternate; } #nuiEnd.nforce #nuiEGarage b { font-size: 30px; }
+.nforceT { margin: 0; text-align: center; font: 700 22px/1.1 var(--nf); color: #ffd84d; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 2px 0 #000; }
 .nrow { display: flex; gap: 10px; } .nrow > * { flex: 1; min-width: 0; }
 .nbtn.sm { height: 56px; padding: 0 14px; gap: 10px; justify-content: center; } .nbtn.sm b { font-size: 24px; } .nbtn.sm svg { width: 28px; height: 28px; }
 .nsub { margin: 2px 0 0; text-align: center; font: 700 16px/1 var(--nf); text-transform: uppercase; letter-spacing: .08em; color: #ffe9a8; }
@@ -376,6 +393,11 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 #nui button:focus { outline: none; } #nui button:focus-visible { outline: 3px solid #ffffffa0; outline-offset: 3px; }
 /* fim: contorno so no texto (12 px fundia as letras numa caixa) */
 .nend .why { letter-spacing: .03em; } .nend .why .s { -webkit-text-stroke: 7px #2a1306; }
+/* 2026-12-02 (dito por ele): 'Tutorial concluido!' saia da janela -> titulo longo quebra em 2 linhas e fica menor */
+.nend .why.long { white-space: normal; text-align: center; font-size: clamp(36px, 6.5vh, 50px); line-height: 1.02; max-width: 100%; }
+/* 'Novo recorde!' parecia botao (fundo amarelo igual ao da garagem): vira so um aviso - texto dourado com estrela, sem caixa */
+.nbest.new { color: #ffd84d; background: none; border: 0; animation: none; height: auto; padding: 0; font-size: 24px; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 2px 0 #000, 0 0 10px #f7b60c88; }
+.nbest.new svg path { fill: #ffd84d; } .nbest.new svg { filter: drop-shadow(0 2px 0 #000); }
 .nend .nmlist li { min-height: 38px; padding: 4px 10px; font-size: 17px; } .nend .nmlist li i { width: 28px; height: 28px; }
 #nui .nfull .npanel { max-height: none; overflow: visible; }   /* cabe pela altura via zoom (nuiFit) */
 /* tela deitada: distancia e vida no canto superior esquerdo; faixa central da estrada livre */
@@ -590,7 +612,7 @@ body.nui-tests #menu { display: block !important; position: fixed; inset: 0; z-i
   #nuiGar .garr { width: 34px; height: 34px; } #nuiGar .garr svg { width: 18px; height: 18px; }
   #nuiGar .gtop { height: 40px; left: 10px; right: 10px; }
   #nuiGar .gtop .npause { width: 40px; height: 40px; border-width: 3px; } #nuiGar .gtop .npause svg { width: 18px; height: 18px; }
-  #nuiGar .gtop .nchip { height: 34px; border-width: 3px; box-shadow: 0 3px 0 #000a; } #nuiGar .gtop .nchip b { font-size: 18px; } #nuiGar .gtop .nchip small { font-size: 11px; } #nuiGar .gtop .nchip svg { width: 18px; height: 18px; }
+  #nuiGar .gtop .nchip { height: 35px; border-width: 3px; box-shadow: 0 3px 0 #000a; } #nuiGar .gtop .nchip b { font-size: 23px; } #nuiGar .gtop .nchip small { font-size: 13px; } #nuiGar .gtop .nchip svg { width: 23px; height: 23px; }   /* 2026-12-04 (dele: moedas pequenas demais): altura total igual ao botao voltar (35 + borda = 40), numero 18->23 */
   #nuiGar .gplay { height: clamp(44px, 7vh, 54px); border-radius: 15px; box-shadow: 0 0 0 3px #2a1306, 0 6px 0 3px #000a; } #nuiGar .gplay b { font-size: clamp(20px, 3.6vh, 28px); } #nuiGar .gplay svg { width: 26px; height: 26px; }
 }
 html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site (iframe): sem a faixa de 56 px no topo */
@@ -634,6 +656,8 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   <section id="nuiMenu" hidden>
     <p class="nnet" id="nuiNetMsg" hidden role="status"></p>
     <button class="npause" id="nuiHelpB" data-ia="howto" aria-label="Como jogar" style="position:absolute;left:auto;right:12px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v2h-2zm1-14a6 6 0 0 0-6 6h2a4 4 0 1 1 6.3 3.3c-1.4.9-2.3 2-2.3 3.7v.5h2V16c0-1 .5-1.6 1.4-2.2A6 6 0 0 0 12 3z"/></svg></button>
+    <button class="npause bMus nsndr" data-ia="music" aria-label="Música" aria-pressed="true" style="left:12px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V3z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <button class="npause bFx nsndr" data-ia="sfx" aria-label="Efeitos" aria-pressed="true" style="left:72px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
     <button class="npause" id="nuiRankB" aria-label="Ranking" hidden style="position:absolute;left:auto;right:max(16px, env(safe-area-inset-right, 0px));top:calc(var(--top) + 8px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3zm0 4H5v1a3 3 0 0 0 1.3 2.5A5 5 0 0 1 6 9zm12 0v2a5 5 0 0 1-.3 1.5A3 3 0 0 0 19 8V7z"/></svg></button>
     <img id="nuiLogo" src="p/tex/3399cf1cc1f6c4304b9a012854043c56.webp" alt="The Last Driver" draggable="false">
     <div class="nchips">
@@ -698,6 +722,10 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <button class="nbtn sm" id="nuiRetry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L7 5.5 12 10V6.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></svg><b data-i="retry">Recomeçar</b></button>
         <button class="nbtn sm" id="nuiQuit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg><b data-i="menu">Menu</b></button>
       </div>
+      <div class="nrow nsnd">
+        <button class="nbtn sm bMus" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V3z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b data-i="music">Música</b></button>
+        <button class="nbtn sm bFx" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b data-i="sfx">Efeitos</b></button>
+      </div>
       <p class="nsub"><span data-i="shop">Loja</span> · <span class="nmoney" id="nuiShopMoney"></span></p>
       <div class="nshop" id="nuiShop"></div>
       <p class="nmsg" id="nuiShopMsg" role="status"></p>
@@ -713,8 +741,9 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <button class="nbtn sm" id="nuiShare" data-ia="share" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><b id="nuiShareN">0</b></button>
         <button class="nbtn sm" id="nuiERank" aria-label="Ranking" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3zm0 4H5v1a3 3 0 0 0 1.3 2.5A5 5 0 0 1 6 9zm12 0v2a5 5 0 0 1-.3 1.5A3 3 0 0 0 19 8V7z"/></svg></button>
       </div>
+      <p class="nforceT" id="nuiEForce" hidden></p>
       <div class="nrow">
-        <button class="nbtn sm" id="nuiEGarage"><b data-i="garage">Garagem</b></button>
+        <button class="nbtn sm" id="nuiEGarage"><svg class="nfg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11a2 2 0 0 1 2 2v4h-2v2h-3v-2H8v2H5v-2H3v-4a2 2 0 0 1 2-2zm2.2 0h9.6l-1.1-3.3a1 1 0 0 0-.9-.7H9.2a1 1 0 0 0-.9.7zM6.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><b data-i="garage">Garagem</b></button>
         <button class="nbtn sm" id="nuiEMenu"><b data-i="menu">Menu</b></button>
       </div>
       <div class="nstats">
@@ -834,6 +863,9 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <button id="bOrbit" aria-pressed="false">Orbitar</button>
         <button id="bDrive" aria-pressed="true">Dirigir</button>
         <button id="bNew">Nova rua</button>
+        <button id="bGod" aria-pressed="false">Vida infinita: OFF</button>
+        <button id="bDinoPonte">Ponte do dinossauro</button>
+        <button id="bMeteoro">Meteoros</button>
         <button id="bMoney">+ $ 50.000</button>
         <button id="bHudx">HUD pulos/balas: atual</button>
         <button id="bReset">Zerar save</button>
@@ -850,6 +882,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=5e7eddcd"></script>
+<script type="module" src="game.js?v=9a6b68dc"></script>
 
 </body></html>
