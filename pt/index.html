@@ -359,16 +359,15 @@
   </section>
   <section class="more" aria-labelledby="more-t">
     <h2 class="sec-t more-t" id="more-t" data-i18n="more">Mais da Bartel Games</h2>
-  <article class="feat" aria-labelledby="kaze-t">
-    <div class="feat-art">
-      <img class="feat-bg" src="assets/kaze/library_hero.jpg" data-i18n-alt="kaze_alt" alt="Kaze, a purple rabbit with a red scarf, ready to jump" width="1920" height="620">
-      <img class="feat-logo" src="assets/kaze/logo.png" alt="Kaze and the Wild Masks" width="640" height="360">
+  <article class="kz" aria-labelledby="kaze-t">
+    <div class="kz-media">
+      <div class="kz-view"><video class="kz-v" muted loop playsinline preload="none" poster="assets/kaze/clip1.webp" src="assets/kaze/clip1.mp4"></video><img class="kz-i" alt="" width="960" height="540" hidden></div>
+      <div class="kz-strip"><button type="button" class="kz-th on" data-i="0" data-t="v" data-f="clip1" aria-label="1/10"><img src="assets/kaze/clip1.webp" alt="" width="120" height="68" loading="lazy"><span class=kz-pl aria-hidden=true>&#9654;</span></button><button type="button" class="kz-th" data-i="1" data-t="v" data-f="clip2" aria-label="2/10"><img src="assets/kaze/clip2.webp" alt="" width="120" height="68" loading="lazy"><span class=kz-pl aria-hidden=true>&#9654;</span></button><button type="button" class="kz-th" data-i="2" data-t="v" data-f="clip3" aria-label="3/10"><img src="assets/kaze/clip3.webp" alt="" width="120" height="68" loading="lazy"><span class=kz-pl aria-hidden=true>&#9654;</span></button><button type="button" class="kz-th" data-i="3" data-t="v" data-f="clip4" aria-label="4/10"><img src="assets/kaze/clip4.webp" alt="" width="120" height="68" loading="lazy"><span class=kz-pl aria-hidden=true>&#9654;</span></button><button type="button" class="kz-th" data-i="4" data-t="i" data-f="shot0" aria-label="5/10"><img src="assets/kaze/shot0.webp" alt="" width="120" height="68" loading="lazy"></button><button type="button" class="kz-th" data-i="5" data-t="i" data-f="shot3" aria-label="6/10"><img src="assets/kaze/shot3.webp" alt="" width="120" height="68" loading="lazy"></button><button type="button" class="kz-th" data-i="6" data-t="i" data-f="shot5" aria-label="7/10"><img src="assets/kaze/shot5.webp" alt="" width="120" height="68" loading="lazy"></button><button type="button" class="kz-th" data-i="7" data-t="i" data-f="shot7" aria-label="8/10"><img src="assets/kaze/shot7.webp" alt="" width="120" height="68" loading="lazy"></button><button type="button" class="kz-th" data-i="8" data-t="i" data-f="shot8" aria-label="9/10"><img src="assets/kaze/shot8.webp" alt="" width="120" height="68" loading="lazy"></button><button type="button" class="kz-th" data-i="9" data-t="i" data-f="shot10" aria-label="10/10"><img src="assets/kaze/shot10.webp" alt="" width="120" height="68" loading="lazy"></button></div>
     </div>
-    <div class="feat-info">
-      <div class="feat-txt">
-        <h2 id="kaze-t">Kaze and the Wild Masks</h2>
-        <p data-i18n="kaze_d">Um jogo de plataforma no estilo dos anos 90: corra, pule e use o poder das máscaras selvagens. Já disponível para PC e consoles.</p>
-      </div>
+    <div class="kz-info">
+      <img class="kz-logo" src="assets/kaze/logo.png" alt="Kaze and the Wild Masks" width="640" height="360">
+      <h2 id="kaze-t">Kaze and the Wild Masks</h2>
+      <p data-i18n="kaze_d">Um jogo de plataforma no estilo dos anos 90: corra, pule e use o poder das máscaras selvagens. Já disponível para PC e consoles.</p>
       <nav class="stores" aria-label="Buy Kaze and the Wild Masks" data-i18n-label="buy">
         <a class="store" href="https://store.steampowered.com/app/829280/" target="_blank" rel="noopener">Steam</a>
         <a class="store" href="https://store.playstation.com/en-us/product/UP1470-CUSA17979_00-KAZEWILDMASKUS00" target="_blank" rel="noopener">PlayStation</a>
@@ -377,6 +376,15 @@
       </nav>
     </div>
   </article>
+  <script>(function(){var r=document.querySelector('.kz');if(!r)return;var v=r.querySelector('.kz-v'),im=r.querySelector('.kz-i'),th=[].slice.call(r.querySelectorAll('.kz-th')),cur=0,tm=null,seen=false,hold=false;
+function show(i){cur=i;th.forEach(function(b,k){b.classList.toggle('on',k===i)});var b=th[i],t=b.dataset.t,f='assets/kaze/'+b.dataset.f;
+if(t==='v'){im.hidden=true;v.hidden=false;v.poster=f+'.webp';v.src=f+'.mp4';v.play&&v.play().catch(function(){})}else{v.pause();v.hidden=true;im.hidden=false;im.src=f+'.webp'}
+var s=r.querySelector('.kz-strip');var l=b.offsetLeft-(s.clientWidth-b.offsetWidth)/2;s.scrollTo?s.scrollTo({left:l,behavior:'smooth'}):0}
+function next(){if(!hold&&seen)show((cur+1)%th.length)}
+th.forEach(function(b,i){b.addEventListener('click',function(){hold=true;show(i)})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){if(!hold&&th[cur].dataset.t==='v')v.play&&v.play().catch(function(){});if(!tm)tm=setInterval(next,4200)}else{v.pause()}},{threshold:.4}).observe(r)}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){hold=true}
+})();</script>
   <div class="socials">
   <a class="tt" href="https://www.tiktok.com/@bartel_games" target="_blank" rel="noopener">
     <span class="tt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.910 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.640 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
