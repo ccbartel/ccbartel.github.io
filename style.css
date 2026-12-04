@@ -217,3 +217,31 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 .hbp[data-hg=cl]{border-color:#ff5fa8;background:radial-gradient(120% 140% at 0% 0%,#ff8fd040 0%,#0000 45%),linear-gradient(135deg,#9a3ad0 0%,#5a1f9a 55%,#2a0b3d 100%)}.hbp[data-hg=cl]:hover,.hbp[data-hg=cl]:focus-visible{box-shadow:0 18px 46px #000b,inset 0 0 0 3px #0d1430,0 0 0 4px #ff5fa855}.hbp[data-hg=cl] .hbp-d{color:#f3dcff}
 .hbp[data-hg=pl]{border-color:#ffb02e;background:radial-gradient(120% 140% at 0% 0%,#ffc04a3a 0%,#0000 45%),linear-gradient(135deg,#d0601a 0%,#7a2fa0 55%,#2a1408 100%)}.hbp[data-hg=pl]:hover,.hbp[data-hg=pl]:focus-visible{box-shadow:0 18px 46px #000b,inset 0 0 0 3px #0d1430,0 0 0 4px #ffb02e55}
 .hbp[data-hg=bpp] .hbp-logo span+span{font-size:clamp(30px,4.2vw,46px)}
+
+/* Banner do TikTok (2026-12-04) */
+.tkb-sec{margin:6px 0 30px}
+.tkb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;padding:26px 0 26px 30px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid #ffffff26;
+  background:radial-gradient(60% 90% at 100% 0%,#fe2c5538 0%,#0000 60%),radial-gradient(55% 90% at 78% 110%,#25f4ee30 0%,#0000 60%),linear-gradient(135deg,#150a2b 0%,#0b1736 60%,#06102a 100%);box-shadow:0 14px 40px #0009;transition:transform .25s,box-shadow .25s}
+.tkb:hover,.tkb:focus-visible{transform:translateY(-3px);box-shadow:0 18px 46px #000b,0 0 0 2px #fe2c5566;outline:none}
+.tkb-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;position:relative;z-index:2}
+.tkb-tag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#000;padding:6px 12px 6px 6px;border-radius:999px;box-shadow:0 0 0 1px #ffffff2e}
+.tkb-ic{display:flex;width:26px;height:26px;border-radius:50%;background:#111;align-items:center;justify-content:center}
+.tkb-ic svg{filter:drop-shadow(-1px -.5px 0 #25f4ee) drop-shadow(1px .5px 0 #fe2c55)}
+.tkb h2{font:800 clamp(26px,3.4vw,38px)/1.05 var(--title);max-width:16ch}
+.tkb p{color:#d6e0ff;font-size:15px;line-height:1.45;max-width:46ch}
+.tkb-stats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:2px 0 4px}
+.tkb-stats li{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff1f;min-width:0}
+.tkb-stats strong{font:800 22px/1 var(--title);background:linear-gradient(90deg,#25f4ee,#fff 45%,#fe2c55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tkb-stats span{font-size:12px;color:var(--muted);line-height:1.2;max-width:15ch}
+.tkb-btn{font:800 18px/1 var(--title);color:#fff;background:#fe2c55;padding:13px 24px 11px;border-radius:14px;box-shadow:0 5px 0 #a3132f,0 0 0 2px #0d1430}
+.tkb:hover .tkb-btn{filter:brightness(1.1)}
+.tkb-shots{position:relative;display:flex;align-items:center;justify-content:center;height:100%;min-height:270px;padding:0 6px 0 0;overflow:hidden}
+.tkb-p{margin:0 -30px 0 0;width:clamp(96px,10vw,128px);flex:none;position:relative;transition:transform .3s}
+.tkb-p img{display:block;width:100%;height:auto;aspect-ratio:238/296;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 2px #0d1430,0 12px 24px #000a}
+.tkb-p figcaption{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;font:800 11px/1 var(--title);color:#fff;background:#000c;padding:5px 9px 4px;border-radius:999px}
+.tkb-p.p1{transform:rotate(-7deg) translateY(14px);z-index:1}.tkb-p.p2{transform:rotate(-3deg) translateY(-6px);z-index:2}.tkb-p.p3{transform:scale(1.14) translateY(-4px);z-index:5}.tkb-p.p4{transform:rotate(3deg) translateY(-6px);z-index:2}.tkb-p.p5{transform:rotate(7deg) translateY(14px);z-index:1;margin-right:0}
+.tkb:hover .tkb-p.p3{transform:scale(1.2) translateY(-8px)}
+@media (max-width:860px){.tkb{grid-template-columns:1fr;padding:24px 0 20px}.tkb-txt{padding:0 22px}.tkb-shots{min-height:0;padding:14px 12px 0;overflow:hidden}.tkb-p{width:clamp(70px,19vw,110px);margin-right:-14px}.tkb-p figcaption{font-size:9px;bottom:5px;padding:4px 6px 3px}}
+@media (max-width:420px){.tkb-stats li{padding:8px 10px}.tkb-stats strong{font-size:18px}.tkb-btn{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.tkb,.tkb-p{transition:none}.tkb:hover{transform:none}}
+.tkb-p:not(.p3) figcaption{display:none}
