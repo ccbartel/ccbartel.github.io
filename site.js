@@ -2,6 +2,16 @@
 (function () {
   var C = window.SITE_CONFIG || {};
   var loaded = false;
+  // 2026-12-04: sem bloco de anuncio aprovado, a faixa do jogo (#adbar) some e o jogo usa o espaco
+  // (antes mostrava "AD SPACE" vazio, que parece site inacabado para o revisor do AdSense). Roda antes do jogo carregar.
+  if (!C.ADSENSE_SLOT_GAME) {
+    var de = document.documentElement;
+    de.className += " no-ad";
+    de.style.setProperty("--adH", "0px"); // numero puro: alguns jogos (Candy Line) leem --adH em px pelo JS
+    var st = document.createElement("style");
+    st.textContent = "html.no-ad #adbar{display:none!important}";
+    document.head.appendChild(st);
+  }
 
   function loadAdSense() {
     if (loaded || !C.ADSENSE_CLIENT) return;
