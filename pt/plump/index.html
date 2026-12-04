@@ -5,13 +5,23 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>
+// 1a visita (pedido do Cristiano 2026-12-03): sem progresso salvo, abre direto a fase 1 (rota #jogo=1, por cima do menu), sem passar pelo menu.
+// So uma vez por aparelho (plump_auto1). Link com hash (#fases, #mundo, #jogo) fica como esta.
+(function () {
+  try { var L = localStorage;
+    if (location.hash || L.getItem('plump_auto1') || L.getItem('plump_lock_2') || L.getItem('plump_Level1_stars') || L.getItem('plump_Level1_highscore')) return;
+    L.setItem('plump_auto1', '1');
+    history.replaceState(null, '', location.pathname + location.search + '#jogo=1');
+  } catch (e) {} })();
+</script>
 <title>Plump - Bartel Games</title>
 <meta name="description" content="Plump: gire o mundo e faça o Plump comilão rolar até o cano azul. Coma doces para ganhar 3 estrelas e desvie de espinhos, inimigos e lasers. 40 fases de quebra-cabeça com física em 3 mundos e missão do dia. Grátis, sem download.">
 <meta name="theme-color" content="#2a1408">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="i18n.js?v=6d5ce900"></script>
+<script src="i18n.js?v=385d0481"></script>
 <script src="../scorecard.js?v=6c095f5f" defer></script>
-<script src="../social.js?v=903658ef" defer></script>
+<script src="../social.js?v=0582b627" defer></script>
 <script src="social-ui.js" defer></script>
 <script src="../community.js?v=2a465799" defer></script>
 <script src="../install.js?v=2e364041" defer></script>
@@ -82,6 +92,8 @@ img.abs{display:block;pointer-events:none}
 .nuvem{position:absolute;width:42cqw;height:18cqw;background:url(assets/menu/nuvem.png) center/100% 100% no-repeat;opacity:.95}
 #folhas{position:absolute;inset:0;z-index:0;pointer-events:none}
 .folha{position:absolute;top:-6cqw;width:5cqw;height:5cqw;background-size:100% 100%;pointer-events:none}
+#jogoF{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;visibility:hidden;pointer-events:none;z-index:100;background:#2a1408}
+#jogoF.on{visibility:visible;pointer-events:auto}
 #fade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none;z-index:50;transition:opacity .45s}
 .bt{cursor:pointer;border:0;padding:0;background-color:transparent}
 /* titulo */
@@ -100,14 +112,14 @@ img.abs{display:block;pointer-events:none}
 #logo .m{color:#5a1a6a;-webkit-text-stroke:.08em #5a1a6a}
 #logo .f{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 #logo .b{background:linear-gradient(180deg,#ffffffd8 0%,#ffffff00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 0 58% 0)}
-/* rodape do titulo: cena do jogo (pecas reais da fase 1) no lugar das colunas de pedra do original */
-#tChao{z-index:2;left:-2cqw;right:-2cqw;bottom:0;height:22.4cqw;background:url(assets/menu/titulo_bloco.png) left top/18cqw 22.4cqw repeat-x}
+/* rodape do titulo (chao, canos, tufos, Plump e balao 8.33cqw mais baixos: pedidos dele 2026-12-03): cena do jogo (pecas reais da fase 1) no lugar das colunas de pedra do original */
+#tChao{z-index:2;left:-2cqw;right:-2cqw;bottom:-8.33cqw;height:22.4cqw;background:url(assets/menu/titulo_bloco.png) left top/18cqw 22.4cqw repeat-x}
 /* canos, tufos e Plump renderizados da fase 1, nas posicoes relativas da cena (14.86 cqw por unidade): cano apoiado na grama do chao,
    fiapos de grama e flor na frente da base, Plump (sem chocolate, boca feliz) sentado na boca do cano roxo com as patinhas na beirada */
-#tVitrine{position:absolute;left:5cqw;bottom:17.1cqw;width:30cqw;height:48cqw;z-index:3;pointer-events:none}
-#tCanoA{left:67cqw;bottom:17.1cqw;width:26cqw;height:25.7cqw;background-image:url(assets/menu/titulo_cano_azul.png);z-index:3}
-#tTufoR{left:-.3cqw;bottom:17.55cqw;width:38.2cqw;height:14.1cqw;background-image:url(assets/menu/titulo_tufo_ini.png);z-index:1}
-#tTufoA{left:60.6cqw;bottom:17.8cqw;width:37.6cqw;height:14.1cqw;background-image:url(assets/menu/titulo_tufo_fim.png);z-index:1}
+#tVitrine{position:absolute;left:5cqw;bottom:8.77cqw;width:30cqw;height:48cqw;z-index:3;pointer-events:none}
+#tCanoA{left:67cqw;bottom:8.77cqw;width:26cqw;height:25.7cqw;background-image:url(assets/menu/titulo_cano_azul.png);z-index:3}
+#tTufoR{left:-.3cqw;bottom:9.22cqw;width:38.2cqw;height:14.1cqw;background-image:url(assets/menu/titulo_tufo_ini.png);z-index:1}
+#tTufoA{left:60.6cqw;bottom:9.47cqw;width:37.6cqw;height:14.1cqw;background-image:url(assets/menu/titulo_tufo_fim.png);z-index:1}
 @container (min-aspect-ratio: 3/5){#tVitrine,#tCanoA,#tTufoR,#tTufoA{display:none}} /* tela baixa: so o chao, para nao bater nos botoes */
 #btPlay{top:66cqw}
 #btFases{top:84cqw}
@@ -133,28 +145,206 @@ img.abs{display:block;pointer-events:none}
 .no{position:absolute;width:15cqw;height:15cqw;margin:-7.5cqw 0 0 -7.5cqw;border-radius:50%;border:.85cqw solid #fff;cursor:pointer;padding:0;
   background:radial-gradient(circle at 50% 32%,#ffa24a 0%,#ef6a00 62%,#c24e00 100%);box-shadow:0 .97cqw 0 #000a;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .no b{font:400 7.2cqw/1 "Luckiest Guy",sans-serif;padding-top:.12em;color:#fff;-webkit-text-stroke:.09em #5a2200;paint-order:stroke fill;text-shadow:0 .05em 0 #0006}
+.no::before{content:"";position:absolute;left:18%;top:9%;width:48%;height:30%;border-radius:50%;background:linear-gradient(#fffc,#fff0);rotate:-20deg;pointer-events:none} /* brilho de bala */
+.no.m2{background:radial-gradient(circle at 50% 32%,#9fdcff 0%,#2f8fe0 62%,#1b5fa8 100%)}.no.m2 b{-webkit-text-stroke-color:#0b3768}
+.no.m3{background:radial-gradient(circle at 50% 32%,#ffb0e6 0%,#c050e8 62%,#7d23a8 100%)}.no.m3 b{-webkit-text-stroke-color:#4a0a63}
+.no.ouro{border-color:#ffd84a;box-shadow:0 .97cqw 0 #000a,0 0 0 .6cqw #a85a00 inset} /* 3 estrelas: borda dourada */
 .no.tranca{background:radial-gradient(circle at 50% 32%,#c9c3cf 0%,#9a93a3 70%,#7d7787 100%);cursor:default}
+.no.tranca::before{opacity:.5}
 .no.tranca svg{width:52%;height:52%}
 .no.atual{width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;background:radial-gradient(circle at 50% 32%,#ffe680 0%,#ffc21a 58%,#f08c00 100%);animation:brilho 1.4s ease-in-out infinite}
 .no.atual b{font-size:8.6cqw}
+.no.atual::after{content:"";position:absolute;inset:-2.6cqw;border-radius:50%;border:.7cqw dashed #fff;animation:gira 6s linear infinite;pointer-events:none}
+@keyframes gira{to{rotate:360deg}}
+.anel{position:absolute;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;border:1.2cqw solid #fff;pointer-events:none;z-index:3}
+.faisca{position:absolute;width:4.6cqw;height:4.6cqw;margin:-2.3cqw 0 0 -2.3cqw;pointer-events:none;z-index:3;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffe14a' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#trilha path.feito{animation:listra 2.4s linear infinite}
+@keyframes listra{to{stroke-dashoffset:-4.8}}
 @keyframes brilho{0%,100%{box-shadow:0 .97cqw 0 #000a,0 0 0 0 #fff8}50%{box-shadow:0 .97cqw 0 #000a,0 0 0 3cqw #fff0}}
-.estrelas{position:absolute;display:flex;gap:.3cqw;translate:-50% 0;padding:.5cqw 1.4cqw;border-radius:9cqw;background:#0007;pointer-events:none}
-.estrelas i{width:4.4cqw;height:4.4cqw;background:center/contain no-repeat}
+.estrelas{position:absolute;display:flex;align-items:flex-start;gap:0;translate:-50% 0;pointer-events:none;padding:.5cqw 1.2cqw .2cqw;border-radius:9cqw;background:#fff4dc;border:.45cqw solid #a85a00;box-shadow:0 .6cqw 0 #0006} /* tarja de bala (creme, como a estrada), estrelas em arco */
+.estrelas i{width:5.2cqw;height:5.2cqw;background:center/contain no-repeat}
+.estrelas i:nth-child(1){rotate:-16deg;margin-top:-.9cqw}.estrelas i:nth-child(2){width:6.2cqw;height:6.2cqw}.estrelas i:nth-child(3){rotate:16deg;margin-top:-.9cqw}
 .estrelas i.s1{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffd21a' stroke='%23a85a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.estrelas i.s0{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffffff55' stroke='%23ffffffaa' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.cap{position:absolute;left:50%;translate:-50% -50%;white-space:nowrap;padding:1.6cqw 6cqw 1.2cqw;border-radius:9cqw;border:.7cqw solid #fff;box-shadow:0 .97cqw 0 #000a;
+.estrelas i.s0{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23a85a0026' stroke='%23a85a0099' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cap{position:absolute;left:50%;translate:-50% -50%;animation:balanca 3s ease-in-out infinite;white-space:nowrap;padding:1.6cqw 6cqw 1.2cqw;border-radius:9cqw;border:.7cqw solid #fff;box-shadow:0 .97cqw 0 #000a;
   font:400 5.4cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.08em #0006;paint-order:stroke fill;letter-spacing:.02em;pointer-events:none}
+@keyframes balanca{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
 .cap.m1{background:linear-gradient(#7fd14a,#3f9a1c)}.cap.m2{background:linear-gradient(#7cc8ff,#2f86d6)}.cap.m3{background:linear-gradient(#ff9ccd,#e0478f)}
-#mPlump{position:absolute;width:17cqw;height:18cqw;margin:-15cqw 0 0 -8.5cqw;background:url(assets/menu/plump_laranja.png) center/contain no-repeat;pointer-events:none;z-index:2;
-  filter:drop-shadow(0 1cqw .6cqw #0006);transition:left .5s cubic-bezier(.3,1.4,.6,1),top .5s cubic-bezier(.3,1.4,.6,1)}
-#mPlump.pula{animation:pulaP .5s ease-out}
-@keyframes pulaP{0%{translate:0 0}40%{translate:0 -6cqw}100%{translate:0 0}}
+/* Plump 3D animado (a vitrine do titulo vem para ca) em pe no botao da fase; pula de fase em fase (menu.js pulaPara) */
+#mPlump{position:absolute;width:30cqw;height:32cqw;margin:-38.5cqw 0 0 -15cqw;pointer-events:none;z-index:2;transform-origin:50% 100%;filter:drop-shadow(0 .8cqw .5cqw #0005)}
+#tVitrine.noMapa{position:absolute;left:0;top:0;bottom:auto;width:100%;height:100%;display:block!important}
+@media (prefers-reduced-motion: reduce){.no.atual::after,.cap,#trilha path.feito{animation:none}}
 #mTopo{position:absolute;left:0;right:0;top:0;height:20cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3.5cqw;z-index:3;pointer-events:none}
 #mCasa{pointer-events:auto;width:13cqw;height:13cqw;border-radius:50%;border:.7cqw solid #fff;cursor:pointer;background:linear-gradient(#ffa24a,#ef6a00);box-shadow:0 .85cqw 0 #000a;display:flex;align-items:center;justify-content:center;padding:0}
 #mCasa svg{width:58%;height:58%}
 #mTotal{display:flex;align-items:center;gap:1.6cqw;padding:1.4cqw 3.6cqw 1cqw 2.4cqw;border-radius:9cqw;background:#fff3e0;border:.6cqw solid #a85a00;box-shadow:0 .85cqw 0 #000a;
   font:400 5cqw/1 "Luckiest Guy",sans-serif;color:#7a3a00}
 #mTotal i{width:6cqw;height:6cqw;margin-top:-.4cqw}
+
+/* ---------- METAGAME: colecao de Plumps + baus (2026-12-03) ---------- */
+:root{--doce:url("data:image/svg+xml,%3Csvg viewBox='0 0 32 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 12 1.5 6v12z' fill='%23ff8fc0' stroke='%238a1d4a' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M23.5 12l7-6v12z' fill='%23ff8fc0' stroke='%238a1d4a' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='12' r='8.6' fill='%23ff4f8a' stroke='%238a1d4a' stroke-width='1.6'/%3E%3Cpath d='M16 12.2a2.2 2.2 0 1 1 2.2-2.2 4.4 4.4 0 1 1-4.4 4.4' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E")}
+#mTopo{align-items:flex-start;padding-top:3.5cqw;height:auto}
+#mTopo .grp{display:flex;gap:2.4cqw;align-items:center}#mTopo .grp.col{flex-direction:column;align-items:flex-end;gap:1.6cqw}
+#mColecao{pointer-events:auto;width:13cqw;height:13cqw;border-radius:50%;border:.7cqw solid #fff;cursor:pointer;background:linear-gradient(#c77dff,#8a2be2);box-shadow:0 .85cqw 0 #000a;padding:0;display:flex;align-items:center;justify-content:center}
+.cabide{width:9cqw;height:9cqw;background:center/contain no-repeat url(assets/menu/plump_laranja.png)}
+.pilDoces{display:flex;align-items:center;gap:1.4cqw;padding:1cqw 3.4cqw .8cqw 2cqw;border-radius:9cqw;background:#fff3e0;border:.6cqw solid #a85a00;box-shadow:0 .85cqw 0 #000a;font:400 5cqw/1 "Luckiest Guy",sans-serif;color:#7a3a00}
+.pilDoces .dc,.dc{width:7.4cqw;height:5.6cqw;background:center/contain no-repeat var(--doce);display:inline-block}
+.pilDoces.pula{animation:pilPula .3s ease-out}@keyframes pilPula{40%{scale:1.18}}
+/* baus no caminho */
+.bau{position:absolute;width:17cqw;height:15cqw;margin:-7.5cqw 0 0 -8.5cqw;padding:0;border:0;background:none;cursor:pointer;z-index:1;touch-action:pan-y}
+.bau svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .8cqw 0 #0007)}
+.bau .rot{position:absolute;left:50%;top:100%;translate:-50% -20%;padding:.5cqw 2cqw .3cqw;border-radius:9cqw;background:#fff4dc;border:.45cqw solid #a85a00;font:400 4cqw/1 "Luckiest Guy",sans-serif;color:#7a3a00;white-space:nowrap}
+.bau.fechado svg{filter:drop-shadow(0 .8cqw 0 #0007) grayscale(.75) brightness(.9)}
+.bau.pronto{animation:bauPula 1.1s ease-in-out infinite}
+.bau.pronto::before{content:"";position:absolute;inset:-7cqw;border-radius:50%;background:radial-gradient(#ffffff 0%,#fff6a8cc 30%,#ffd84a66 50%,#ffd84a00 72%);animation:brilho2 1.1s ease-in-out infinite;z-index:-1}
+.bau.pronto .rot{background:linear-gradient(#7fd14a,#3f9a1c);border-color:#fff;color:#fff;-webkit-text-stroke:.05em #1d4a08;paint-order:stroke fill}
+@keyframes bauPula{0%,100%{translate:0 0;rotate:0deg}20%{translate:0 -1.6cqw;rotate:-5deg}40%{translate:0 0;rotate:4deg}55%{rotate:0deg}}
+@keyframes brilho2{50%{scale:1.15;opacity:.7}}
+.bau.aberto{opacity:.85;cursor:default}
+/* tela da colecao */
+#colecao{background:#2a1408}
+#cFundo{position:absolute;inset:0;background:center bottom/cover no-repeat url(assets/fundos/mundo1.jpg)}
+#cFundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a1408cc,#2a140833 45%,#2a1408dd 70%)}
+#cTopo{position:absolute;left:0;right:0;top:3.5cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3.5cqw;z-index:2}
+#cTopo h2{margin:0;font:400 8cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.08em #4a1d06;paint-order:stroke fill;padding-top:.12em;text-shadow:0 .08em 0 #0008}
+#cVolta{width:13cqw;height:13cqw;border-radius:50%;border:.7cqw solid #fff;cursor:pointer;background:linear-gradient(#ffa24a,#ef6a00);box-shadow:0 .85cqw 0 #000a;padding:0;display:flex;align-items:center;justify-content:center}
+#cVolta svg{width:58%;height:58%}
+#cPalco{position:absolute;left:0;right:0;top:20cqw;height:62cqw;z-index:1}
+#cPodio{position:absolute;left:50%;bottom:2cqw;width:52cqw;height:13cqw;translate:-50% 0;border-radius:50%;background:radial-gradient(#fff4dc 0%,#ffd9a0 55%,#c07a2a 100%);box-shadow:0 1.2cqw 0 #6a3410,0 2.4cqw 2cqw #0008}
+#cPlump{position:absolute;left:50%;bottom:7.5cqw;width:56cqw;height:56cqw;translate:-50% 0;transform-origin:50% 100%;filter:drop-shadow(0 1cqw .6cqw #0006)}
+#cInfo{position:absolute;left:0;right:0;top:84cqw;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;z-index:2}
+#cNome{font:400 7.4cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.07em #4a1d06;paint-order:stroke fill;padding-top:.12em}
+#cAcao{min-width:52cqw;height:14cqw;border-radius:8cqw;border:.7cqw solid #fff;cursor:pointer;font:400 6.4cqw/1 "Luckiest Guy",sans-serif;padding:.15em 5cqw 0;box-shadow:0 .97cqw 0 #000a;color:#fff;background:linear-gradient(#7fd14a,#3f9a1c);-webkit-text-stroke:.06em #1d4a08;paint-order:stroke fill;display:flex;align-items:center;justify-content:center;gap:2cqw}
+#cAcao.compra{background:linear-gradient(#ffe27a,#f7b60c);color:#5a2a00;-webkit-text-stroke:0}
+#cAcao.caro{background:linear-gradient(#d9d2cc,#a39a92);color:#4a3a30;-webkit-text-stroke:0;cursor:default}
+#cAcao.usando{background:linear-gradient(#fff,#e9e1d6);color:#3f9a1c;-webkit-text-stroke:0;cursor:default}
+#cAcao.doBau{background:linear-gradient(#b38a5a,#7a5230);cursor:default}
+#cGrade{position:absolute;left:4cqw;right:4cqw;top:108cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw;align-content:start;overflow-y:auto;scrollbar-width:none;z-index:2;padding:1cqw}
+.item{position:relative;aspect-ratio:1;border-radius:5cqw;border:.7cqw solid #ffffff55;background:#ffffff1f;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.item.sel{border-color:#ffd84a;background:#ffd84a33;box-shadow:0 0 0 .7cqw #ffd84a55}
+.item .bola{width:68%;height:68%;border-radius:50%;border:.6cqw solid #fff;box-shadow:inset -1.4cqw -1.6cqw 0 #0003,inset 1cqw 1cqw 0 #fff5}
+.item .bola.chapeu{border:0;box-shadow:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 17c0-6 3.6-11 8-11s8 5 8 11z' fill='%23e8384f' stroke='%23fff' stroke-width='1.4'/%3E%3Crect x='2.6' y='15.6' width='18.8' height='4.4' rx='2.2' fill='%23fff'/%3E%3Ccircle cx='12' cy='4.6' r='2.6' fill='%23fff'/%3E%3C/svg%3E")}
+.item .tag{position:absolute;left:50%;bottom:-1.6cqw;translate:-50% 0;display:flex;align-items:center;gap:.6cqw;padding:.3cqw 1.4cqw .1cqw;border-radius:9cqw;background:#fff4dc;border:.4cqw solid #a85a00;font:400 3.4cqw/1 "Luckiest Guy",sans-serif;color:#7a3a00;white-space:nowrap}
+.item .tag .dc{width:4.6cqw;height:3.5cqw}
+.item .ok{position:absolute;right:-1cqw;top:-1cqw;width:6cqw;height:6cqw;border-radius:50%;background:#3f9a1c;border:.5cqw solid #fff;display:flex;align-items:center;justify-content:center;font:800 3.6cqw/1 var(--font);color:#fff}
+.item.trancado .bola{filter:grayscale(.6) brightness(.7)}
+/* botao invisivel por cima do Plump do titulo (tocar no Plump abre a colecao) + balaozinho */
+#tColecao{position:absolute;left:8cqw;bottom:31.67cqw;width:26cqw;height:22cqw;border:0;background:none;cursor:pointer;z-index:4;display:none}
+#titulo.on~#tColecao{display:block}
+#tColecao::after{content:attr(data-txt);position:absolute;left:82%;top:9cqw;padding:1.2cqw 2.6cqw .8cqw;border-radius:4cqw 4cqw 4cqw 0;background:#fff;border:.5cqw solid #4a1d06;font:400 3.8cqw/1 "Luckiest Guy",sans-serif;color:#4a1d06;white-space:nowrap;animation:balao 2.4s ease-in-out infinite;box-shadow:0 .6cqw 0 #0005}
+@keyframes balao{0%,100%{translate:0 0}50%{translate:0 -1cqw}}
+@container (min-aspect-ratio: 3/5){#tColecao{display:none!important}}
+/* janela de premio (bau e compra) */
+#premio{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#2a1408b8}
+#premio.on{display:flex}
+#premio .cartao{position:relative;width:76cqw;padding:7cqw 5cqw 6cqw;border-radius:7cqw;background:linear-gradient(#fff8ea,#ffe7c2);border:.8cqw solid #a8662c;box-shadow:0 1.2cqw 0 #000a;display:flex;flex-direction:column;align-items:center;gap:3cqw;animation:entra .35s cubic-bezier(.3,1.5,.6,1)}
+#premio .raios{position:absolute;left:50%;top:38%;width:120cqw;height:120cqw;translate:-50% -50%;z-index:-1;background:repeating-conic-gradient(#ffd84a66 0 10deg,#ffd84a00 10deg 20deg);border-radius:50%;animation:gira 10s linear infinite;mask:radial-gradient(#000 20%,#0000 65%)}
+#pTit{margin:0;font:400 9cqw/1 "Luckiest Guy",sans-serif;color:#ff8a00;-webkit-text-stroke:.07em #5a2200;paint-order:stroke fill;padding-top:.12em}
+#pIcone{width:34cqw;height:34cqw;display:flex;align-items:center;justify-content:center}
+#pIcone .dc{width:30cqw;height:23cqw}
+#pPlump{width:34cqw;height:34cqw;filter:drop-shadow(0 1cqw .6cqw #0006)}
+#pIcone .bola{width:28cqw;height:28cqw;border-radius:50%;border:1cqw solid #fff;box-shadow:inset -3cqw -3.4cqw 0 #0003,inset 2cqw 2cqw 0 #fff5,0 1cqw 0 #0005}
+#pTxt{margin:0;font:400 7cqw/1.1 "Luckiest Guy",sans-serif;color:#4a1d06;text-align:center;padding-top:.12em}
+#premio .lin{display:flex;gap:3cqw;width:100%}
+#premio .lin button{flex:1;height:13cqw;border-radius:7cqw;border:.7cqw solid #fff;cursor:pointer;font:400 5.6cqw/1 "Luckiest Guy",sans-serif;padding-top:.15em;box-shadow:0 .97cqw 0 #000a;color:#fff;background:linear-gradient(#7fd14a,#3f9a1c);-webkit-text-stroke:.06em #1d4a08;paint-order:stroke fill}
+#pUsar{background:linear-gradient(#ffe27a,#f7b60c)!important;color:#5a2a00!important;-webkit-text-stroke:0!important}
+@media (prefers-reduced-motion: reduce){.bau.pronto,.bau.pronto::before,#premio .raios,#tColecao::after{animation:none}}
+
+/* ---------- UI v2 (pedido dele 2026-12-03: colecao, baus e mapa mais bonitos e organizados) ---------- */
+/* mapa: barra de cima numa linha so, com sombra para as fases passarem por baixo */
+#mTopo{align-items:center;padding:3cqw 3.5cqw 9cqw;background:linear-gradient(#3a1a08b0,#3a1a0866 55%,#3a1a0800)}
+#mTopo .grp{gap:2cqw}
+#mCasa{width:12.5cqw;height:12.5cqw}
+#mTotal,#mTopo .pilDoces{height:11cqw;box-sizing:border-box;padding:.6cqw 3.4cqw 0 2.2cqw;font-size:5cqw}
+#mColecao{position:absolute;right:3.5cqw;top:18.5cqw;width:20cqw;height:21cqw;border-radius:6.5cqw;border:.8cqw solid #fff;cursor:pointer;z-index:3;padding:0 0 1cqw;
+  background:radial-gradient(circle at 50% 28%,#e0b0ff,#a64dff 45%,#6a1fc4);box-shadow:0 1.2cqw 0 #3d0a6e,0 2.4cqw 2.4cqw #0006;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.4cqw}
+#mColecao .cabide{width:13.5cqw;height:11.5cqw}
+#mColecao b{font:400 3.7cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.07em #3d0a6e;paint-order:stroke fill;padding-top:.1em}
+#mColecao .novo{position:absolute;right:-2cqw;top:-2cqw;width:7cqw;height:7cqw;border-radius:50%;background:linear-gradient(#ff6b6b,#e01b1b);border:.6cqw solid #fff;color:#fff;font:400 4.4cqw/1 "Luckiest Guy",sans-serif;padding-top:.15em;box-sizing:border-box;display:none;align-items:center;justify-content:center;box-shadow:0 .5cqw 0 #0006}
+#mColecao.tem .novo{display:flex;animation:novoPulsa 1.2s ease-in-out infinite}
+@keyframes novoPulsa{50%{scale:1.2}}
+#mColecao:active{translate:0 .8cqw;box-shadow:0 .4cqw 0 #3d0a6e}
+/* baus v2: madeira com ferragens douradas; os de Plump exclusivo sao roxos com joia */
+.bau{width:24cqw;height:22cqw;margin:-12cqw 0 0 -12cqw} /* bau em perspectiva (bau3d.js): a caixa inclui o espaco da tampa aberta */
+.bau svg{filter:drop-shadow(0 .7cqw .2cqw #0006)}
+.bau.fechado svg{filter:drop-shadow(0 .7cqw .2cqw #0006) saturate(.55) brightness(.92)}
+.bau .rot{display:flex;align-items:center;gap:.6cqw;translate:-50% -35%;padding:.6cqw 2.2cqw .3cqw;font-size:3.8cqw;box-shadow:0 .5cqw 0 #0005}
+.bau .rot .st{width:4cqw;height:4cqw;margin-top:-.3cqw;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffd21a' stroke='%23a85a00' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bau.pronto::before{inset:-6cqw;background:radial-gradient(#fffbe0 0%,#fff1a0d0 28%,#ffd84a55 52%,#ffd84a00 70%)}
+.bau.pronto::after{content:"";position:absolute;left:50%;top:45%;width:40cqw;height:40cqw;translate:-50% -50%;z-index:-2;border-radius:50%;
+  background:repeating-conic-gradient(#fff3a0aa 0 9deg,#fff3a000 9deg 24deg);mask:radial-gradient(#000 18%,#0000 66%);-webkit-mask:radial-gradient(#000 18%,#0000 66%);animation:gira 7s linear infinite}
+.bau.pronto .rot{font-size:4.4cqw;padding:.8cqw 2.8cqw .4cqw}
+.bau.aberto{opacity:1}
+.bau.aberto svg{filter:drop-shadow(0 .7cqw .2cqw #0006)} /* aberto com as mesmas cores do fechado (rascunho dele) */
+/* colecao v2 */
+#cFundo::after{background:radial-gradient(ellipse 80% 45% at 50% 30%,#ffcf7a55,#ffcf7a00 70%),linear-gradient(#2a1408dd,#2a140855 35%,#2a1408aa 60%,#2a1408)}
+#cTopo h2{font-size:8.6cqw}
+#cPalco{top:14cqw;height:46cqw}
+#cLuz{position:absolute;left:50%;bottom:4cqw;width:96cqw;height:96cqw;translate:-50% 38%;border-radius:50%;
+  background:repeating-conic-gradient(#fff2b833 0 8deg,#fff2b800 8deg 22deg);mask:radial-gradient(#000 10%,#0000 62%);-webkit-mask:radial-gradient(#000 10%,#0000 62%);animation:gira 18s linear infinite}
+#cPodio{width:42cqw;height:10cqw;bottom:3cqw;background:radial-gradient(ellipse at 50% 35%,#fffaf0 0%,#ffe2b0 45%,#e09a48 85%,#b06a22 100%);box-shadow:0 1.6cqw 0 #8a4a16,0 1.6cqw 0 .3cqw #4a1d06,0 3.4cqw 2.6cqw #000a}
+#cPlump{bottom:6.5cqw;width:42cqw;height:42cqw}
+#cInfo{top:59cqw;gap:2cqw}
+#cFaixa{position:relative;padding:1.4cqw 9cqw .6cqw;background:linear-gradient(#ff9a2e,#e86400);border:.6cqw solid #fff;border-radius:2.4cqw;box-shadow:0 .9cqw 0 #8a3a00}
+#cFaixa::before,#cFaixa::after{content:"";position:absolute;top:1.8cqw;width:6cqw;height:100%;background:#b84a00;z-index:-1}
+#cFaixa::before{left:-4.4cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+#cFaixa::after{right:-4.4cqw;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+#cNome{font-size:5.8cqw;-webkit-text-stroke:.08em #7a2a00}
+#cAcao{min-width:54cqw;height:12cqw;font-size:5.6cqw}
+#cPainel{position:absolute;left:3cqw;right:3cqw;top:84cqw;bottom:3cqw;border-radius:6cqw;background:linear-gradient(#fff8ec,#ffe9c8);border:.7cqw solid #fff;box-shadow:0 1.1cqw 0 #a8662c,0 2.6cqw 3cqw #0008;overflow:hidden;z-index:2}
+#cGrade{position:absolute;inset:12.4cqw 0 0;padding:.6cqw 3cqw 2.4cqw;gap:2.2cqw 2.2cqw;grid-template-columns:repeat(5,1fr)}
+#cGrade .sec{grid-column:1/-1;margin:.6cqw 0 -.6cqw;display:flex;align-items:center;gap:2cqw;font:400 4.2cqw/1 "Luckiest Guy",sans-serif;color:#a8662c;padding-top:.15em}
+#cGrade .sec::after{content:"";flex:1;height:.5cqw;border-radius:1cqw;background:#e8c89a}
+.item{aspect-ratio:1/1;border-radius:3.8cqw;border:0;background:linear-gradient(#ffffff,#f4e6d2);box-shadow:0 1cqw 0 #d4b48a,inset 0 0 0 .5cqw #ead6b8;transition:translate .12s}
+.item.bauI{background:linear-gradient(#f3e6ff,#dcc4f5);box-shadow:0 1cqw 0 #a98ad0,inset 0 0 0 .5cqw #c9aef0}
+.item.sel{background:linear-gradient(#fff6c8,#ffe27a);box-shadow:0 1cqw 0 #c98a00,inset 0 0 0 .7cqw #ffb800;translate:0 -.8cqw}
+.item .bola{width:auto;height:66%;aspect-ratio:1;margin-top:-7%;border:.5cqw solid #fff;box-shadow:inset -1.3cqw -1.5cqw 0 #0002,inset 1cqw 1cqw 0 #fff6,0 .6cqw 0 #0002}
+.item.trancado .bola{filter:none}
+.item .tag{bottom:1cqw;translate:-50% 0;padding:.4cqw 1.1cqw .1cqw;font-size:3.1cqw;border-width:.35cqw;box-shadow:none}
+.item.bauI .tag{background:#efe2ff;border-color:#7b3fc4;color:#4a1d86}
+.item .cad{position:absolute;right:.8cqw;top:.8cqw;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#8a7a6a;display:flex;align-items:center;justify-content:center}
+.item .cad svg{width:70%;height:70%}
+.item .ok{right:-1.2cqw;top:-1.2cqw;width:6.6cqw;height:6.6cqw;box-shadow:0 .4cqw 0 #0005}
+#cAbas{position:absolute;left:3cqw;right:3cqw;top:2.4cqw;height:9.4cqw;display:flex;gap:1.6cqw;padding:1cqw;border-radius:6cqw;background:#ecd2ac;box-sizing:border-box}
+#cAbas button{flex:1;border:0;border-radius:5cqw;background:none;cursor:pointer;font:400 4.6cqw/1 "Luckiest Guy",sans-serif;color:#a8662c;padding-top:.18em}
+#cAbas button.on{background:linear-gradient(#ffa24a,#ef6a00);color:#fff;-webkit-text-stroke:.06em #7a2a00;paint-order:stroke fill;box-shadow:0 .7cqw 0 #8a3a00}
+.item .bola.ac{border:0;border-radius:0;box-shadow:none;background:center/contain no-repeat;width:80%;height:auto;aspect-ratio:1}
+/* colecao sem rolagem (pedido dele 2026-12-03): a grade fica sempre inteira embaixo; o palco do Plump usa o espaco que sobra */
+#colecao.on{display:flex;flex-direction:column}
+#cPalco{position:relative;top:auto;left:auto;right:auto;height:auto;flex:1 1 auto;min-height:22cqw;margin-top:15cqw}
+#cPlump{height:calc(100% - 6.5cqw);max-height:42cqw}
+#cInfo{position:relative;top:auto;flex:none;padding-bottom:2.4cqw}
+#cPainel{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex:none;margin:0 3cqw 3cqw}
+#cGrade{position:relative;inset:auto;margin-top:12.4cqw;overflow:visible}
+@media (prefers-reduced-motion: reduce){.bau.pronto::after,#cLuz,#mColecao.tem .novo{animation:none}}
+
+/* ---------- bau e premio v3 (pedido dele 2026-12-03: polimento geral) ---------- */
+:root{--doce:url(assets/menu/doce.svg)} /* bala do jogo redesenhada em vetor: nitida em qualquer tamanho */
+.pilDoces .dc,.dc{width:7.6cqw;height:5.6cqw}
+.bau.abrindo{z-index:5;cursor:default}
+.bau.abrindo::before{content:"";position:absolute;inset:-6cqw;border-radius:50%;background:radial-gradient(#fffbe0 0%,#fff1a0d0 28%,#ffd84a55 52%,#ffd84a00 70%);z-index:-1;animation:brilho2 .3s ease-in-out infinite}
+.bauFlash{position:absolute;left:50%;top:40%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border-radius:50%;background:radial-gradient(#fff 0%,#fff6c8 30%,#ffe06600 70%);pointer-events:none;z-index:3}
+.fumaca{position:absolute;width:10cqw;height:10cqw;margin:-5cqw 0 0 -5cqw;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff 0%,#fffaf0 40%,#efe2cc 62%,#e8d8bc00 72%);pointer-events:none;z-index:59}
+.voaDoce{position:absolute;width:7.6cqw;height:5.6cqw;margin:-2.8cqw 0 0 -3.8cqw;background:center/contain no-repeat var(--doce);pointer-events:none;z-index:60;filter:drop-shadow(0 .5cqw .3cqw #0006)}
+#premio{background:radial-gradient(circle at 50% 42%,#5a2a0ed8 0%,#2a1408ee 60%,#140802f4 100%)}
+#premio .cartao{width:86cqw;padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:2.6cqw;animation:none}
+#premio .raios{top:40%;width:150cqw;height:150cqw;background:repeating-conic-gradient(#ffe07a55 0 9deg,#ffe07a00 9deg 22deg);mask:radial-gradient(#000 12%,#0000 62%);-webkit-mask:radial-gradient(#000 12%,#0000 62%);animation:gira 14s linear infinite}
+#premio .cartao::before{content:"";position:absolute;left:50%;top:40%;width:70cqw;height:70cqw;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff6c8aa 0%,#ffd84a44 35%,#ffd84a00 68%);z-index:-1}
+#pTit{position:relative;margin:0 0 3cqw;padding:2.4cqw 10cqw 1.2cqw;font-size:8.4cqw;color:#fff;-webkit-text-stroke:.08em #7a2a00;background:linear-gradient(#ffb03a,#e86400);border:.7cqw solid #fff;border-radius:3cqw;box-shadow:0 1.1cqw 0 #8a3a00,0 2cqw 2cqw #0006}
+#pTit::before,#pTit::after{content:"";position:absolute;top:2.4cqw;width:8cqw;height:100%;background:#b84a00;z-index:-1}
+#pTit::before{left:-6cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+#pTit::after{right:-6cqw;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+#pIcone{width:46cqw;height:40cqw}
+#pIcone .doceG{width:42cqw;height:31cqw;background:center/contain no-repeat var(--doce);filter:drop-shadow(0 1.4cqw .8cqw #0007);animation:boia 1.8s ease-in-out infinite}
+#pPlump{width:44cqw;height:44cqw;animation:boia 1.8s ease-in-out infinite}
+@keyframes boia{50%{translate:0 -2cqw;rotate:-3deg}}
+#pTxt{display:flex;flex-direction:column;align-items:center;gap:.4cqw;color:#fff}
+#pTxt .qtd{font:400 15cqw/1 "Luckiest Guy",sans-serif;background:linear-gradient(#fff6b0,#ffd23a 55%,#f0a000);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.05em #6a2a00;filter:drop-shadow(0 .9cqw 0 #3a1200);padding-top:.1em}
+#pTxt span{font:400 5.6cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.06em #4a1d06;paint-order:stroke fill}
+#pTxt .nome{font:400 8cqw/1 "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:.08em #4a1d06;paint-order:stroke fill;filter:drop-shadow(0 .7cqw 0 #0008);padding-top:.12em}
+#premio .lin{width:80cqw;margin-top:3cqw}
+#premio .lin button{height:14cqw;font-size:5.8cqw;white-space:nowrap;padding:0 2cqw}
+@media (prefers-reduced-motion: reduce){#pIcone .doceG,#pPlump,.bau.abrindo::before{animation:none}}
 #topbar .toplike{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;cursor:pointer;font:800 17px/1 var(--font);color:#fff;background:#ffffff14;border:1.5px solid #ffffff38}
 #topbar .toplike:hover,#topbar .toplike:focus-visible{border-color:var(--gold);outline:none}
 #topbar .toplike .hf{display:none}#topbar .toplike[aria-pressed="true"] .hf{display:block}#topbar .toplike[aria-pressed="true"] .ho{display:none}
@@ -198,15 +388,33 @@ img.abs{display:block;pointer-events:none}
   <div class="tela" id="selecao">
     <div id="fundos"><div data-w="1" style="background-image:url(assets/fundos/mundo1.jpg)"></div><div data-w="2" style="background-image:url(assets/fundos/mundo2.jpg)"></div><div data-w="3" style="background-image:url(assets/fundos/mundo3.jpg)"></div></div>
     <div id="mapa"><div id="trilha"></div></div>
-    <div id="mTopo"><button id="mCasa" type="button" aria-label="Início" data-i18n-label="home"><svg viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10" fill="#fff"/></svg></button>
-      <div id="mTotal"><i class="s1" style="background:center/contain no-repeat url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffd21a' stroke='%23a85a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)"></i><span>0/120</span></div></div>
+    <div id="mTopo"><div class="grp"><button id="mCasa" type="button" aria-label="Início" data-i18n-label="home"><svg viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10" fill="#fff"/></svg></button></div>
+      <div class="grp"><div id="mTotal"><i class="s1" style="background:center/contain no-repeat url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z' fill='%23ffd21a' stroke='%23a85a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E&quot;)"></i><span>0/120</span></div><div class="pilDoces" id="mDoces"><i class="dc"></i><span>0</span></div></div></div>
+    <button id="mColecao" type="button" aria-label="Coleção" data-i18n-label="colecao"><i class="cabide"></i><b data-i18n="colecao">Coleção</b><span class="novo">!</span></button>
   </div>
+  <!-- COLECAO DE PLUMPS (metagame 2026-12-03): provar, comprar com doces, vestir -->
+  <div class="tela" id="colecao">
+    <div id="cFundo"></div>
+    <div id="cTopo"><button id="cVolta" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 data-i18n="colecao">Coleção</h2><div class="pilDoces" id="cDoces"><i class="dc"></i><span>0</span></div></div>
+    <div id="cPalco"><div id="cLuz"></div><div id="cPodio"></div><div id="cPlump"></div></div>
+    <div id="cInfo"><div id="cFaixa"><b id="cNome"></b></div><button id="cAcao" type="button"></button></div>
+    <div id="cPainel"><div id="cAbas"><button type="button" data-aba="cor" data-i18n="abaCores">Cores</button><button type="button" data-aba="acess" data-i18n="abaAcess">Acessórios</button></div><div id="cGrade"></div></div>
+  </div>
+  <div id="premio" role="dialog" aria-modal="true"><div class="cartao"><div class="raios"></div><h2 id="pTit"></h2><div id="pIcone"></div><p id="pTxt"></p>
+    <div class="lin"><button id="pOk" type="button" data-i18n="oba">Oba!</button><button id="pUsar" type="button" data-i18n="usarAgora" hidden>Usar agora</button></div></div></div>
+  <button id="tColecao" type="button" aria-label="Coleção" data-i18n-label="colecao"></button>
   <div id="fade"></div>
 </div></div>
 <div id="adbar" aria-label="Advertisement" data-i18n-label="ad"><div class="ad-slot" data-ad-slot-key="ADSENSE_SLOT_GAME"></div></div>
+<script>/* rota #jogo=N (1a visita ou fase aberta): cria o quadro da fase ja aqui, sem esperar o menu.js baixar (medido: 0,4-0,6 s a menos) */
+(function () { var j = /jogo=(\d+)/.exec(location.hash); if (!j) return; var P = 'play.html?fase=';
+  var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(fase|missao|dentro)=/.test(p); });
+  var f = document.createElement('iframe'); f.id = 'jogoF'; f.title = 'Plump'; f.allow = 'autoplay; fullscreen'; f.className = 'on';
+  f.src = P + j[1] + (/missao/.test(location.hash) ? '&missao=1' : '') + '&dentro=1' + (q.length ? '&' + q.join('&') : ''); document.body.appendChild(f); })();
+</script>
 <script type="importmap">{"imports":{"three":"/lib/three/0.186.0/build/three.module.js"}}</script>
-<script type="module" src="menu.js?v=ef72ec56"></script>
-<script type="module" src="vitrine.js?v=d13afc19"></script>
+<script type="module" src="menu.js?v=f2c19472"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7f9a5c4a463b4b799b86c338ccb2bc99"}'></script><!-- End Cloudflare Web Analytics -->
 <!--guide--><style>
 html.bg-hasg,html.bg-hasg body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}

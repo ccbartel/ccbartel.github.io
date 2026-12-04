@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#2a1408">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="i18n.js?v=6d5ce900"></script>
+<script src="i18n.js?v=385d0481"></script>
 <script src="../scorecard.js?v=6c095f5f" defer></script>
-<script src="../social.js?v=903658ef" defer></script>
+<script src="../social.js?v=0582b627" defer></script>
 <script src="social-ui.js" defer></script>
 <script src="../community.js?v=2a465799" defer></script>
 <script src="../install.js?v=2e364041" defer></script>
@@ -116,6 +116,10 @@ html,body{background:var(--bg0)}
 .doces{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin-top:.5cqw}
 .doces i{width:11cqw;height:11cqw;background:center/contain no-repeat}
 .doces b{font:400 11cqw/1 var(--lg);color:var(--ink);padding-top:.12em}
+/* metagame: cofrinho de doces da colecao (os doces da fase entram contando) */
+.banco{display:flex;align-items:center;justify-content:center;gap:1.6cqw;margin:1.2cqw auto 0;padding:1.2cqw 4cqw 1cqw;border-radius:9cqw;background:#fff4dc;border:.5cqw solid #a85a00;width:max-content;font:800 4.2cqw/1 var(--font);color:#7a3a00}
+.banco i{width:6cqw;height:6cqw;background:center/contain no-repeat}.banco b{font:400 6cqw/1 var(--lg);color:#7a3a00;padding-top:.12em}
+.banco.pula{animation:bancoPula .25s ease-out}@keyframes bancoPula{40%{scale:1.12}}
 #puTimer{position:absolute;left:50%;top:30cqw;translate:-50% 0;display:none;z-index:5;padding:1.2cqw 4cqw .6cqw;border-radius:5cqw;background:linear-gradient(#9fe3ff,#2f9be0);border:.7cqw solid #fff;
   box-shadow:0 .97cqw 0 #0007;font:400 7cqw/1 var(--lg);color:#fff;-webkit-text-stroke:.07em #0b4a7a;paint-order:stroke fill;pointer-events:none}
 /* janelas */
@@ -287,6 +291,7 @@ html,body{background:var(--bg0)}
     <h2 class="tit" id="endTitle">Passou!</h2><p class="sub" id="endSub">Fase 1</p><div class="tot40" id="endTot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="#ffd23a" stroke="#ffd23a" stroke-width="1.6" stroke-linejoin="round"/></svg><span></span></div>
     <div class="stars3"><i><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gE0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffd23a"/><stop offset="1" stop-color="#f39200"/></linearGradient><clipPath id="cE0"><path d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="7" stroke-linejoin="round"/></clipPath></defs><path class="ct" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="15" stroke-linejoin="round"/><path class="cp" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round" style="fill:url(#gE0);stroke:url(#gE0)"/><path class="cp0" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#cE0)"><path class="bd" d="M50.0,22.0 L59.1,40.5 L79.5,43.4 L64.7,57.8 L68.2,78.1 L50.0,68.5 L31.8,78.1 L35.3,57.8 L20.5,43.4 L40.9,40.5 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linejoin="round"/><rect class="sh" x="-40" y="-10" width="18" height="130" fill="#fff" opacity=".6"/></g><ellipse class="hl" cx="38" cy="38" rx="9" ry="5.2" fill="#fff" opacity=".85" transform="rotate(-35 38 38)"/><circle class="hl" cx="48" cy="31" r="2.6" fill="#fff" opacity=".85"/></svg></i><i><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gE1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffd23a"/><stop offset="1" stop-color="#f39200"/></linearGradient><clipPath id="cE1"><path d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="7" stroke-linejoin="round"/></clipPath></defs><path class="ct" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="15" stroke-linejoin="round"/><path class="cp" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round" style="fill:url(#gE1);stroke:url(#gE1)"/><path class="cp0" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#cE1)"><path class="bd" d="M50.0,22.0 L59.1,40.5 L79.5,43.4 L64.7,57.8 L68.2,78.1 L50.0,68.5 L31.8,78.1 L35.3,57.8 L20.5,43.4 L40.9,40.5 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linejoin="round"/><rect class="sh" x="-40" y="-10" width="18" height="130" fill="#fff" opacity=".6"/></g><ellipse class="hl" cx="38" cy="38" rx="9" ry="5.2" fill="#fff" opacity=".85" transform="rotate(-35 38 38)"/><circle class="hl" cx="48" cy="31" r="2.6" fill="#fff" opacity=".85"/></svg></i><i><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gE2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".42" stop-color="#ffd23a"/><stop offset="1" stop-color="#f39200"/></linearGradient><clipPath id="cE2"><path d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="7" stroke-linejoin="round"/></clipPath></defs><path class="ct" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="15" stroke-linejoin="round"/><path class="cp" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round" style="fill:url(#gE2);stroke:url(#gE2)"/><path class="cp0" d="M50.0,13.0 L61.8,36.8 L88.0,40.6 L69.0,59.2 L73.5,85.4 L50.0,73.0 L26.5,85.4 L31.0,59.2 L12.0,40.6 L38.2,36.8 Z" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#cE2)"><path class="bd" d="M50.0,22.0 L59.1,40.5 L79.5,43.4 L64.7,57.8 L68.2,78.1 L50.0,68.5 L31.8,78.1 L35.3,57.8 L20.5,43.4 L40.9,40.5 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linejoin="round"/><rect class="sh" x="-40" y="-10" width="18" height="130" fill="#fff" opacity=".6"/></g><ellipse class="hl" cx="38" cy="38" rx="9" ry="5.2" fill="#fff" opacity=".85" transform="rotate(-35 38 38)"/><circle class="hl" cx="48" cy="31" r="2.6" fill="#fff" opacity=".85"/></svg></i></div>
     <div class="doces"><i class="icDoce"></i><b id="endDoces">0/0</b></div>
+    <div class="banco" id="endBanco" hidden><span data-i18n="cofre">Seus doces</span><i class="icDoce"></i><b id="endBancoN">0</b></div>
     <p class="meta" id="endMeta"></p>
     <div id="misRes" hidden></div>
     <button class="bt big prim" id="btNext" type="button" data-i18n="next">Próxima ▶</button>
@@ -297,7 +302,7 @@ html,body{background:var(--bg0)}
   <div id="err"></div>
 </div></div>
 <div id="adbar" aria-label="Advertisement" data-i18n-label="ad"><div class="ad-slot" data-ad-slot-key="ADSENSE_SLOT_GAME"></div></div>
-<script type="module" src="game.js?v=e1057abb"></script>
+<script type="module" src="game.js?v=6db1b658"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7f9a5c4a463b4b799b86c338ccb2bc99"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
