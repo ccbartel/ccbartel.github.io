@@ -364,4 +364,49 @@ header.site #bg-today .td-side{padding:5px 10px}
 .rail-row .card .info{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rail-row .card{position:relative}
 @media (min-width:1000px){.rail-row .card{width:calc((100% - 5*14px - 4px)/6)}}
-@media (max-width:520px){.hx>.hbp .hbp-shots{display:none}.hx>.hbp{padding:16px 0}header.site{padding:8px 0}}
+@media (max-width:520px){.hx>.hbp{padding:16px 0}.hx>.hbp .hbp-s{width:112px}header.site{padding:8px 0}}
+
+/* 2026-12-05: prints de gameplay nos cards pequenos do destaque + botao do desafio sem ficar translucido */
+.hx-card{flex-wrap:wrap}
+.hx-sh{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.hx-sh img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 10px #0008}
+@media (max-width:900px){.hx-card{flex-direction:row;align-items:center}.hx-th{width:92px}.hx-side{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.hx-side{grid-template-columns:1fr}}
+header.site #bg-today .td-go,header.site #bg-today .td-done,header.site #bg-today .td-tx small,header.site #bg-today .td-tx b,header.site #bg-today .td-tx span,header.site #bg-today .td-tx em{position:relative;z-index:1}
+/* 2026-12-05: destaque compacto no celular */
+@media (max-width:520px){
+.hx{gap:10px}.hx-side{gap:10px}
+.hx>.hbp{padding:12px 0 10px;gap:10px;border-radius:20px}
+.hx>.hbp .hbp-txt{gap:6px}.hx>.hbp .hbp-logo{flex-direction:row;gap:.3em;align-items:baseline;transform:rotate(-2deg)}
+.hx>.hbp .hbp-logo span{font-size:38px}.hx>.hbp .hbp-logo span+span{font-size:34px;margin-left:0}
+.hx>.hbp .hbp-d{font-size:13px;line-height:1.3;max-width:none}
+.hx>.hbp .hbp-btn{font-size:17px;padding:9px 22px 7px}
+.hx>.hbp .hbp-s{width:84px}.hx>.hbp .hbp-s img{aspect-ratio:3/4;border-radius:12px;border-width:2px}.hx>.hbp .hbp-track{gap:10px}.hx>.hbp .hbp-s figcaption{font-size:11px;padding:5px 8px 4px;bottom:5px}
+.hx-card{padding:10px;gap:8px 10px;border-radius:18px;align-items:center}
+.hx-th{display:none}
+.hx-tx{flex:1 1 0}.hx-tx b{font-size:19px}
+.hx-go{margin-top:2px;padding:7px 12px 5px;font-size:13px;align-self:center;flex:none;order:2}
+.hx-card{flex-wrap:wrap}.hx-tx{order:1}
+.hx-sh{order:3;gap:6px}.hx-sh img{aspect-ratio:1/1;border-width:2px;border-radius:9px}
+}
+@media (max-width:520px){
+.hx-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:10px;row-gap:6px;align-items:center}
+.hx-tx{display:contents}
+.hx-tx small{grid-column:1;grid-row:1;align-self:end}.hx-tx b{grid-column:1;grid-row:2;align-self:start}
+.hx-go{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+.hx-sh{grid-column:1/3;grid-row:3}
+}
+/* 2026-12-05: Bumpets no mesmo estilo dos outros (celular) */
+@media (max-width:520px){
+.hx>.hbp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:10px;row-gap:6px;align-items:center;padding:10px 0 10px 10px;text-align:left}
+.hx>.hbp .hbp-txt{display:contents}
+.hx>.hbp .hbp-tag{grid-column:1;grid-row:1;justify-self:start;align-self:end;background:none;color:var(--gold2);padding:0;font-size:11px}
+.hx>.hbp .hbp-logo{grid-column:1;grid-row:2;align-self:start;transform:none;margin:0}
+.hx>.hbp .hbp-logo span{font-size:22px;-webkit-text-stroke:0;text-shadow:none;line-height:1.1}.hx>.hbp .hbp-logo span+span{font-size:22px}
+.hx>.hbp .hbp-d{display:none}
+.hx>.hbp .hbp-btn{grid-column:2;grid-row:1/3;align-self:center;margin-right:10px;font:800 14px/1 var(--title);padding:8px 14px 6px;box-shadow:none;border-radius:10px}
+.hx>.hbp .hbp-shots{grid-column:1/3;grid-row:3}
+.hx>.hbp .hbp-s{width:92px}.hx>.hbp .hbp-s img{aspect-ratio:1/1}
+}
+/* 2026-12-05: categorias compactas no celular */
+@media (max-width:520px){.tiles{gap:8px;margin-bottom:12px}.tile{flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:12px;font-size:13px;text-align:left}.tile span{font-size:18px}}
