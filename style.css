@@ -410,3 +410,35 @@ header.site #bg-today .td-go,header.site #bg-today .td-done,header.site #bg-toda
 }
 /* 2026-12-05: categorias compactas no celular */
 @media (max-width:520px){.tiles{gap:8px;margin-bottom:12px}.tile{flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:12px;font-size:13px;text-align:left}.tile span{font-size:18px}}
+/* 2026-12-05: PC sem espaco vazio no destaque - cards laterais no formato compacto e prints do Bumpets maiores */
+@media (min-width:901px){
+.hx-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:12px;row-gap:8px;align-items:center;padding:14px}
+.hx-th{display:none}
+.hx-tx{display:contents}
+.hx-tx small{grid-column:1;grid-row:1;align-self:end}.hx-tx b{grid-column:1;grid-row:2;align-self:start}
+.hx-go{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+.hx-sh{grid-column:1/3;grid-row:3}
+.hx>.hbp{align-content:space-between}
+}
+/* 2026-12-05: PC - texto do Bumpets em 2 colunas (sem vazio a direita) e prints maiores */
+@media (min-width:901px){
+.hx>.hbp{align-content:start}
+.hx>.hbp .hbp-txt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:32px;row-gap:8px;align-items:center}
+.hx>.hbp .hbp-tag{grid-column:1;grid-row:1;justify-self:start}
+.hx>.hbp .hbp-logo{grid-column:1;grid-row:2}
+.hx>.hbp .hbp-d{grid-column:2;grid-row:1/3;align-self:start;margin:0;max-width:34ch;padding-top:34px}
+.hx>.hbp .hbp-btn{grid-column:2;grid-row:2;align-self:end;justify-self:start;margin-bottom:6px}
+.hx>.hbp .hbp-s{width:clamp(130px,12vw,176px)}
+}
+/* 2026-12-05: 4 quadros iguais (Bumpets Party, The Last Driver, Plump, Crazy Parking) em 2x2 */
+.hx.hx4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hx4 .hx-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:12px;row-gap:8px;align-items:center;padding:14px;flex-direction:initial}
+.hx4 .hx-th{display:none}
+.hx4 .hx-tx{display:contents}
+.hx4 .hx-tx small{grid-column:1;grid-row:1;align-self:end}.hx4 .hx-tx b{grid-column:1;grid-row:2;align-self:start}
+.hx4 .hx-go{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+.hx4 .hx-sh{grid-column:1/3;grid-row:3;margin:0}
+.hx4 .hx-sh img{aspect-ratio:1/1}
+.hx-card[data-game=bumpets-party]{background:linear-gradient(135deg,#1e3f8f,#0b1736);border-color:#f7b60c}
+.hx-card[data-game=crazy-parking]{background:linear-gradient(135deg,#2c7fd8,#124a92 55%,#0b1736);border-color:#ff8a2a}
+@media (max-width:640px){.hx.hx4{grid-template-columns:1fr;gap:10px}.hx4 .hx-card{padding:10px;row-gap:6px}}
