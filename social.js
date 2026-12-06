@@ -203,7 +203,11 @@
     var mob = false; try { mob = matchMedia("(pointer:coarse)").matches; } catch (e) {}
     return {lang: String(document.documentElement.lang || "").slice(0, 2).toLowerCase(), mobile: mob, ref: ref};
   }
+  // Pagina de fase aberta num quadro DENTRO do menu do mesmo jogo (?dentro=1, Plump 2026-12-03): abertura, carregamento e saida
+  // ja sao gravados pela pagina do menu; as partidas vao pelo BG_SOCIAL do menu (o jogo chama parent.BG_SOCIAL).
+  var EMBED = false; try { EMBED = window.parent !== window && /[?&]dentro=1(&|$)/.test(location.search); } catch (e) {}
   function event(game, kind, d) {
+    if (EMBED && (kind === "open" || kind === "ready" || kind === "leave")) return Promise.resolve(false);
     d = d || {}; game = game || EV.game; if (!game) return Promise.resolve(false);
     var b = evBase(), body = {p_game: game, p_kind: kind, p_device: device(), p_mode: d.mode || null, p_secs: d.secs == null ? null : Math.round(d.secs),
       p_score: d.score == null ? null : Math.round(d.score), p_reason: d.reason || null, p_lang: b.lang || null, p_mobile: b.mobile, p_ref: b.ref || null, p_test: TEST, p_ua: uaShort()};

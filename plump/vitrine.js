@@ -10,14 +10,14 @@ var ITENS = [
   // PlumpColor 0 (o Plump de sempre)
   { id: "verde", cor: [0.5, 0.8, 0.3], preco: 30 },
   { id: "azul", cor: [0, 0.45, 1], preco: 60 },
-  { id: "rosa", cor: [1, 0.2, 1], preco: 100 },
-  { id: "amarelo", cor: [0.95, 0.7, 0.1], preco: 150 },
-  { id: "vermelho", cor: [1, 0, 0], preco: 200 },
+  { id: "rosa", cor: [1, 0.2, 1], preco: 150 },
+  { id: "amarelo", cor: [0.95, 0.7, 0.1], preco: 225 },
+  { id: "vermelho", cor: [1, 0, 0], preco: 300 },
   // cores com padrao (acessorios.js aplicaPadrao): 1 bolinhas, 2 espiral de bala, 3 listras
   // desenho dos padroes = a propria cor mais clara, nao branco (menos contraste; dele 2026-12-04)
-  { id: "laranja_bol", cor: [1, 0.4, 0], padrao: 1, cor2: [1, 0.72, 0.45], preco: 120 },
-  { id: "azul_esp", cor: [0, 0.45, 1], padrao: 2, cor2: [0.55, 0.8, 1], preco: 150 },
-  { id: "rosa_list", cor: [1, 0.2, 1], padrao: 3, cor2: [1, 0.66, 1], preco: 180 },
+  { id: "laranja_bol", cor: [1, 0.4, 0], padrao: 1, cor2: [1, 0.72, 0.45], preco: 180 },
+  { id: "azul_esp", cor: [0, 0.45, 1], padrao: 2, cor2: [0.55, 0.8, 1], preco: 225 },
+  { id: "rosa_list", cor: [1, 0.2, 1], padrao: 3, cor2: [1, 0.66, 1], preco: 270 },
   { id: "chapeu", acess: true, bau: 5 },
   // o gorro de inverno do original (fases 17-32), agora em todas
   { id: "branco", cor: [0.93, 0.95, 1], bau: 3 },
@@ -29,10 +29,10 @@ var ITENS = [
   { id: "laco", acess: true, preco: 50 },
   { id: "bigode", acess: true, preco: 70 },
   { id: "oculos", acess: true, preco: 90 },
-  { id: "boneP", acess: true, preco: 110 },
-  { id: "gato", acess: true, preco: 100 },
-  { id: "bone", acess: true, preco: 130 },
-  { id: "palhaco", acess: true, preco: 150 },
+  { id: "boneP", acess: true, preco: 165 },
+  { id: "gato", acess: true, preco: 150 },
+  { id: "bone", acess: true, preco: 195 },
+  { id: "palhaco", acess: true, preco: 225 },
   // peruca arco-iris + nariz vermelho (pedido dele 2026-12-04)
   { id: "coroa", acess: true, bau: 11 }
 ];
@@ -367,7 +367,8 @@ var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
 var texLoader = new THREE.TextureLoader();
 var TEX = {};
 var GLB = {};
-var tex = (path) => TEX[path] ??= new Promise((res, rej) => texLoader.load(path, (t) => {
+var WEBP_EXT = /textures\/(bkg_1|choco|bocamonstro|corpomonstro)\.png$/;
+var tex = (path) => TEX[path] ??= new Promise((res, rej) => texLoader.load(path.replace(WEBP_EXT, "textures/$1.webp"), (t) => {
   t.flipY = false;
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;

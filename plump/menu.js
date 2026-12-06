@@ -15,14 +15,14 @@ var ITENS = [
   // PlumpColor 0 (o Plump de sempre)
   { id: "verde", cor: [0.5, 0.8, 0.3], preco: 30 },
   { id: "azul", cor: [0, 0.45, 1], preco: 60 },
-  { id: "rosa", cor: [1, 0.2, 1], preco: 100 },
-  { id: "amarelo", cor: [0.95, 0.7, 0.1], preco: 150 },
-  { id: "vermelho", cor: [1, 0, 0], preco: 200 },
+  { id: "rosa", cor: [1, 0.2, 1], preco: 150 },
+  { id: "amarelo", cor: [0.95, 0.7, 0.1], preco: 225 },
+  { id: "vermelho", cor: [1, 0, 0], preco: 300 },
   // cores com padrao (acessorios.js aplicaPadrao): 1 bolinhas, 2 espiral de bala, 3 listras
   // desenho dos padroes = a propria cor mais clara, nao branco (menos contraste; dele 2026-12-04)
-  { id: "laranja_bol", cor: [1, 0.4, 0], padrao: 1, cor2: [1, 0.72, 0.45], preco: 120 },
-  { id: "azul_esp", cor: [0, 0.45, 1], padrao: 2, cor2: [0.55, 0.8, 1], preco: 150 },
-  { id: "rosa_list", cor: [1, 0.2, 1], padrao: 3, cor2: [1, 0.66, 1], preco: 180 },
+  { id: "laranja_bol", cor: [1, 0.4, 0], padrao: 1, cor2: [1, 0.72, 0.45], preco: 180 },
+  { id: "azul_esp", cor: [0, 0.45, 1], padrao: 2, cor2: [0.55, 0.8, 1], preco: 225 },
+  { id: "rosa_list", cor: [1, 0.2, 1], padrao: 3, cor2: [1, 0.66, 1], preco: 270 },
   { id: "chapeu", acess: true, bau: 5 },
   // o gorro de inverno do original (fases 17-32), agora em todas
   { id: "branco", cor: [0.93, 0.95, 1], bau: 3 },
@@ -34,10 +34,10 @@ var ITENS = [
   { id: "laco", acess: true, preco: 50 },
   { id: "bigode", acess: true, preco: 70 },
   { id: "oculos", acess: true, preco: 90 },
-  { id: "boneP", acess: true, preco: 110 },
-  { id: "gato", acess: true, preco: 100 },
-  { id: "bone", acess: true, preco: 130 },
-  { id: "palhaco", acess: true, preco: 150 },
+  { id: "boneP", acess: true, preco: 165 },
+  { id: "gato", acess: true, preco: 150 },
+  { id: "bone", acess: true, preco: 195 },
+  { id: "palhaco", acess: true, preco: 225 },
   // peruca arco-iris + nariz vermelho (pedido dele 2026-12-04)
   { id: "coroa", acess: true, bau: 11 }
 ];
@@ -871,6 +871,15 @@ var calcVB = () => {
 };
 calcVB();
 
+// src/plump/_bundle_tmp/ads.js
+function preparaAnuncios() {
+}
+function oferece(bt) {
+  bt.hidden = true;
+  return () => {
+  };
+}
+
 // src/plump/_bundle_tmp/menu.js
 faixa("musica");
 var T2 = (k, f) => window.PL_I18N ? window.PL_I18N.t(k, f) : k;
@@ -909,6 +918,7 @@ function fundo(tema, part) {
 }
 var G = { folhas: [], part: "folha.png", acc: 0 };
 function abreTitulo() {
+  document.documentElement.dataset.mundo = 1;
   $("colecao").classList.remove("on");
   vitrineModo("titulo");
   $("stage").insertBefore($("folhas"), $("stage").firstChild);
@@ -1024,6 +1034,39 @@ function caminhoSVG(atual) {
 }
 var CADEADO = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="15.5" r="1.6" fill="#7d7787"/></svg>';
 var mapaFoco = 1;
+var bauFluxo = null;
+var bauProntoK = () => {
+  const t = totalEstrelas(), b = BAUS.find((x) => !bauAberto(x.k) && t >= x.estrelas);
+  return b ? b.k : 0;
+};
+function rolaMapa(cqw, suave) {
+  const M2 = $("mapa"), alvo = cqw * $("stage").clientWidth / 100 - M2.clientHeight * 0.58;
+  if (suave && MOVE) M2.scrollTo({ top: alvo, behavior: "smooth" });
+  else M2.scrollTop = alvo;
+  setTimeout(fundoPorRolagem, suave ? 700 : 0);
+}
+function seguirFluxo() {
+  const f = bauFluxo;
+  if (!f || tela !== "mapa" || jogoAberto) {
+    bauFluxo = null;
+    return;
+  }
+  const k = bauProntoK();
+  if (k) {
+    rolaMapa(topo(bauNo(k) - 1), true);
+    return;
+  }
+  bauFluxo = null;
+  rolaMapa(topo(f.prox - 1), true);
+  setTimeout(() => {
+    if (tela !== "mapa" || jogoAberto) return;
+    if (f.novo) f.novo();
+    else pulaPara(f.prox);
+    setTimeout(() => {
+      if (tela === "mapa" && !jogoAberto) irPara("#jogo=" + f.prox);
+    }, f.novo ? 1500 : 1e3);
+  }, 750);
+}
 function abreMapa(foco) {
   tela = "mapa";
   $("selecao").classList.add("on");
@@ -1037,6 +1080,13 @@ function abreMapa(foco) {
   const zerou = sessionStorage.getItem("plump_zerou");
   sessionStorage.removeItem("plump_zerou");
   if (zerou !== null) setTimeout(() => cartaoZerou($("stage"), { titulo: T2("zerou"), sub: T2(+zerou >= 120 ? "zerouSub3" : "zerouSub"), botao: T2("uhu"), estrelas: +zerou, som: () => toca("festa") }), 500);
+  const bf = /bau=(\d+)&prox=(\d+)/.exec(location.hash);
+  bauFluxo = null;
+  if (bf && bauProntoK()) {
+    bauFluxo = { prox: +bf[2] };
+    foco = bauNo(bauProntoK());
+  }
+  if (bf) history.replaceState(history.state, "", "#fases=" + bf[2]);
   mapaFoco = foco || atual;
   const TR = $("trilha");
   TR.style.height = MH + "cqw";
@@ -1070,7 +1120,7 @@ function abreMapa(foco) {
   const px = (cqw) => cqw * $("stage").clientWidth / 100;
   M2.scrollTop = px(topo(mapaFoco - 1)) - M2.clientHeight * 0.58;
   fundoPorRolagem();
-  if (novo) setTimeout(() => {
+  const animaNovo = () => {
     pulaPara(novo);
     setTimeout(() => {
       const b = TR.querySelector(`.no[data-n="${novo}"]`);
@@ -1080,12 +1130,17 @@ function abreMapa(foco) {
       b.insertAdjacentHTML("afterend", `<div class="estrelas" style="left:${NOS_X[novo - 1]}cqw;top:${topo(novo - 1) + 10}cqw"><i class="s0"></i><i class="s0"></i><i class="s0"></i></div>`);
       b.animate([{ transform: "scale(.4)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 450, easing: "ease-out" });
     }, 450);
-  }, 700);
+  };
+  if (novo) {
+    if (bauFluxo) bauFluxo.novo = animaNovo;
+    else setTimeout(animaNovo, 700);
+  }
 }
 function fundoPorRolagem() {
   const M2 = $("mapa"), meio = (M2.scrollTop + M2.clientHeight / 2) * 100 / $("stage").clientWidth;
   const w = meio < topo(32) + 17 ? 3 : meio < topo(16) + 17 ? 2 : 1;
   for (const d of $("fundos").children) d.classList.toggle("on", +d.dataset.w === w);
+  document.documentElement.dataset.mundo = w;
   if (G.mundoMapa !== w) {
     G.mundoMapa = w;
     G.part = MUNDOS[w].part;
@@ -1133,7 +1188,7 @@ var corCSS = (id) => {
   if (it.padrao === 3) return `repeating-linear-gradient(45deg,${c} 0 14%,${c2} 14% 24%)`;
   return base;
 };
-var bolaHTML = (id) => id === "chapeu" ? '<i class="bola ac" style="background-image:url(assets/menu/gorro.png)"></i>' : ehAcess(id) ? `<i class="bola ac" style="background-image:url(&quot;${svgURL(id)}&quot;)"></i>` : `<i class="bola" style="background:${corCSS(id)}"></i>`;
+var bolaHTML = (id) => id === "chapeu" ? '<i class="bola ac" style="background-image:url(assets/menu/gorro.webp)"></i>' : ehAcess(id) ? `<i class="bola ac" style="background-image:url(&quot;${svgURL(id)}&quot;)"></i>` : `<i class="bola" style="background:${corCSS(id)}"></i>`;
 function pintaDoces(pula) {
   if ($("mColecao")) avisoColecao();
   for (const id of ["mDoces", "cDoces"]) {
@@ -1153,11 +1208,12 @@ function bauSVG2(aberto, roxo) {
   return bauSVG(aberto ? 105 : 0, roxo);
 }
 var bauRoxo = (b) => typeof b.premio === "string";
+var DEITADO = matchMedia("(pointer:fine) and (min-aspect-ratio: 1/1)");
 function bausHTML() {
   const tot = totalEstrelas();
   let h = BAU_DEFS;
   for (const b of BAUS) {
-    const n = bauNo(b.k), i = n - 1, x = NOS_X[i] + (NOS_X[i] > 50 ? -24 : 24), y = topo(i) + 2, aberto = bauAberto(b.k), pronto = !aberto && tot >= b.estrelas;
+    const n = bauNo(b.k), i = n - 1, x = NOS_X[i] + (NOS_X[i] > 50 ? -1 : 1) * (DEITADO.matches ? 40 : 24), y = topo(i) + 2, aberto = bauAberto(b.k), pronto = !aberto && tot >= b.estrelas;
     h += `<button class="bau ${aberto ? "aberto" : pronto ? "pronto" : "fechado"}" type="button" data-k="${b.k}" style="left:${x}cqw;top:${y}cqw" aria-label="${T2("bauTit")} ${b.estrelas}\u2605">${bauSVG2(aberto, bauRoxo(b))}${aberto ? "" : `<span class="rot">${pronto ? T2("abrir") : `<i class="st"></i>${b.estrelas}`}</span>`}</button>`;
   }
   return h;
@@ -1317,6 +1373,8 @@ function toqueBau(el) {
   requestAnimationFrame(quadro2);
 }
 var premioAntes = null;
+var cancelaX2 = () => {
+};
 function premio(b, antes) {
   const P2 = $("premio"), item = typeof b.premio === "string";
   premioAntes = item ? null : antes;
@@ -1326,6 +1384,17 @@ function premio(b, antes) {
   $("pUsar").hidden = !item;
   P2.dataset.item = item ? b.premio : "";
   P2.dataset.qtd = item ? "" : b.premio;
+  cancelaX2();
+  if (!item) cancelaX2 = oferece($("pX2"), () => {
+    ganhaDoces(b.premio);
+    toca("festa");
+    P2.dataset.qtd = 2 * b.premio;
+    const q2 = $("pTxt").querySelector(".qtd");
+    if (q2) {
+      q2.textContent = "+" + 2 * b.premio;
+      q2.animate([{ scale: "1" }, { scale: "1.35" }, { scale: "1" }], { duration: 420, easing: "ease-out" });
+    }
+  }, (on) => musica(on));
   P2.dataset.volta = tela;
   if (item) {
     vitrineModo("premio", $("pPlump"));
@@ -1352,8 +1421,10 @@ function premio(b, antes) {
   for (const bt of P2.querySelectorAll(".lin button")) bt.animate([{ translate: "0 6cqw", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 360, delay: 520, easing: "cubic-bezier(.3,1.4,.6,1)", fill: "backwards" });
 }
 function fechaPremio() {
+  cancelaX2();
   const P2 = $("premio"), qtd = +P2.dataset.qtd || 0, de = qtd && MOVE ? centro($("pIcone")) : null;
   P2.classList.remove("on");
+  if (bauFluxo && tela === "mapa") setTimeout(seguirFluxo, qtd ? 1500 : 600);
   if (window.__vitrine) window.__vitrine.recarrega();
   if (P2.dataset.item && tela === "mapa") vitrineModo("mapa", $("mPlump"));
   if (!qtd) {
@@ -1642,7 +1713,7 @@ function rota() {
 }
 window.addEventListener("hashchange", rota);
 var PAG = "play.html?fase=";
-var VIT = "./vitrine.js?v=57dafc17";
+var VIT = "./vitrine.js?v=eaaa8989";
 var vitPedida = false;
 function vitrine() {
   if (vitPedida) return;
@@ -1716,6 +1787,7 @@ function preCarrega() {
   if (!quadroF && !jogoAberto) criaQuadro(proxima(), false);
 }
 addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preCarrega), 1200));
+addEventListener("load", () => setTimeout(preparaAnuncios, 2500));
 var last = performance.now();
 function quadro(now) {
   requestAnimationFrame(quadro);
