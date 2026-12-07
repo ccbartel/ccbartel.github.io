@@ -182,6 +182,9 @@ body.inmenu #controls, body.inmenu #info, body.inmenu .round, body.inmenu #lifeb
 .nrk-up { position: absolute; right: 10px; top: -16px; padding: 3px 10px; border-radius: 10px; background: #36c24a; color: #fff; font: 700 16px/1 var(--nf); font-style: normal; text-transform: uppercase; box-shadow: 0 0 0 3px #2a1306; animation: nrkBadge .45s cubic-bezier(.2,1.6,.4,1); } @keyframes nrkBadge { from { scale: 1.6; rotate: -10deg; opacity: 0; } to { scale: 1; rotate: 0deg; opacity: 1; } }
 #nuiGar .gmis { z-index: 40; top: calc(var(--top) + 6px); left: 50%; transform: none; translate: -50% 0; white-space: nowrap; pointer-events: auto; cursor: pointer; padding: 14px 20px 16px; overflow: visible; }
 @media (min-aspect-ratio: 4/3) and (min-width: 700px) { #nuiGar .gmis { left: 28%; } }   /* deitado: no meio da area do carro (o painel fica a direita) */
+@media (max-aspect-ratio: 1/1) and (min-width: 340px) { #nuiGar .gst { top: calc(var(--top) + 14px); left: 54px; width: 140px; } }   /* 2026-12-07 (print dele, M34): atributos ao lado do botao voltar, longe do carro (antes 74-200 px, em cima da arma); 390->340 px: o M34 tem 384 px de largura e ficava de fora */
+@media (max-aspect-ratio: 1/1) { #nuiGar .gmis { top: calc(var(--top) + 170px); } #nuiGar .gmis.ntoast { padding-right: 24px; } }
+@media (max-aspect-ratio: 1/1) { #nuiGar .gmis .nck, #nui #nuiToast .nck { width: 26px; height: 26px; right: -11px; top: -12px; font-size: 15px; border-width: 2px; box-shadow: 0 0 0 2px #2a1306, 0 2px 0 1px #000a; } #nui #nuiToast.ntoast { padding-right: 22px; } }   /* 2026-12-07 (print dele): o check verde era grande demais e tapava o fim de 'CONCLUIDA' */   /* o selo verde (canto direito) cobria o fim de 'CONCLUIDA' */   /* 2026-12-07 (print dele): 'Missao concluida' no meio da area do carro, nao em cima das moedas */
 #nuiGar .gmis[hidden] { display: none; } #nuiGar .gmis .nrank, #nuiGar .gmis .gm-go { display: none !important; }   /* 2026-12-04 (dito por ele): igual ao aviso de missao da corrida; o checklist fica no evento da patente */ #nuiGar .gmis { opacity: 1; } #nuiGar .gmis .nrank { margin: 24px 0 0; } #nuiGar .gmis .nrank b { font-size: 24px; } #nuiGar .gmis .nrk-m li { font-size: 15px; padding: 3px 8px; } #nuiGar .gmis .nrk-m li i { width: 22px; height: 22px; font-size: 12px; }
    /* deitado: em cima do carro (o painel fica a direita) */
 .nrank { flex-direction: column; align-items: stretch; } .nrank .nrk-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -299,7 +302,7 @@ html.uilock #nuiGar .gtop { z-index: 41; }   /* o contador de moedas fica aceso:
 .nhaz .hdir { width: 20px; height: 20px; transition: transform .1s; }
 .nhaz[data-dir=l] .hdir { transform: rotate(-90deg); } .nhaz[data-dir=r] .hdir { transform: rotate(90deg); }
 @keyframes nhazP { from { transform: scale(1) } to { transform: scale(1.14) } }
-.ndist .s { color: #2a1306; -webkit-text-stroke: 12px #2a1306; filter: drop-shadow(0 4px 0 #000c); }
+.ndist .s { color: #2a1306; -webkit-text-stroke: 12px #2a1306; text-shadow: 0px 10px 0 #000c, 3px 9.2px 0 #000c, -3px 9.2px 0 #000c, 5.2px 7px 0 #000c, -5.2px 7px 0 #000c, 6px 4px 0 #000c, -6px 4px 0 #000c, 5.2px 1px 0 #000c, -5.2px 1px 0 #000c; }   /* 2026-12-07: era filter drop-shadow (camada extra rasterizada a cada metro); text-shadow em anel imita a sombra do contorno */
 .ndist .f { position: relative; background: linear-gradient(180deg, #fff0a0 8%, #ffc93a 52%, #f08c00 94%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ndist small { font-size: .5em; }
 .nlife { position: absolute; left: 50%; top: calc(var(--top) + 72px); transform: translateX(-50%); width: min(62vw, 300px); height: 30px; display: flex; align-items: center; gap: 6px; }
@@ -404,7 +407,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 #nui .nfg { display: none; } #nuiEnd.nforce .nfg { display: block; }
 #nuiEnd.nforce #nuiAgain, #nuiEnd.nforce #nuiEMenu, #nuiEnd.nforce #nuiShare, #nuiEnd.nforce #nuiERank { display: none !important; }
 #nuiEnd.ntut #nuiEGarage, #nuiEnd.ntut #nuiEMenu { display: none !important; }
-#nuiEnd.nforce #nuiEGarage { height: 66px; animation: npulse .8s ease-in-out infinite alternate; } #nuiEnd.nforce #nuiEGarage b { font-size: 30px; }
+#nuiEnd.nforce #nuiEGarage { height: 66px; animation: npulse .8s ease-in-out infinite alternate; } html.uilock #nuiEnd.nforce #nuiEGarage { animation: none; }   /* 2026-12-07 (dito por ele): desativado durante as moedas = parado; pulsa so quando libera */ #nuiEnd.nforce #nuiEGarage b { font-size: 30px; }
 .nforceT { margin: 0; text-align: center; font: 700 22px/1.1 var(--nf); color: #ffd84d; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 2px 0 #000; }
 .nrow { display: flex; gap: 10px; } .nrow > * { flex: 1; min-width: 0; }
 .nbtn.sm { height: 56px; padding: 0 14px; gap: 10px; justify-content: center; } .nbtn.sm b { font-size: 24px; } .nbtn.sm svg { width: 28px; height: 28px; }
@@ -718,6 +721,7 @@ body.nui-tests #menu { display: block !important; position: fixed; inset: 0; z-i
 .ndayh .nbar2 { position: relative; width: 48px; height: 10px; border-radius: 5px; background: #0008; overflow: hidden; border: 2px solid #fff; }
 .ndayh i { display: flex; align-items: center; gap: 1px; } .ndayh i .tk { display: flex; } .ndayh i .tk svg { width: 18px; height: 18px; opacity: .9; }
 .ndayh.rec { border-color: #f7b60c; } .ndayh.rec b { color: #ffd84d; } .ndayh.rec .nbar2 { border-color: #f7b60c; }
+.ndayh { transition: opacity .35s, translate .35s; } .ndayh.auto:not(.peek) { opacity: 0; translate: -14px 0; pointer-events: none; }   /* 2026-12-07 (print dele: excesso de informacao na corrida): meta do dia e recorde so no comeco, quando avancam e na reta final */
 .ndayh .nbar2 em { position: absolute; inset: 0; background: linear-gradient(90deg, #ffe27a, #f7b60c); transform-origin: 0 50%; transform: scaleX(0); transition: transform .2s; }
 .ntoast.nday { border-color: #ffd84d; } .ntoast.nday .r { display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 34px/1.1 var(--nf); color: #ffd84d; text-shadow: 0 3px 0 #000; }
 .ntoast.nday .r .ncoin svg { width: 30px; height: 30px; } .ntoast.nday .st { display: flex; align-items: center; justify-content: center; gap: 4px; }
@@ -1085,6 +1089,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=119db605"></script>
+<script type="module" src="game.js?v=c1f80623"></script>
 
 </body></html>
