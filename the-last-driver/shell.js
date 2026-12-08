@@ -13,6 +13,13 @@
     var ah = app.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     var h = Math.min(ah, aw * 16 / 9), w = Math.floor(h * 9 / 16); h = Math.floor(w * 16 / 9);
     var tall = ah > h + 2 && aw / ah < 0.6; if (tall) h = Math.floor(ah);
+    // 2026-12-08 (dele, igual aos jogos do CrazyGames no PC): espaco mais largo que alto (PC, celular deitado) = palco 16:9; em pe continua 9:16
+    var WIDE = aw >= ah; if (WIDE) {
+      // no PC o chip "Como jogar e dicas" fica fixo no canto de baixo (guias.py: min-width 900 + mouse): o palco para acima dele
+      var gw = matchMedia('(min-width:900px) and (pointer:fine)').matches ? 56 : 0, ah2 = ah - gw;
+      w = Math.floor(Math.min(aw, ah2 * 16 / 9)); h = Math.floor(w * 9 / 16); tall = false;
+      stage.style.marginBottom = gw ? gw + "px" : ""; }
+    else stage.style.marginBottom = "";
     // celular em pe (2026-11-22, igual aos outros jogos, commit 36310dc): o palco ocupa o espaco TODO (sem sobra dos lados em nenhum aparelho).
     // O jogo no iframe ja se ajusta a qualquer formato (camera pelo aspecto real, HUD em HTML): mais largo que 9:16 so mostra mais cenario dos lados
     var FILL = matchMedia('(pointer:coarse) and (orientation:portrait),(max-width:520px)').matches;
