@@ -44,6 +44,7 @@
 
 html,body{margin:0;height:100%;background:#1a1020;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 #app{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--adH);padding:4px 16px;display:flex;align-items:center;justify-content:center;container-type:size}
+@media (min-width:900px) and (pointer:fine){#app{padding-bottom:56px}#app::before{bottom:56px!important}#app::before{border-radius:18px}#stage{clip-path:inset(0 calc(-1*min(60.77cqh,34.18cqw)) 0 round 18px)}} /* 2026-12-08 PC (chao do menu cortado na borda de baixo do 16:9): faixa do chip "Como jogar e dicas" (guias.py) fora do palco 16:9, igual ao The Last Driver; fase e menu do mesmo tamanho */
 #stage{position:relative;width:min(100cqw,56.25cqh);height:min(100cqh,177.78cqw);overflow:hidden;container-type:size;background:#f7b04c center bottom/cover no-repeat}
 @media (pointer:coarse) and (orientation:portrait),(max-width:520px){#app{padding:0}#stage{width:100cqw;height:100cqh}}
 /* computador deitado (16:9 da CrazyGames; dele 2026-12-04): menu, mapa e colecao seguem em pe no centro; as laterais mostram o cenario do mundo, desfocado */
