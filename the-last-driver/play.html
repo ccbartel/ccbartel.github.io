@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" translate="no"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media all {   /* 2026-11-28 (pedido dele): pulo/tiro sao gestos (celular) ou botoes do mouse (PC); a municao e so indicador do HUD (pilula como a das moedas), sem cara de botao */
+<!doctype html><html lang="en" translate="no"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media all {   /* 2026-11-28 (pedido dele): pulo/tiro sao gestos (celular) ou botoes do mouse (PC); a municao e so indicador do HUD (pilula como a das moedas), sem cara de botao */
   body:not(.setas) #nuiHud .nctl.r { position: absolute; display: flex !important; flex-direction: column; align-items: flex-end; gap: calc(8px * var(--k, 1)); left: auto; bottom: auto !important; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(var(--top) + 112px * var(--k, 1)); width: auto !important; height: auto !important; pointer-events: none; }
   body:not(.setas) #nuiHud .nctl.r .nround { position: static !important; pointer-events: none; width: auto !important; height: calc(40px * var(--k, 1)) !important; display: flex; align-items: center; gap: calc(5px * var(--k, 1)); padding: 0 calc(12px * var(--k, 1)) 0 calc(7px * var(--k, 1)); border-radius: 999px; color: #ffd84d; background: var(--panel); border: calc(3px * var(--k, 1)) solid #ffffffd0; box-shadow: 0 3px 0 #000a !important; outline: none !important; animation: none !important; transform: none !important; }
   body:not(.setas) #nuiHud .nctl.r .nround svg { width: calc(24px * var(--k, 1)) !important; height: calc(24px * var(--k, 1)) !important; }
@@ -423,6 +423,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 .nbuy.no::before { content: ''; flex: none; width: 15px; height: 15px; margin-right: 2px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232a1306' d='M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E"); }   /* 2026-11-28: falta moeda = cadeado */ .nbuy.max, .nbuy.on { background: #36c24a; color: #fff; } .nbuy.off { background: #4a3c36; color: #fff; }
 .nbuy:disabled { cursor: default; }
 .nmoney { display: inline-flex; align-items: center; gap: 6px; font: 700 22px/1 var(--nf); } .nmoney svg { width: 24px; height: 24px; }
+#nuiPauseP .ncol.r > .nsub { display: flex; align-items: center; justify-content: center; gap: 6px; }   /* 2026-12-08 (print dele): LOJA alinhada ao centro do numero */
 .nmsg { min-height: 22px; text-align: center; font: 700 18px/1.1 var(--nf); color: #ff8a7a; }
 /* fim de partida */
 .nend .why { margin: 0; display: grid; place-items: center; font: 700 clamp(46px, 9vh, 64px)/1 var(--nf); text-transform: uppercase; white-space: nowrap; }
@@ -469,7 +470,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 .gst .bt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; transition: width .6s cubic-bezier(.2,1.2,.4,1); }
 .gst .bt .p { background: repeating-linear-gradient(-45deg, #f7b60c99 0 4px, #f7b60c55 4px 8px); } .gst .bt .c { background: #35c94a; box-shadow: 0 0 6px #35c94a88; }
 .gst .lg { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; font-size: 9px; color: #ffffffb0; margin-top: 1px; } .gst .lg span::before { content: ''; display: inline-block; width: 14px; height: 8px; border-radius: 4px; margin-right: 5px; vertical-align: 0; } .gst .lg span::before { width: 10px; height: 6px; margin-right: 3px; }
-.gst .lg .c::before { background: #35c94a; } .gst .lg .p::before { background: repeating-linear-gradient(-45deg, #f7b60c99 0 4px, #f7b60c55 4px 8px); }
+.gst .lg { flex-wrap: wrap; row-gap: 2px; } .gst .lg span { white-space: nowrap; }   /* painel estreito (garFit): legenda quebra entre os itens, nunca no meio */ .gst .lg .c::before { background: #35c94a; } .gst .lg .p::before { background: repeating-linear-gradient(-45deg, #f7b60c99 0 4px, #f7b60c55 4px 8px); }
 .gbar { display: flex; gap: 3px; margin-top: 4px; } .gbar i { flex: 1; height: 8px; border-radius: 4px; background: #ffffff30; } .gbar i.on { background: #35c94a; }
 .gplay { flex: none; }
 .gtoast { position: absolute; left: 50%; top: calc(var(--top) + 70px); transform: translateX(-50%); padding: 8px 18px; border-radius: 16px; font: 700 20px/1.1 var(--nf); background: #c81e14; border: 3px solid #fff; opacity: 0; pointer-events: none; white-space: nowrap; }
@@ -605,7 +606,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 /* tutorial de controles (2026-11-22): mao mostra cada controle e espera a pessoa fazer */
 #nuiTut { position: absolute; inset: 0; pointer-events: none; z-index: 6; --s: var(--kb, 1); }
 /* 2026-12-04: anuncios (continuar / 2x moedas) */
-#nuiRev { z-index: 30; } #nuiRevNo { font: 700 22px/1 var(--nf); height: 50px; color: #fff; } body.rev-on #nuiTut { visibility: hidden; } #nuiRev .nrev { align-items: stretch; } #nuiRev h2 { margin-bottom: 4px; }
+#nuiRev { z-index: 30; }  body.rev-on #nuiTut { visibility: hidden; } #nuiRev .nrev { align-items: stretch; } #nuiRev h2 { margin-bottom: 4px; }
 .nrevbar { height: 8px; border-radius: 4px; background: #ffffff26; overflow: hidden; } .nrevbar i { display: block; height: 100%; background: #f7b60c; transform-origin: left; }
 .nvid { width: 30px; height: 30px; flex: none; color: #2a1306; } .nbtn:not(.primary) .nvid { color: #f7b60c; } .nbtn:not(.primary) .nvid path { fill: #1d1714; }
 #nuiDbl { background: linear-gradient(180deg, #ffe27a 0%, #f7b60c 100%); color: #2a1306; border-color: #fff; height: 52px; gap: 10px; } #nuiDbl b { font-size: 24px; }
@@ -643,7 +644,7 @@ body.hudx-on:not(.setas) #nuiHud .nctl.r { visibility: hidden; }
 #nuiTut .tstk { display: none !important; position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; scale: var(--s); border-radius: 50%; background: radial-gradient(circle, #1d171455 0%, #1d1714a8 70%); border: 4px solid #ffffffb8; box-shadow: 0 6px 0 #0006; }
 #nuiTut .tstk i { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: linear-gradient(180deg, #ffe27a 0%, #f7b60c 100%); border: 4px solid #fff; box-shadow: 0 5px 0 #000a; animation: ntutx 1.6s ease-in-out infinite; }
 #nuiTut .thand { position: absolute; width: 76px; height: auto; margin: -3px 0 0 -25px; transform-origin: 25px 3px; scale: var(--s); filter: drop-shadow(0 4px 0 #0009); }
-#nuiTut.s0 .thand { animation: ntuth 1.6s ease-in-out infinite; }
+#nuiTut.s0 .thand { width: 124px; margin: -5px 0 0 -41px; transform-origin: 41px 5px; animation: ntuth 2s ease-in-out infinite; }   /* 2026-12-08 (pedido dele): mao maior, varrendo de um lado ao outro da tela */
 #nuiTut.s1 .thand, #nuiTut.s2 .thand, #nuiTut.sb .thand { animation: ntutt .9s ease-in-out infinite; }
 #nuiTut.touch .tstk, #nuiTut.touch .thand, #nuiTut.ok .tstk, #nuiTut.ok .thand { display: none; }
 #nuiTut.pcm .thand, #nuiTut.pcm .tstk { display: none !important; }
@@ -667,7 +668,7 @@ body.hudx-on:not(.setas) #nuiHud .nctl.r { visibility: hidden; }
 #nuiTut .tlbl.side { transform: translate(-100%, -50%); } #nuiTut .tlbl[hidden] { display: none; }
 #nuiTut.ok .tlbl { background: #2e9d4a; color: #fff; }
 @keyframes ntutx { 0%, 100% { translate: 0 0; } 25% { translate: -44px 0; } 75% { translate: 44px 0; } }
-@keyframes ntuth { 0%, 100% { translate: 0 0; } 25% { translate: calc(-44px * var(--s)) 0; } 75% { translate: calc(44px * var(--s)) 0; } }
+@keyframes ntuth { 0%, 100% { translate: 0 0; } 25% { translate: calc(-1 * var(--sw, 44px)) 0; } 75% { translate: var(--sw, 44px) 0; } }
 @keyframes ntutt { 0%, 100% { translate: 0 calc(26px * var(--s)); } 45%, 60% { translate: 0 0; } }
 #nui .nround.nhintl { animation: nhintg .9s ease-in-out infinite; outline: 5px solid #f7b60c; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { #nuiTut .tstk i, #nuiTut .thand { animation: none !important; } }
@@ -730,8 +731,8 @@ body.nui-tests #menu { display: block !important; position: fixed; inset: 0; z-i
 /* 2026-11-22: o menu cabe em QUALQUER altura do iframe do site (palco 9:16 de ~250x440 a 720x1280; celular real com barras do navegador).
    Tudo escala pela altura (vh = altura do iframe) e pela largura; chips lado a lado; Garagem/Missoes encolhem antes de Jogar e da Missao do dia.
    Ultimo recurso: nuiMenuFit() aplica zoom no conteudo (nunca corta nem rola). */
-#nuiMenu { --top: min(calc(56px + env(safe-area-inset-top, 0px)), 7vh); gap: clamp(6px, 1.8vh, 20px);
-  padding: calc(var(--top) + min(64px, 7vh)) 12px calc(min(18px, 2.5vh) + env(safe-area-inset-bottom, 0px)); }
+#nuiMenu { --top: calc(10px + env(safe-area-inset-top, 0px)); gap: clamp(6px, 1.8vh, 20px);   /* 2026-12-08 (dito por ele: espaco sobrando em cima): a barra do site fica FORA do iframe; sem folga de 56 px no menu */
+  padding: calc(var(--top) + 64px) 12px calc(min(18px, 2.5vh) + env(safe-area-inset-bottom, 0px)); }
 #nuiLogo { width: min(84vw, 470px, 38vh); }
 #nuiMenu .nchips { flex-wrap: nowrap; gap: min(10px, 2.4vw); max-width: 100%; }
 #nuiMenu .nchip { height: clamp(30px, 6.5vh, 46px); padding: 0 min(16px, 3.4vw) 0 min(10px, 2.2vw); gap: min(8px, 1.8vw); border-width: clamp(3px, .6vh, 4px); white-space: nowrap; }
@@ -752,6 +753,82 @@ body.nui-tests #menu { display: block !important; position: fixed; inset: 0; z-i
 #nuiMenu .nbtn.nday .ndf { font-size: clamp(16px, 3.4vh, 24px); } #nuiMenu .nbtn.nday .ndf svg { width: clamp(18px, 3.8vh, 28px); height: clamp(18px, 3.8vh, 28px); }
 #nuiMenu .nok { width: clamp(26px, 5vh, 34px); height: clamp(26px, 5vh, 34px); font-size: clamp(14px, 3vh, 20px); }
 #nuiMenu > * { flex-shrink: 0; }
+/* 2026-12-08 (dito por ele: menu poluido e, em pe, os botoes tapavam o carro da ilustracao; padrao dos jogos de sucesso: arte grande no meio, JOGAR embaixo, moedas no topo, engrenagem)
+   topo: engrenagem (musica/efeitos/apagar) + recorde e moedas sem rotulo + "?"; patente = icone do botao Missoes; Garagem e Missoes lado a lado; em pe os botoes ficam na rua (parte de baixo) */
+#nuiMenu > .nchips { position: absolute; left: 72px; right: 72px; top: calc(var(--top) + 7px); justify-content: center; gap: 8px; width: auto; }
+#nuiMenu .nchip { height: 42px; padding: 0 12px 0 9px; gap: 6px; } #nuiMenu .nchip small { display: none; } #nuiMenu .nchip b { font-size: 21px; }
+.nsetpop { position: absolute; left: 6px; top: calc(var(--top) + 66px); z-index: 2; display: flex; gap: 10px; padding: 8px 10px 12px; border-radius: 34px; background: #000b; box-shadow: 0 0 0 2px #ffffff30; }
+.nsetpop .npause { position: static; }
+#nuiSetB[aria-expanded="true"] { background: #ffd84d; color: #2a1306; }
+.nrow2 { display: flex; gap: inherit; }
+/* 2026-12-08: anuncios (CrazyGames) - trava enquanto pede o anuncio, aviso de video indisponivel, moedas gratis, cores exclusivas, banner */
+html.adlock #nui button { pointer-events: none; } html.adlock #nui::after { content: ''; position: fixed; inset: 0; z-index: 90; background: #0005; pointer-events: auto; }
+.nadmsg { position: fixed; left: 50%; bottom: calc(18% + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 95; max-width: min(90vw, 420px); padding: 10px 18px; border-radius: 16px; background: #1d1714f0; border: 3px solid #ffffffd0; box-shadow: 0 4px 0 #000a; font: 700 18px/1.2 var(--nf); color: #fff; text-align: center; pointer-events: none; }
+.nadmsg[hidden] { display: none; }
+.gright { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; align-self: flex-start; }
+@media (min-width: 900px) { .gright { flex-direction: row-reverse; align-items: center; align-self: center; } }
+.gadc { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 8px; border-radius: 20px; pointer-events: auto; font: 700 20px/1 var(--nf); color: #2a1306; background: linear-gradient(180deg, #ffe27a, #f7b60c); border: 3px solid #fff; box-shadow: 0 3px 0 #000a; }
+.gadc[hidden] { display: none; } .gadc .nvid { width: 22px; height: 22px; color: #2a1306; } .gadc .nvid path { fill: #ffe27a; } .gadc svg.c { width: 20px; height: 20px; }
+.gadc:disabled { background: #1d1714e6; color: #ffffffb0; }
+/* 2026-12-08 (dele: botao de moedas gratis 'amontoado numa capsula'; escolheu o MEDALHAO e pediu arte mais profissional): medalhao em SVG (aro com bisel, fundo escuro, reflexo), fita dobrada, selo de video */
+.adx { position: relative; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; width: 96px; height: 112px; margin: 0 16px 0 0; -webkit-tap-highlight-color: transparent; }
+#nuiGar .adx, #nuiGar .adx:hover, #nuiGar .adx:active { background: none; border: 0; box-shadow: none; padding: 0; } #nuiGar #nuiGAdC.adx { margin: 0 16px 0 0; }
+@media (min-aspect-ratio: 1/1) and (max-width: 899px) { #nuiGar .gright { flex-direction: row-reverse; align-items: flex-start; gap: 4px; } #nuiGar #nuiGAdC.adx { margin: -6px -4px -34px -18px; scale: .7; transform-origin: 50% 0; } }   /* 2026-12-08 (dele: cuidar da tela deitada): celular deitado (<900 px) tem pouca altura; medalhao menor ao lado das moedas, longe do painel de baixo */   /* a fita sai 14 px para a direita do medalhao: sem essa margem cortava na borda */
+.adx[hidden] { display: none; }
+.adx > svg { position: absolute; display: block; overflow: visible; }
+.adx .adx-med { left: 0; top: 0; width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 4px 4px #000a; }   /* 2026-12-08 (checklist de peso): sem filter drop-shadow e sem animacao em loop; brilho/balanco so 3x ao aparecer */
+.adx .adx-pile { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; }   /* 2026-12-08 (dele: a pilha de discos podia melhorar): punhado da MOEDA do jogo (engrenagem), igual a do contador */
+.adx .adx-pile i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); rotate: var(--r); }
+.adx .adx-pile svg { width: 100%; height: 100%; display: block; }
+.adx .adx-rib { left: -14px; top: 70px; width: 124px; height: 40px; }
+.adx .adx-t { position: absolute; left: 0; right: 0; top: 74px; height: 30px; display: grid; place-items: center; }
+.adx .adx-t b { font: 700 25px/1 var(--nf); color: #fff; letter-spacing: .5px; -webkit-text-stroke: 5px #7a0614; paint-order: stroke fill; text-shadow: 0 2px 0 #4a0008; white-space: nowrap; }
+.adx .adx-v { left: -8px; top: -4px; width: 32px; height: 26px; }
+.adx .adx-rays { position: absolute; left: 48px; top: 48px; width: 170px; height: 170px; margin: -85px 0 0 -85px; pointer-events: none; border-radius: 50%; background: repeating-conic-gradient(#ffe9a0 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 22%, transparent 68%); mask: radial-gradient(circle, #000 22%, transparent 68%); opacity: .75; animation: none; }
+.adx .adx-gl { position: absolute; left: 4px; top: 4px; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.adx .adx-gl::after { content: ''; position: absolute; top: -10%; bottom: -10%; width: 30%; left: -50%; background: linear-gradient(100deg, transparent, #ffffff70, transparent); transform: skewX(-18deg); animation: adxShine 3.2s ease-in-out 3; }
+.adx:not(:disabled) { animation: vidPulseT 1.6s ease-in-out infinite; }
+.adx:disabled { filter: grayscale(1) brightness(.7); } .adx:disabled .adx-rays, .adx:disabled .adx-v, .adx:disabled .adx-gl { display: none; }
+@keyframes adxSpin { to { rotate: 360deg; } }
+@keyframes adxShine { 0%, 55% { left: -50%; } 100% { left: 130%; } }
+@keyframes adxBob { 0%, 100% { translate: 0 0; scale: 1; } 40% { translate: 0 -3px; scale: 1.04; } 55% { scale: .985; } }
+@media (prefers-reduced-motion: reduce) { .adx, .adx .adx-rays, .adx .adx-gl::after { animation: none !important; } }
+
+/* 2026-12-08 (dele: botao de video igual aos outros, nao chama atencao): VERDE com brilho que passa e pulso leve; so onde nao ha 'nao, obrigado' ao lado (o Continuar? fica igual ao recusar, regra do CrazyGames) */
+.nvb:not(:disabled) { background: radial-gradient(120% 150% at 50% 15%, #6d3fd6 0%, #36168e 55%, #1c0a4a 100%) padding-box, linear-gradient(180deg, #fff4b8, #ffd23a 40%, #e39400 75%, #8f4f00) border-box !important; border: 3px solid transparent !important; color: #fff !important; text-shadow: 0 2px 0 #1a0640; box-shadow: 0 4px 0 #120430, 0 0 16px #ffd84d88 !important; animation: vidPulse 1.6s ease-in-out infinite; }   /* 2026-12-08 (aprovado por ele): mesma linguagem do medalhao de moedas gratis: roxo escuro, aro dourado, selo vermelho de video */
+.nvb { position: relative; overflow: hidden; } .nvb:not(:disabled) b { color: #fff !important; -webkit-text-stroke: 4px #1a0640; paint-order: stroke fill; }
+.nvb:not(:disabled)::before { content: ''; position: absolute; top: 0; bottom: 0; width: 38%; left: -60%; background: linear-gradient(100deg, transparent, #ffffffa0, transparent); transform: skewX(-20deg); animation: nvbShine 2.4s ease-in-out 3; pointer-events: none; }
+.nvb:not(:disabled) .nvid { color: #e3172f !important; overflow: visible; } .nvb:not(:disabled) .nvid rect { stroke: #fff; stroke-width: 2.2px; } .nvb:not(:disabled) .nvid path { fill: #fff !important; }
+@keyframes nvbShine { 0%, 50% { left: -60%; } 100% { left: 130%; } }
+@keyframes nvbPulse { 0%, 100% { scale: 1; } 50% { scale: 1.045; } }
+@keyframes vidPulse { 0%, 34%, 100% { scale: 1; } 14% { scale: 1.08; } 24% { scale: .98; } }
+#nui .nbuy.nvb { min-width: 116px; gap: 6px; } #nui .nbuy.nvb .nvid { width: 22px; height: 22px; } #nui .nbuy.nvb:disabled { background: #3a3346 !important; color: #cfc6e6 !important; border-color: #6d6386 !important; animation: none; } #nui .nbuy.nvb:disabled .nvid { color: #8a809f !important; }
+@keyframes vidPulseT { 0%, 34%, 100% { transform: none; } 14% { transform: scale(1.08); } 24% { transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .nvb:not(:disabled), .nvb:not(:disabled)::before { animation: none; } }
+#nuiDbl { margin-top: 2px; } #nuiDbl b { display: inline-flex; align-items: center; gap: 6px; } #nuiDbl svg.c { width: 26px; height: 26px; } .gadc:disabled .nvid { color: #ffffffb0; } .gadc:disabled .nvid path { fill: #1d1714; }
+.gtoast.ok { background: #2e9e3a; }
+.gsw button.pxl { position: relative; } .gsw button.pxl::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / 62% no-repeat; }   /* 2026-12-08: cadeado no canto (escurecer a bolinha deixava o laranja marrom e o rosa roxo) */
+.gsw button.px { box-shadow: 0 0 0 2px #ffd84d, 0 4px 0 #000a; }
+.gsw:has(.pxl, .px) { gap: 8px; }
+.gpx { display: flex; gap: 10px; justify-content: center; align-items: stretch; padding: 2px 0 6px; } .gpx[hidden] { display: none; }
+.nbtn.primary .nvid path { fill: #ffe27a; }
+.gpx > * { flex: 1 1 0; max-width: 170px; height: 44px; justify-content: center; } .gpx .nbtn { padding: 0 10px; gap: 6px; } .gpx .nbtn b { font-size: 20px; } .gpx .nbtn .nvid { width: 22px; height: 22px; }
+.nbanner { position: absolute; z-index: 5; left: 50%; translate: -50% 0; pointer-events: auto; } .nbanner[hidden] { display: none; }
+.nrow2 .nbtn { flex: 1 1 0; min-width: 0; justify-content: center; position: relative; }
+#nuiMenu .nrow2 .nbtn { padding: 0 10px; gap: clamp(5px, 1.4vw, 12px); }
+#nuiMenu .nrow2 .nbtn:not(.primary):not(.nday):not(.test) b { font-size: clamp(15px, min(3.4vh, 5.2vw), 30px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#nuiMissions:has(.nrankm:not([hidden])) > svg { display: none; }
+#nuiMissions .nrankm { display: contents; }
+#nuiMissions .nrk-bd svg { width: clamp(24px, 4.6vh, 32px); height: clamp(28px, 5.3vh, 37px); filter: drop-shadow(0 2px 0 #000a); }
+#nuiMissions .nrk-cnt { position: absolute; right: -8px; top: -15px; margin: 0; padding: 3px 8px; border-radius: 12px; background: #ffd84d; color: #2a1306; font: 700 15px/1 var(--nf); text-shadow: none; box-shadow: 0 2px 0 #000a; }
+@media (max-aspect-ratio: 1/1) {
+  #nuiMenu > .nbtns { margin-bottom: 0; }
+  #nuiMenu > #nuiLogo { width: min(80vw, 440px, 33vh); }
+  #nuiMenu .nbtn.primary { height: clamp(38px, 8.6vh, 72px); }
+  #nuiMenu .nbtn.nday { min-height: clamp(36px, 6.8vh, 60px); }
+  #nuiMenu .nbtn:not(.primary):not(.nday):not(.test) { height: clamp(32px, 6.8vh, 60px); }
+  #nuiMenu .nbtns { gap: clamp(6px, 1.1vh, 12px); }
+}
 /* 2026-12-04 (pedido dele): pausa e resultado em DUAS COLUNAS na tela deitada larga; no celular em pe as colunas nao existem (display: contents) */
 .ncol { display: contents; }
 @media (min-aspect-ratio: 4/3) and (min-width: 900px) {
@@ -761,11 +838,10 @@ body.nui-tests #menu { display: block !important; position: fixed; inset: 0; z-i
 }
 /* 2026-12-04 (revisao da UI para PC largo, pedido dele): tela deitada = menu numa coluna a esquerda; o carro da ilustracao fica a mostra */
 @media (min-aspect-ratio: 4/3) and (min-width: 700px) {
-  #nuiMenu { align-items: flex-start; padding-left: max(5vw, 24px); padding-top: calc(var(--top) + 6vh); padding-bottom: 5vh; }
+  #nuiMenu { align-items: flex-start; padding-left: max(5vw, 24px); padding-top: calc(var(--top) + 62px); padding-bottom: 5vh; }
   #nuiMenu > #nuiLogo { width: min(360px, 30vw, 50vh); }
-  #nuiMenu > .nchips, #nuiMenu > .nbtns { width: min(400px, 34vw); }
-  #nuiMenu > .nchips { justify-content: center; }
-  #nuiMenu > #nuiLogo, #nuiMenu > .nchips { align-self: flex-start; }
+  #nuiMenu > .nbtns { width: min(400px, max(34vw, 300px)); }
+  #nuiMenu > #nuiLogo { align-self: flex-start; }
 }
 #nuiGar .gtop .nchip { height: clamp(30px, 6.5vh, 46px); padding: 0 min(16px, 3.4vw) 0 min(10px, 2.2vw); gap: min(8px, 1.8vw); white-space: nowrap; }
 #nuiGar .gtop .nchip small { font-size: clamp(10px, min(2.6vh, 3.8vw), 16px); } #nuiGar .gtop .nchip b { font-size: clamp(16px, min(4vh, 5.6vw), 24px); }
@@ -845,12 +921,11 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   <section id="nuiMenu" hidden>
     <p class="nnet" id="nuiNetMsg" hidden role="status"></p>
     <button class="npause" id="nuiHelpB" data-ia="howto" aria-label="Como jogar" style="position:absolute;left:auto;right:12px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v2h-2zm1-14a6 6 0 0 0-6 6h2a4 4 0 1 1 6.3 3.3c-1.4.9-2.3 2-2.3 3.7v.5h2V16c0-1 .5-1.6 1.4-2.2A6 6 0 0 0 12 3z"/></svg></button>
-    <button class="npause bMus nsndr" data-ia="music" aria-label="Música" aria-pressed="true" style="left:12px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V3z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <button class="npause bFx nsndr" data-ia="sfx" aria-label="Efeitos" aria-pressed="true" style="left:72px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <button class="npause nsndr" id="nuiResetB" data-ia="rstB" aria-label="Apagar progresso" style="left:132px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7zm3 2v8h2v-8zm4 0v8h2v-8z"/></svg></button>
+    <!-- 2026-12-08 (dito por ele: menu poluido): musica, efeitos e apagar progresso ficam dentro da engrenagem -->
+    <button class="npause" id="nuiSetB" data-ia="setB" aria-label="Configurações" aria-expanded="false" style="left:12px;top:calc(var(--top) + 6px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+    <div class="nsetpop" id="nuiSetPop" hidden><button class="npause bMus nsndr" data-ia="music" aria-label="Música" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V3z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button class="npause bFx nsndr" data-ia="sfx" aria-label="Efeitos" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="noff" d="M3 3 21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button class="npause nsndr" id="nuiResetB" data-ia="rstB" aria-label="Apagar progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7zm3 2v8h2v-8zm4 0v8h2v-8z"/></svg></button></div>
     <button class="npause" id="nuiRankB" aria-label="Ranking" hidden style="position:absolute;left:auto;right:max(16px, env(safe-area-inset-right, 0px));top:calc(var(--top) + 8px)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3zm0 4H5v1a3 3 0 0 0 1.3 2.5A5 5 0 0 1 6 9zm12 0v2a5 5 0 0 1-.3 1.5A3 3 0 0 0 19 8V7z"/></svg></button>
     <img id="nuiLogo" src="p/tex/3399cf1cc1f6c4304b9a012854043c56.webp" alt="The Last Driver" draggable="false">
-    <div class="nrankm" id="nuiRankM"><span class="nrk-bd" id="nuiRankMI"></span><b id="nuiRankMN"></b><em class="nrk-cnt" id="nuiRankMC"></em><span class="nrk-s"><i></i><i></i><i></i></span></div>
     <div class="nchips">
       <div class="nchip"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#f7b60c" stroke="#2a1306" stroke-width="1.5" d="M6 3h12v3h3v2a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.7V18h3v3H8v-3h3v-2.3A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V6h3zm-1 5a3 3 0 0 0 1 2.2V8zm14 0h-1v2.2A3 3 0 0 0 19 8z"/></svg><small data-i="record">Recorde</small><b id="nuiHigh">0</b></div>
       <div class="nchip"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f7b60c" stroke="#2a1306" stroke-width="2"/><path fill="#2a1306" d="M11 5h2v1.6c1.3.2 2.4.9 2.9 2l-1.7.9c-.4-.7-1.1-1.1-2.2-1.1-1.2 0-1.8.5-1.8 1.1 0 .7.6 1 2.1 1.3 2.1.4 3.6 1.1 3.6 3 0 1.5-1.1 2.5-2.9 2.8V18h-2v-1.4c-1.6-.2-2.8-1-3.3-2.3l1.8-.8c.4.9 1.3 1.4 2.5 1.4 1.3 0 1.9-.5 1.9-1.1 0-.7-.6-1-2.2-1.3-2-.4-3.5-1.1-3.5-3 0-1.4 1-2.4 2.8-2.7z"/></svg><small data-i="money">Dinheiro</small><b id="nuiMoney">0</b></div>
@@ -858,8 +933,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
     <div class="nbtns">
       <button class="nbtn primary" id="nuiPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><b data-i="play">Jogar</b></button>
       <button class="nbtn nday" id="nuiDaily"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#f7b60c" stroke-width="2.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="12" r="2" fill="#f7b60c"/></svg><span class="ndt"><small id="nuiDailyK">Missão do dia</small><b id="nuiDailyG"></b></span><span class="ndf" id="nuiDailyF" hidden></span><span class="ndr" id="nuiDailyR"></span></button>
-      <button class="nbtn" id="nuiGarage"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11a2 2 0 0 1 2 2v4h-2v2h-3v-2H8v2H5v-2H3v-4a2 2 0 0 1 2-2zm2.2 0h9.6l-1.1-3.3a1 1 0 0 0-.9-.7H9.2a1 1 0 0 0-.9.7zM6.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><b data-i="garage">Garagem</b></button>
-      <button class="nbtn" id="nuiMissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.3 6.6l-1 1 2.6 2.6 4.4-4.4-1-1-3.4 3.4zm0 6.5l-1 1 2.6 2.6 4.4-4.4-1-1-3.4 3.4zM15 9h3v1.5h-3zm0 6.5h3V17h-3z"/></svg><b data-i="missions">Missões</b></button>
+      <div class="nrow2"><button class="nbtn" id="nuiGarage"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11a2 2 0 0 1 2 2v4h-2v2h-3v-2H8v2H5v-2H3v-4a2 2 0 0 1 2-2zm2.2 0h9.6l-1.1-3.3a1 1 0 0 0-.9-.7H9.2a1 1 0 0 0-.9.7zM6.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><b data-i="garage">Garagem</b></button><button class="nbtn" id="nuiMissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.3 6.6l-1 1 2.6 2.6 4.4-4.4-1-1-3.4 3.4zm0 6.5l-1 1 2.6 2.6 4.4-4.4-1-1-3.4 3.4zM15 9h3v1.5h-3zm0 6.5h3V17h-3z"/></svg><span class="nrankm" id="nuiRankM"><span class="nrk-bd" id="nuiRankMI"></span><em class="nrk-cnt" id="nuiRankMC"></em><b id="nuiRankMN" hidden></b></span><b data-i="missions">Missões</b></button></div>
       <button class="nbtn test" id="nuiTests" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.3L10 9.3V4H9zm3 9.5L8.2 18h7.6z"/></svg><b data-i="tests">Testes</b></button>
     </div>
     <section id="nuiDayP" class="nfull" hidden role="dialog" aria-modal="true" aria-labelledby="nuiDayPT">
@@ -926,15 +1000,14 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
     <div class="npanel nrev"><h2 id="nuiRevT">Continuar?</h2>
       <button class="nbtn primary" id="nuiRevGo" style="justify-content:center"><b id="nuiRevGoT">Continuar</b></button>
       <div class="nrevbar"><i id="nuiRevBar"></i></div>
-      <button class="nbtn sm" id="nuiRevNo" style="justify-content:center">Não, obrigado</button></div>
+      <button class="nbtn primary" id="nuiRevNo" style="justify-content:center"><b>Não, obrigado</b></button></div>
   </section>
   <section id="nuiEnd" class="nfull" hidden role="dialog" aria-modal="true" aria-labelledby="nuiWhy">
-    <div id="nuiRankOv" hidden><div class="rov-fx" id="nuiRovFx"></div><div class="rov-c"><i class="rov-rays"></i><p class="rov-t" id="nuiRovT"></p><div class="rov-b" id="nuiRovB"><span class="rov-i" id="nuiRovI"></span><small id="nuiRovO"></small><b id="nuiRovN"></b><p class="rov-h" id="nuiRovH" hidden></p><ul class="nrk-m" id="nuiRovM"></ul></div><p class="rov-r"><span class="ncoin" id="nuiRovC"></span><b id="nuiRovR">+0</b></p><div class="rov-btns"><button class="nbtn primary" id="nuiRovOk" style="justify-content:center"><b>OK</b></button><button class="nbtn rov-dbl" id="nuiRovDbl" hidden style="justify-content:center"></button></div></div></div>
+    <div id="nuiRankOv" hidden><div class="rov-fx" id="nuiRovFx"></div><div class="rov-c"><i class="rov-rays"></i><p class="rov-t" id="nuiRovT"></p><div class="rov-b" id="nuiRovB"><span class="rov-i" id="nuiRovI"></span><small id="nuiRovO"></small><b id="nuiRovN"></b><p class="rov-h" id="nuiRovH" hidden></p><ul class="nrk-m" id="nuiRovM"></ul></div><p class="rov-r"><span class="ncoin" id="nuiRovC"></span><b id="nuiRovR">+0</b></p><div class="rov-btns"><button class="nbtn primary" id="nuiRovOk" style="justify-content:center"><b>OK</b></button><button class="nbtn rov-dbl nvb" id="nuiRovDbl" hidden style="justify-content:center"></button></div></div></div>
     <div class="npanel nend"><div class="ncol l">
       <h2 class="why"><span class="s" id="nuiWhyS" aria-hidden="true"></span><span class="f" id="nuiWhy"></span></h2>
       <div class="nscore"><small data-i="score">Pontuação</small><b id="nuiScore">0</b></div>
       <div class="nbest" id="nuiBest"></div>
-      <button class="nbtn ndbl" id="nuiDbl" hidden style="justify-content:center"><b id="nuiDblT">2x</b></button>
       <button class="nbtn primary" id="nuiAgain" style="justify-content:center"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L7 5.5 12 10V6.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></svg><b data-i="again">Jogar de novo</b></button>
       <div class="nrow">
         <button class="nbtn sm" id="nuiShare" data-ia="share" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><b id="nuiShareN">0</b></button>
@@ -950,6 +1023,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7ad36b" d="M12 2a8 8 0 0 0-8 8c0 3 1.6 4.6 3 5.5V19a1 1 0 0 0 1 1h1v2h2v-2h2v2h2v-2h1a1 1 0 0 0 1-1v-3.5c1.4-.9 3-2.5 3-5.5a8 8 0 0 0-8-8zm-3 7.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><b id="nuiEKills">0</b><small data-i="zombies">Zumbis</small></div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f7b60c" stroke="#2a1306" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#a86a00" stroke-width="2"/></svg><b id="nuiECoins">0</b><small data-i="coins">Moedas</small></div>
       </div>
+      <button class="nbtn ndbl nvb" id="nuiDbl" hidden style="justify-content:center"><b id="nuiDblT">+0</b></button>
       <div id="nuiEMiss"></div>
       <p class="nrew nday" id="nuiEDay" hidden></p>
       <p class="nrew" id="nuiERew"></p>
@@ -1090,6 +1164,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=7f708a4d"></script>
+<script type="module" src="game.js?v=ff89fa3f"></script>
 
 </body></html>
