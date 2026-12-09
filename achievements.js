@@ -32,6 +32,7 @@
     ["drift-3000", "🚧", {en: ["Cone master", "Score 3,000 in Drift Trail"], pt: ["Mestre dos cones", "Faça 3.000 pontos no Drift Trail"], es: ["Maestro de los conos", "Haz 3.000 puntos en Drift Trail"]}],
     ["wall-post", "💬", {en: ["Community", "Post on a game's wall"], pt: ["Comunidade", "Publique no mural de um jogo"], es: ["Comunidad", "Publica en el muro de un juego"]}]
   ];
+  var HID = {"candy-10": 1, "burn-1000": 1, "drift-3000": 1};
   var LG = String(document.documentElement.lang || "en").slice(0, 2), T = L[LG] || L.en;
   function nm(a) { var t = a[2][LG] || a[2].en; return t; }
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -39,7 +40,7 @@
   var got = get("bg_ach", {}), queue = [], isGame = !!document.querySelector("#topbar .tb-r"), playing = false;
   function streak() { var D = get("bg_days", []), d0 = new Date(new Date().toLocaleDateString("sv") + "T12:00:00"), n = 0, k = D.indexOf(d0.toLocaleDateString("sv")) >= 0 ? 0 : 1;
     for (; k < 400; k++) { if (D.indexOf(new Date(d0.getTime() - k * 864e5).toLocaleDateString("sv")) >= 0) n++; else break; } return n; }
-  function gamesTried() { return get("bg_games", []); }
+  function gamesTried() { return get("bg_games", []).filter(function (g) { return FAM[g]; }); }
   function unlock(id) {
     if (got[id]) return; got[id] = Date.now(); put("bg_ach", got);
     try { window.BG_SOCIAL && window.BG_SOCIAL.event("site", "ach", {mode: id}); } catch (e) {}
@@ -82,18 +83,19 @@
     dlg.textContent = ""; var n = 0; for (var k in got) n++;
     var hd = document.createElement("div"); hd.className = "hd"; var av = document.createElement("i"); av.className = "av"; av.textContent = "🏅"; hd.appendChild(av); /* nao usar o rosto do site: pareceria a foto do jogador */
     var who = ""; try { who = window.BG_SOCIAL && window.BG_SOCIAL.name ? window.BG_SOCIAL.name() : ""; } catch (e) {} if (!who) try { who = localStorage.getItem("bg_fake_dev_name") || ""; } catch (e) {}
-    var tx = document.createElement("div"); var b = document.createElement("b"); b.textContent = T.ttl; var sp = document.createElement("span"); sp.textContent = (who || T.you) + " · " + T.of.replace("{a}", n).replace("{b}", A.length);
+    var tx = document.createElement("div"); var b = document.createElement("b"); b.textContent = T.ttl; var sp = document.createElement("span"); sp.textContent = (who || T.you) + " · " + T.of.replace("{a}", n).replace("{b}", A.filter(function (x) { return !HID[x[0]] || got[x[0]]; }).length);
     tx.appendChild(b); tx.appendChild(sp); hd.appendChild(tx);
     var x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", T.close); x.onclick = function () { dlg.close(); }; hd.appendChild(x); dlg.appendChild(hd);
     var st = document.createElement("div"); st.className = "st";
     [[+get("bg_plays", 0), T.plays], [streak(), T.streak], [gamesTried().length, T.games]].forEach(function (v) { var c = document.createElement("div"), bb = document.createElement("b"), s2 = document.createElement("span"); bb.textContent = v[0]; s2.textContent = v[1]; c.appendChild(bb); c.appendChild(s2); st.appendChild(c); });
     dlg.appendChild(st);
     var gr = document.createElement("div"); gr.className = "gr";
-    A.forEach(function (a) { var md = document.createElement("div"); md.className = "md" + (got[a[0]] ? "" : " off"); var i = document.createElement("i"); i.textContent = a[1]; var bb = document.createElement("b"); bb.textContent = nm(a)[0]; var s2 = document.createElement("span"); s2.textContent = nm(a)[1];
+    A.forEach(function (a) { if (HID[a[0]] && !got[a[0]]) return; var md = document.createElement("div"); md.className = "md" + (got[a[0]] ? "" : " off"); var i = document.createElement("i"); i.textContent = a[1]; var bb = document.createElement("b"); bb.textContent = nm(a)[0]; var s2 = document.createElement("span"); s2.textContent = nm(a)[1];
       md.title = got[a[0]] ? new Date(got[a[0]]).toLocaleDateString(LG) : T.locked; md.appendChild(i); md.appendChild(bb); md.appendChild(s2); gr.appendChild(md); });
     dlg.appendChild(gr); dlg.showModal();
   }
-  var FAM = {"guess-the-flag": 1, "candy-line": 1, "burnout-city": 1, "drift-trail": 1, "bumpets": 1};
+  /* 2026-12-09: Candy Line e Burnout City/Drift Trail ocultos do site (pedido dele) -> "Explorador" conta os 5 jogos em destaque; medalhas desses jogos so aparecem para quem ja ganhou */
+  var FAM = {"guess-the-flag": 1, "bumpets": 1, "the-last-driver": 1, "crazy-parking": 1, "plump": 1};
   addEventListener("bg-play", function (e) {
     playing = true; put("bg_plays", +get("bg_plays", 0) + 1);
     var g = e && e.detail && e.detail.game; if (g && FAM[g]) { var G = gamesTried(); if (G.indexOf(g) < 0) { G.push(g); put("bg_games", G); } }

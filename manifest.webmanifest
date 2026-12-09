@@ -17,8 +17,6 @@
   ],
   "shortcuts": [
     {"name": "Bumpets Arena", "url": "/bumpets/?pwa=1", "icons": [{"src": "/bumpets/assets/icon.png", "sizes": "256x256", "type": "image/png"}]},
-    {"name": "Geo Quiz", "url": "/geo-quiz/?pwa=1", "icons": [{"src": "/geo-quiz/assets/icon.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Candy Line", "url": "/candy-line/?pwa=1", "icons": [{"src": "/candy-line/assets/icon.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Burnout City", "url": "/burnout-city/?pwa=1", "icons": [{"src": "/burnout-city/assets/icon.png", "sizes": "192x192", "type": "image/png"}]}
+    {"name": "Geo Quiz", "url": "/geo-quiz/?pwa=1", "icons": [{"src": "/geo-quiz/assets/icon.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }
