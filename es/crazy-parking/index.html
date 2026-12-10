@@ -54,8 +54,8 @@ body{font-family:var(--font);-webkit-tap-highlight-color:transparent;touch-actio
 #res.warn{top:calc(30*var(--u))}#res.warn .when{font-size:.42em;animation:warnblink .45s ease-in-out infinite alternate}
 @keyframes warnblink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(.94)}}
 #res .when{display:block;font-size:.34em;color:#ffd84d;margin-top:.2em;-webkit-text-stroke:calc(.45*var(--u)) #0b1422}
-#res.leg{color:#ffd84d;animation:legpop .6s ease-in-out 3 alternate}#res.leg small{font-size:.5em}#res.leg em{font-size:.34em;color:#fff}
-@keyframes legpop{from{filter:drop-shadow(0 0 0 #ffd84d)}to{filter:drop-shadow(0 0 calc(2*var(--u)) #ffd84d)}}
+#res.leg{color:#ffd84d;filter:drop-shadow(0 0 calc(2*var(--u)) #ffd84d);animation:legpop .6s ease-in-out 3 alternate}#res.leg small{font-size:.5em}#res.leg em{font-size:.34em;color:#fff}
+@keyframes legpop{from{scale:1}to{scale:1.06}} /* brilho fixo + pulso de escala: animar o filter redesenhava a cada quadro (checklist TLD) */
 #res em{display:block;font-style:normal;font-size:.22em;margin-top:.5em;-webkit-text-stroke:calc(.35*var(--u)) #0b1422}
 #cont{left:0;right:0;bottom:calc(15.3*var(--u));text-align:center;font-size:calc(3.4*var(--u));opacity:0;transition:opacity .3s .5s;-webkit-text-stroke:0}
 #cont.on{opacity:1}
@@ -223,7 +223,7 @@ body{font-family:var(--font);-webkit-tap-highlight-color:transparent;touch-actio
 </div>
 <div id="adbar" aria-label="Advertisement" data-i18n-label="ad"><div class="ad-slot" data-ad-slot-key="ADSENSE_SLOT_GAME"></div></div>
 <script type="importmap">{"imports":{"three":"/lib/three/0.186.0/build/three.module.js"}}</script>
-<script type="module" src="game.js?v=8c10ce08"></script>
+<script type="module" src="game.js?v=13b99704"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7f9a5c4a463b4b799b86c338ccb2bc99"}'></script><!-- End Cloudflare Web Analytics -->
 <!--guide--><style>
 html.bg-hasg,html.bg-hasg body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
