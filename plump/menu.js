@@ -1,14 +1,90 @@
 // Plump - menu (GERADO por src/plump/prebuild.py a partir de src/plump/proto/menu.js; nao editar aqui)
 
+// src/plump/_bundle_tmp/armazem.js
+var TOPO = (() => {
+  try {
+    return window.parent !== window && window.parent.location.origin === location.origin ? window.parent : window;
+  } catch (e) {
+    return window;
+  }
+})();
+if (TOPO.__portalPronto) {
+  try {
+    await TOPO.__portalPronto;
+  } catch (e) {
+  }
+}
+var PORTAL = TOPO.BG_PORTAL || null;
+if (PORTAL) {
+  document.documentElement.dataset.cg = "1";
+  try {
+    const I = window.PL_I18N, J = TOPO.PL_I18N;
+    if (TOPO !== window && I && J && I.setLang && I.lang !== J.lang) I.setLang(J.tag);
+  } catch (e) {
+  }
+}
+var D = PORTAL && PORTAL.data ? PORTAL.data() : null;
+var LS = (() => {
+  try {
+    return window.localStorage;
+  } catch (e) {
+    return null;
+  }
+})();
+var A = {
+  getItem(k) {
+    try {
+      return D ? D.getItem(k) : LS ? LS.getItem(k) : null;
+    } catch (e) {
+      return null;
+    }
+  },
+  setItem(k, v) {
+    try {
+      if (D) D.setItem(k, String(v));
+      else if (LS) LS.setItem(k, String(v));
+    } catch (e) {
+    }
+  },
+  removeItem(k) {
+    try {
+      if (D) D.removeItem(k);
+      else if (LS) LS.removeItem(k);
+    } catch (e) {
+    }
+  }
+};
+function zeraChaves(teste) {
+  if (D) {
+    const som = A.getItem("plump_som"), mus = A.getItem("plump_mus");
+    try {
+      D.clear();
+    } catch (e) {
+    }
+    if (som !== null) A.setItem("plump_som", som);
+    if (mus !== null) A.setItem("plump_mus", mus);
+    return;
+  }
+  if (!LS) return;
+  for (const k of Object.keys(LS)) if (teste(k)) LS.removeItem(k);
+}
+var nada = () => {
+};
+var carregou = PORTAL ? () => PORTAL.loadingStop() : nada;
+var mudoPortal = () => !!(PORTAL && PORTAL.muted());
+var aoMudarMudo = (cb) => {
+  if (PORTAL) PORTAL.onMute(cb);
+};
+
 // src/plump/_bundle_tmp/progresso.js
 var P = "plump_";
-var liberada = (n) => n === 1 || localStorage.getItem(`${P}lock_${n}`) === "1";
+var liberada = (n) => n === 1 || A.getItem(`${P}lock_${n}`) === "1";
 var libera = (n) => {
-  if (n <= 40) localStorage.setItem(`${P}lock_${n}`, "1");
+  if (n <= 40) A.setItem(`${P}lock_${n}`, "1");
 };
-var estrelas = (n) => +(localStorage.getItem(`${P}Level${n}_stars`) || 0);
+var estrelas = (n) => +(A.getItem(`${P}Level${n}_stars`) || 0);
 function zera() {
-  for (const k of Object.keys(localStorage)) if (k.startsWith(P + "lock_") || /^plump_Level\d+_/.test(k) || k === P + "tut_giro" || /^plump_(doces|itens|veste|bau_\d+)$/.test(k)) localStorage.removeItem(k);
+  zeraChaves((k) => k.startsWith(P + "lock_") || /^plump_Level\d+_/.test(k) || k === P + "tut_giro" || /^plump_(doces|itens|veste|bau_\d+)$/.test(k));
 }
 var ITENS = [
   { id: "laranja", cor: [1, 0.4, 0], preco: 0 },
@@ -42,13 +118,13 @@ var ITENS = [
   { id: "coroa", acess: true, bau: 11 }
 ];
 var BAUS = [30, 40, "branco", 50, "chapeu", "noite", 70, 80, "arco", 90, "coroa", "galaxia"].map((r, i) => ({ k: i + 1, estrelas: (i + 1) * 10, premio: r }));
-var doces = () => +(localStorage.getItem(P + "doces") || 0);
+var doces = () => +(A.getItem(P + "doces") || 0);
 var ganhaDoces = (n) => {
-  if (n > 0) localStorage.setItem(P + "doces", doces() + n);
+  if (n > 0) A.setItem(P + "doces", doces() + n);
 };
 var lista = () => {
   try {
-    return JSON.parse(localStorage.getItem(P + "itens") || "[]");
+    return JSON.parse(A.getItem(P + "itens") || "[]");
   } catch (e) {
     return [];
   }
@@ -58,36 +134,36 @@ var ganhaItem = (id) => {
   const l = lista();
   if (!l.includes(id)) {
     l.push(id);
-    localStorage.setItem(P + "itens", JSON.stringify(l));
+    A.setItem(P + "itens", JSON.stringify(l));
   }
 };
 function compra(id) {
   const it = ITENS.find((x) => x.id === id);
   if (!it || it.bau || tem(id) || doces() < it.preco) return false;
-  localStorage.setItem(P + "doces", doces() - it.preco);
+  A.setItem(P + "doces", doces() - it.preco);
   ganhaItem(id);
   return true;
 }
 function veste() {
   let v = {};
   try {
-    v = JSON.parse(localStorage.getItem(P + "veste") || "{}");
+    v = JSON.parse(A.getItem(P + "veste") || "{}");
   } catch (e) {
   }
   const ac = v.acess || (v.chapeu ? "chapeu" : null);
   return { cor: tem(v.cor) ? v.cor : "laranja", acess: ac && tem(ac) ? ac : null };
 }
-var vesteSalva = (v) => localStorage.setItem(P + "veste", JSON.stringify(v));
+var vesteSalva = (v) => A.setItem(P + "veste", JSON.stringify(v));
 var totalEstrelas = () => {
   let t = 0;
   for (let i = 1; i <= 40; i++) t += estrelas(i);
   return t;
 };
-var bauAberto = (k) => localStorage.getItem(P + "bau_" + k) === "1";
+var bauAberto = (k) => A.getItem(P + "bau_" + k) === "1";
 function abreBau(k) {
   const b = BAUS[k - 1];
   if (!b || bauAberto(k) || totalEstrelas() < b.estrelas) return null;
-  localStorage.setItem(P + "bau_" + k, "1");
+  A.setItem(P + "bau_" + k, "1");
   if (typeof b.premio === "number") ganhaDoces(b.premio);
   else ganhaItem(b.premio);
   return b;
@@ -104,7 +180,7 @@ function missaoDoDia() {
   };
   rnd();
   const fase = 1 + Math.floor(rnd() * 40), num = dia - 20786;
-  const k = `${P}missao_${dia}`, st = JSON.parse(localStorage.getItem(k) || '{"t":0,"ok":0}');
+  const k = `${P}missao_${dia}`, st = JSON.parse(A.getItem(k) || '{"t":0,"ok":0}');
   return {
     dia,
     num,
@@ -113,7 +189,7 @@ function missaoDoDia() {
     tent: st.t,
     ok: !!st.ok,
     salva(o) {
-      localStorage.setItem(k, JSON.stringify({ t: o.t ?? st.t, ok: o.ok ?? st.ok }));
+      A.setItem(k, JSON.stringify({ t: o.t ?? st.t, ok: o.ok ?? st.ok }));
       Object.assign(st, { t: o.t ?? st.t, ok: o.ok ?? st.ok });
     }
   };
@@ -154,8 +230,8 @@ var gSfx = null;
 var gMus = null;
 var musSrc = null;
 var BUF = {};
-var ligado = () => localStorage.getItem("plump_som") !== "0";
-var musicaLigada = () => localStorage.getItem("plump_mus") !== "0";
+var ligado = () => !mudoPortal() && A.getItem("plump_som") !== "0";
+var musicaLigada = () => !mudoPortal() && A.getItem("plump_mus") !== "0";
 function init() {
   if (ctx) return ctx;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -203,7 +279,13 @@ var musRel = 0;
 function faixa(nome) {
   FAIXA = nome;
 }
+aoMudarMudo((mudo) => {
+  if (mudo) musica(false);
+  else if (musicaQuer) musica(true);
+});
+var musicaQuer = false;
 async function musica(on) {
+  musicaQuer = !!on;
   if (!init()) return;
   if (!on || !musicaLigada()) {
     clearInterval(musRel);
@@ -256,6 +338,9 @@ function poeCss() {
 @keyframes fFaisca{0%{transform:translate(0,0) scale(1.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 7cqw)) scale(.3);opacity:0}}
 .fFlash{position:absolute;left:0;top:0;width:16cqw;height:16cqw;margin:-8cqw;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);animation:fFlash .35s ease-out forwards}
 @keyframes fFlash{from{scale:.2;opacity:1}to{scale:1.5;opacity:0}}
+.fEst{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:30}
+.fEst svg{position:absolute;left:0;top:0;width:var(--t);height:var(--t);margin:calc(var(--t) / -2);animation:fEst var(--d) cubic-bezier(.15,.75,.35,1) forwards}
+@keyframes fEst{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}15%{scale:1}75%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 9cqw)) rotate(var(--r)) scale(.7);opacity:0}}
 #fZerou{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:#2a1408a8;opacity:0;transition:opacity .3s}
 #fZerou.on{opacity:1}
 #fZerou .cartao{position:relative;width:74cqw;padding:5cqw 5cqw 6cqw;border-radius:6cqw;background:linear-gradient(#fff8ea,#ffe7c2);border:.75cqw solid #a8662c;box-shadow:0 .97cqw 0 #000a;
@@ -288,6 +373,27 @@ function chuva(alvo, { rodadas = 25, por = 6, passo = 160 } = {}) {
     }
     if (++n > rodadas) clearInterval(id);
   }, passo);
+}
+function estrelinhas(alvo, x, y, { n = 22 } = {}) {
+  poeCss();
+  const f = document.createElement("div");
+  f.className = "fEst";
+  f.style.left = x + "px";
+  f.style.top = y + "px";
+  f.innerHTML = '<span class="fFlash"></span>';
+  for (let k = 0; k < n; k++) {
+    const a = (k + Math.random() * 0.6) / n * Math.PI * 2, d = 20 + Math.random() * 20, cor = CORES[k % CORES.length], i = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    i.setAttribute("viewBox", "0 0 24 24");
+    i.innerHTML = `<path d="M12 1.5l3.2 6.6 7.3.9-5.4 5 1.4 7.2L12 17.6l-6.5 3.6 1.4-7.2-5.4-5 7.3-.9z" fill="${cor}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>`;
+    i.style.setProperty("--t", 5 + Math.random() * 3 + "cqw");
+    i.style.setProperty("--d", 0.9 + Math.random() * 0.5 + "s");
+    i.style.setProperty("--r", (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 360) + "deg");
+    i.style.setProperty("--dx", Math.cos(a) * d + "cqw");
+    i.style.setProperty("--dy", Math.sin(a) * d + "cqw");
+    f.appendChild(i);
+  }
+  alvo.appendChild(f);
+  setTimeout(() => f.remove(), 1600);
 }
 function fogos(alvo, { n = 8, passo = 380, topo: topo2 = [8, 50] } = {}) {
   poeCss();
@@ -534,8 +640,8 @@ var svgURL = (id) => {
 // src/plump/_bundle_tmp/bau3d.js
 var W = 56;
 var H = 24;
-var D = 40;
-var R = D / 2;
+var D2 = 40;
+var R = D2 / 2;
 var RV = 27;
 var M = 5.5;
 var RC = 4.5;
@@ -603,8 +709,8 @@ function bauSVG(ang, roxo, opt = {}) {
   const zOf = (pts) => pts.reduce((s2, p) => s2 + cam(p)[2], 0) / pts.length;
   const quad = (o, U, V) => [o, add(o, U), add(add(o, U), V), add(o, V)];
   const tampa = (p) => {
-    const dy = p[1] - H, dz = p[2] + D / 2;
-    return [p[0], H + dy * ca + dz * sa, -D / 2 - dy * sa + dz * ca];
+    const dy = p[1] - H, dz = p[2] + D2 / 2;
+    return [p[0], H + dy * ca + dz * sa, -D2 / 2 - dy * sa + dz * ca];
   };
   const tampaN = (n) => [n[0], n[1] * ca + n[2] * sa, -n[1] * sa + n[2] * ca];
   const linha = (pts, w = LI, cor = C.ol) => `<path d="M${pts.map((p) => f2(p[0]) + " " + f2(p[1])).join("L")}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -648,7 +754,7 @@ function bauSVG(ang, roxo, opt = {}) {
     }
   };
   if (ang > 2) {
-    const fy = 3, hx = W / 2 - T, hz = D / 2 - T;
+    const fy = 3, hx = W / 2 - T, hz = D2 / 2 - T;
     const parede = (pts, n, zz, fill) => corpo.push({ z: zz, d: path(pts.map(cam)), fill, sw: LI });
     parede([[-hx, H, -hz], [hx, H, -hz], [hx, fy, -hz], [-hx, fy, -hz]], [0, 0, 1], -999, linear([0, H, -hz], [0, fy, -hz], [[0, C.dentroL], [0.55, C.dentro], [1, esc(C.dentro, 0.8)]]));
     parede([[-hx, H, hz], [-hx, H, -hz], [-hx, fy, -hz], [-hx, fy, hz]], [1, 0, 0], -998, linear([-hx, H, 0], [-hx, fy, 0], [[0, esc(C.dentroL, 0.85)], [1, esc(C.dentro, 0.7)]]));
@@ -658,11 +764,11 @@ function bauSVG(ang, roxo, opt = {}) {
       corpo.push({ z: -996, raw: preso(cT, linha(q, 1.3, esc(C.dentro, 0.6))) });
     }
   }
-  const hx0 = W / 2 - RC, hz0 = D / 2 - RC;
-  face([-hx0, 0, D / 2], [2 * hx0, 0, 0], [0, H, 0], [0, 0, 1], M - RC + 0.8, M);
+  const hx0 = W / 2 - RC, hz0 = D2 / 2 - RC;
+  face([-hx0, 0, D2 / 2], [2 * hx0, 0, 0], [0, H, 0], [0, 0, 1], M - RC + 0.8, M);
   face([W / 2, 0, hz0], [0, 0, -2 * hz0], [0, H, 0], [1, 0, 0], M - RC + 0.8, M);
   face([-W / 2, 0, -hz0], [0, 0, 2 * hz0], [0, H, 0], [-1, 0, 0], M - RC + 0.8, M);
-  face([hx0, 0, -D / 2], [-2 * hx0, 0, 0], [0, H, 0], [0, 0, -1], M - RC + 0.8, M);
+  face([hx0, 0, -D2 / 2], [-2 * hx0, 0, 0], [0, H, 0], [0, 0, -1], M - RC + 0.8, M);
   for (const [cx, cz, a0] of [[hx0, hz0, 0], [hx0, -hz0, -90], [-hx0, -hz0, -180], [-hx0, hz0, 90]]) {
     const NS = 5;
     for (let i = 0; i < NS; i++) {
@@ -676,11 +782,11 @@ function bauSVG(ang, roxo, opt = {}) {
     }
   }
   {
-    const fora = rr(W / 2, D / 2, RC, H), dentro = rr(W / 2 - T, D / 2 - T, Math.max(0.6, RC - T), H).reverse();
+    const fora = rr(W / 2, D2 / 2, RC, H), dentro = rr(W / 2 - T, D2 / 2 - T, Math.max(0.6, RC - T), H).reverse();
     corpo.push({ z: 50, d: path(fora.map(cam)) + path(dentro.map(cam)).replace("M", "M"), fill: ang > 2 ? ouroN([0, 1, 0], 1.02) : "none", sw: ang > 2 ? LI : 0, evenodd: true });
   }
   {
-    const n = [0, 0, 1], zf = D / 2 + 0.25, cyF = H * 0.58, w = 6.2, hh = 6.8, pl = [];
+    const n = [0, 0, 1], zf = D2 / 2 + 0.25, cyF = H * 0.58, w = 6.2, hh = 6.8, pl = [];
     for (let i = 0; i <= 12; i++) {
       const t = Math.PI * i / 12;
       pl.push([w * Math.cos(t), cyF + Math.sin(t) * w * 0.9, zf]);
@@ -750,11 +856,11 @@ function bauSVG(ang, roxo, opt = {}) {
   for (let j = 0; j < NT; j++) {
     const t02 = TS[j], t1 = TS[j + 1];
     for (let i = 0; i < xs.length - 1; i++) {
-      const A = xs[i], B = xs[i + 1];
-      const q = [ptL(A.x, t02, A.d), ptL(B.x, t02, B.d), ptL(B.x, t1, B.d), ptL(A.x, t1, A.d)].map(tampa);
+      const A2 = xs[i], B = xs[i + 1];
+      const q = [ptL(A2.x, t02, A2.d), ptL(B.x, t02, B.d), ptL(B.x, t1, B.d), ptL(A2.x, t1, A2.d)].map(tampa);
       let n = unit(cross(sub(q[1], q[0]), sub(q[3], q[0])));
       const cen = mul(q.reduce((s2, p) => add(s2, p), [0, 0, 0]), 0.25);
-      if (dot(n, sub(cen, [eixo[0] * 0 + cen[0] * 0 + (A.x + B.x) / 2, eixo[1], eixo[2]])) < 0) n = mul(n, -1);
+      if (dot(n, sub(cen, [eixo[0] * 0 + cen[0] * 0 + (A2.x + B.x) / 2, eixo[1], eixo[2]])) < 0) n = mul(n, -1);
       if (camN(n) <= 0) continue;
       const ouro = i !== mid || j === 0, fill = ouro ? ouroN(n, 0.98) : gW;
       const dq = path(q.map(cam));
@@ -763,11 +869,11 @@ function bauSVG(ang, roxo, opt = {}) {
       vis.add(i + "," + j);
       const P2 = (x, t, d) => cam(tampa(ptL(x, t, d))), seg = (p1, p2) => `M${f2(p1[0])} ${f2(p1[1])}L${f2(p2[0])} ${f2(p2[1])}`;
       if (i === mid) {
-        hL += seg(P2(A.x, t02, 0), P2(A.x, t1, 0)) + seg(P2(B.x, t02, 0), P2(B.x, t1, 0));
-        if (j === 0) hL += seg(P2(A.x, t1, 0), P2(B.x, t1, 0));
+        hL += seg(P2(A2.x, t02, 0), P2(A2.x, t1, 0)) + seg(P2(B.x, t02, 0), P2(B.x, t1, 0));
+        if (j === 0) hL += seg(P2(A2.x, t1, 0), P2(B.x, t1, 0));
       }
-      if (j === 0) hB += seg(P2(A.x, 0, A.d), P2(B.x, 0, B.d));
-      if (j === NT - 1) hB += seg(P2(A.x, Math.PI, A.d), P2(B.x, Math.PI, B.d));
+      if (j === 0) hB += seg(P2(A2.x, 0, A2.d), P2(B.x, 0, B.d));
+      if (j === NT - 1) hB += seg(P2(A2.x, Math.PI, A2.d), P2(B.x, Math.PI, B.d));
       tampaG.push({ z: zOf(q), d: dq, fill, sw: 0.6, st: fill });
     }
   }
@@ -846,18 +952,18 @@ function bauSVG(ang, roxo, opt = {}) {
   for (const p of lista2) s += p.raw ? p.raw : `<path d="${p.d}" fill="${p.fill}"${p.evenodd ? ' fill-rule="evenodd"' : ""} stroke="${p.st || C.ol}" stroke-width="${p.sw}" stroke-linejoin="round"/>`;
   s += topo2;
   const sombra = cam([0, 0, 0]);
-  return `<svg viewBox="${VB}" aria-hidden="true"><defs>${defs.join("")}</defs><ellipse cx="${sombra[0].toFixed(1)}" cy="${(sombra[1] + 3).toFixed(1)}" rx="${(W * 0.64).toFixed(1)}" ry="${(D * 0.34).toFixed(1)}" fill="#0004"/>${s}</svg>`;
+  return `<svg viewBox="${VB}" aria-hidden="true"><defs>${defs.join("")}</defs><ellipse cx="${sombra[0].toFixed(1)}" cy="${(sombra[1] + 3).toFixed(1)}" rx="${(W * 0.64).toFixed(1)}" ry="${(D2 * 0.34).toFixed(1)}" fill="#0004"/>${s}</svg>`;
 }
 var VB;
 var calcVB = () => {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   const pts = [];
-  for (const x of [-W / 2, W / 2]) for (const y of [0, H]) for (const z of [-D / 2, D / 2]) pts.push([x, y, z]);
+  for (const x of [-W / 2, W / 2]) for (const y of [0, H]) for (const z of [-D2 / 2, D2 / 2]) pts.push([x, y, z]);
   for (const a of [0, 105]) {
     const ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180);
     for (const x of [-W / 2, W / 2]) for (let i = 0; i <= 12; i++) {
-      const t = Math.PI * i / 12, dy = RV * Math.sin(t), dz = R * Math.cos(t) + D / 2;
-      pts.push([x, H + dy * ca + dz * sa, -D / 2 - dy * sa + dz * ca]);
+      const t = Math.PI * i / 12, dy = RV * Math.sin(t), dz = R * Math.cos(t) + D2 / 2;
+      pts.push([x, H + dy * ca + dz * sa, -D2 / 2 - dy * sa + dz * ca]);
     }
   }
   for (const p of pts) {
@@ -954,8 +1060,8 @@ var pintaSom = () => {
 pintaSom();
 snd.addEventListener("click", () => {
   const on = !ligado();
-  localStorage.setItem("plump_som", on ? "1" : "0");
-  localStorage.setItem("plump_mus", on ? "1" : "0");
+  A.setItem("plump_som", on ? "1" : "0");
+  A.setItem("plump_mus", on ? "1" : "0");
   pintaSom();
   musica(on);
   if (on) toca("pop");
@@ -1099,6 +1205,7 @@ function abreMapa(foco) {
     const n = i + 1, livre = liberada(n) && !(novo && n === novo), s = livre ? estrelas(n) : 0;
     tot += s;
     const cls = (!livre ? "tranca" : n === atual && !novo ? "atual" : "") + " m" + mundoDe(n) + (s === 3 ? " ouro" : "");
+    if (cls.startsWith("atual")) h += `<i class="pulso" style="left:${NOS_X[i]}cqw;top:${topo(i)}cqw"></i>`;
     h += `<button class="no ${cls}" type="button" data-n="${n}" style="left:${NOS_X[i]}cqw;top:${topo(i)}cqw" aria-label="${T2("lvl", { n })}">${livre ? `<b>${n}</b>` : CADEADO}</button>`;
     if (livre) h += `<div class="estrelas" style="left:${NOS_X[i]}cqw;top:${topo(i) + (cls === "atual" ? 10 : 8.6)}cqw">${[0, 1, 2].map((k) => `<i class="s${k < s ? 1 : 0}"></i>`).join("")}</div>`;
   }
@@ -1470,7 +1577,7 @@ for (const b of document.querySelectorAll("#cAbas button")) b.addEventListener("
   toca("pop");
   colAba = b.dataset.aba;
   const v = veste();
-  colSel = colAba === "cor" ? v.cor : v.acess || ITENS.find((x) => x.acess).id;
+  colSel = colAba === "cor" ? v.cor : v.acess || "nenhum";
   montaGrade();
   escolhe(colSel, true);
 });
@@ -1487,6 +1594,7 @@ function abreColecao() {
   escolhe(colSel, true);
 }
 var CAD = '<span class="cad"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.8"/></svg></span>';
+var PROIBIDO = '<svg class="proib" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#e8384f" stroke-width="2.8"/><path d="M6 18L18 6" stroke="#e8384f" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function montaGrade() {
   const v = veste();
   for (const b of document.querySelectorAll("#cAbas button")) b.classList.toggle("on", b.dataset.aba === colAba);
@@ -1496,7 +1604,8 @@ function montaGrade() {
     const tag = meu ? "" : it.bau ? `<span class="tag">${BAUS[it.bau - 1].estrelas}\u2605</span>` : `<span class="tag"><i class="dc"></i>${it.preco}</span>`;
     return `<button class="item${meu ? "" : " trancado"}${it.bau ? " bauI" : ""}${it.id === colSel ? " sel" : ""}" type="button" data-id="${it.id}" aria-label="${nomeItem(it.id)}">${bolaHTML(it.id)}${tag}${usa ? '<span class="ok">\u2713</span>' : meu ? "" : CAD}</button>`;
   };
-  $("cGrade").innerHTML = `<h3 class="sec">${T2("secLoja")}</h3>` + daAba.filter((x) => !x.bau).map(card).join("") + `<h3 class="sec">${T2("secBau")}</h3>` + daAba.filter((x) => x.bau).sort((a, b) => a.bau - b.bau).map(card).join("");
+  const nada2 = colAba === "acess" ? `<button class="item nada${colSel === "nenhum" ? " sel" : ""}" type="button" data-id="nenhum" aria-label="${T2("semAcess")}">${PROIBIDO}${v.acess ? "" : '<span class="ok">\u2713</span>'}</button>` : "";
+  $("cGrade").innerHTML = `<h3 class="sec">${T2("secLoja")}</h3>` + nada2 + daAba.filter((x) => !x.bau).map(card).join("") + `<h3 class="sec">${T2("secBau")}</h3>` + daAba.filter((x) => x.bau).sort((a, b) => a.bau - b.bau).map(card).join("");
   for (const b of $("cGrade").querySelectorAll(".item")) b.addEventListener("click", () => {
     toca("pop");
     escolhe(b.dataset.id);
@@ -1509,53 +1618,83 @@ function avisoColecao() {
 }
 function escolhe(id, quieto) {
   colSel = id;
-  const it = ITENS.find((x) => x.id === id), v = veste(), meu = tem(id), A = $("cAcao");
+  const it = ITENS.find((x) => x.id === id), v = veste(), meu = tem(id), A2 = $("cAcao");
   for (const b of $("cGrade").querySelectorAll(".item")) b.classList.toggle("sel", b.dataset.id === id);
+  if (id === "nenhum") {
+    $("cNome").textContent = T2("semAcess");
+    if (window.__vitrine) window.__vitrine.veste({ cor: v.cor, acess: null });
+    cancelaLoja();
+    A2.disabled = false;
+    if (!v.acess) {
+      A2.className = "usando";
+      A2.textContent = "\u2713 " + T2("usando");
+    } else {
+      A2.className = "";
+      A2.textContent = T2("usar");
+    }
+    return;
+  }
   $("cNome").textContent = nomeItem(id);
   if (window.__vitrine) window.__vitrine.veste(provaItem(id, v));
   if (!quieto && MOVE) $("cPlump").animate([{ scale: "1 1" }, { scale: "1.1 .9" }, { scale: ".95 1.08" }, { scale: "1 1" }], { duration: 300, easing: "ease-out" });
   const usa = it.acess ? v.acess === id : v.cor === id;
-  A.className = "";
-  A.disabled = false;
+  A2.className = "";
+  A2.disabled = false;
   if (meu) {
-    if (usa && !it.acess) {
-      A.className = "usando";
-      A.textContent = "\u2713 " + T2("usando");
-    } else A.textContent = T2(usa ? "tirar" : "usar");
+    if (usa) {
+      A2.className = "usando";
+      A2.textContent = "\u2713 " + T2("usando");
+    } else A2.textContent = T2(usa ? "tirar" : "usar");
   } else if (it.bau) {
-    A.className = "doBau";
-    A.textContent = T2("noBau", { n: BAUS[it.bau - 1].estrelas });
+    A2.className = "doBau";
+    A2.textContent = T2("noBau", { n: BAUS[it.bau - 1].estrelas });
   } else if (doces() >= it.preco) {
-    A.className = "compra";
-    A.innerHTML = `${T2("comprar")} <i class="dc"></i> ${it.preco}`;
+    A2.className = "compra";
+    A2.innerHTML = `${T2("comprar")} <i class="dc"></i> ${it.preco}`;
   } else {
-    A.className = "caro";
-    A.innerHTML = `<i class="dc"></i> ${T2("faltam", { n: it.preco - doces() })}`;
+    A2.className = "caro";
+    A2.innerHTML = `<i class="dc"></i> ${T2("faltam", { n: it.preco - doces() })}`;
   }
+  cancelaLoja();
+  if (A2.className === "caro") cancelaLoja = oferece($("cX2"), () => {
+    ganhaDoces(VIDEO_DOCES);
+    toca("festa");
+    pintaDoces(true);
+    avisoColecao();
+    escolhe(colSel, true);
+  }, (on) => musica(on));
 }
+var VIDEO_DOCES = 30;
+var cancelaLoja = () => {
+};
 $("cAcao").addEventListener("click", () => {
-  const id = colSel, A = $("cAcao"), v = veste();
-  if (/usando|doBau|caro/.test(A.className)) {
-    if (MOVE) A.animate([{ translate: "0 0" }, { translate: "-1.5cqw 0" }, { translate: "1.5cqw 0" }, { translate: "0 0" }], { duration: 260 });
+  const id = colSel, A2 = $("cAcao"), v = veste();
+  if (/usando|doBau|caro/.test(A2.className)) {
+    if (MOVE) A2.animate([{ translate: "0 0" }, { translate: "-1.5cqw 0" }, { translate: "1.5cqw 0" }, { translate: "0 0" }], { duration: 260 });
     toca("tique");
     return;
   }
-  if (A.className === "compra") {
+  if (A2.className === "compra") {
     if (!compra(id)) return;
     toca("festa");
     pintaDoces(true);
     if (MOVE) {
-      chuva($("colecao"), { rodadas: 12, por: 7, passo: 110 });
+      {
+        const C = $("colecao"), rc = C.getBoundingClientRect(), rp = $("cPlump").getBoundingClientRect();
+        estrelinhas(C, rp.left + rp.width / 2 - rc.left, rp.top + rp.height / 2 - rc.top);
+      }
       $("cPlump").animate([{ translate: "-50% 0" }, { translate: "-50% -9cqw", scale: ".92 1.1" }, { translate: "-50% 0", scale: "1.15 .85" }, { translate: "-50% 0", scale: "1 1" }], { duration: 560, easing: "ease-out" });
     }
   } else toca("pop");
-  if (ehAcess(id)) v.acess = A.className === "compra" || v.acess !== id ? id : null;
+  if (id === "nenhum") v.acess = null;
+  else if (ehAcess(id)) v.acess = id;
   else v.cor = id;
   vesteSalva(v);
   montaGrade();
   escolhe(id, true);
 });
 function saiColecao() {
+  cancelaLoja();
   if (window.__vitrine) window.__vitrine.recarrega();
   irPara(colVolta);
 }
@@ -1713,7 +1852,7 @@ function rota() {
 }
 window.addEventListener("hashchange", rota);
 var PAG = "play.html?fase=";
-var VIT = "./vitrine.js?v=eaaa8989";
+var VIT = "./vitrine.js?v=b008fdd2";
 var vitPedida = false;
 function vitrine() {
   if (vitPedida) return;
@@ -1786,9 +1925,22 @@ function fechaJogo() {
 function preCarrega() {
   if (!quadroF && !jogoAberto) criaQuadro(proxima(), false);
 }
-addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preCarrega), 1200));
-addEventListener("load", () => setTimeout(preparaAnuncios, 2500));
+{
+  const pc = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preCarrega), 1200);
+  if (document.readyState === "complete") pc();
+  else addEventListener("load", pc);
+}
+{
+  const aoCarregar = () => {
+    carregou();
+    setTimeout(preparaAnuncios, 2500);
+  };
+  if (document.readyState === "complete") aoCarregar();
+  else addEventListener("load", aoCarregar);
+}
 var last = performance.now();
+var NUVENS = [...document.querySelectorAll(".nuvem")];
+for (const c of NUVENS) c.style.left = "0";
 function quadro(now) {
   requestAnimationFrame(quadro);
   const dt = Math.min(0.1, (now - last) / 1e3);
@@ -1808,11 +1960,11 @@ function quadro(now) {
       p.depois();
     }
   }
-  for (const c of document.querySelectorAll(".nuvem")) {
+  for (const c of NUVENS) {
     let x = +c.dataset.x - dt * 0.02 * 60;
     if (x < -45) x = 100;
     c.dataset.x = x;
-    c.style.left = x + "cqw";
+    c.style.translate = x + "cqw 0";
   }
   G.acc += dt * 1.5;
   while (G.acc >= 1) {
@@ -1836,9 +1988,7 @@ function quadro(now) {
     f.x += f.vx * dt;
     f.y += f.vy * dt;
     f.a += f.w * dt;
-    f.d.style.left = f.x + "cqw";
-    f.d.style.top = f.y + "cqw";
-    f.d.style.transform = `rotate(${f.a}deg) scale(${f.s})`;
+    f.d.style.transform = `translate(${f.x}cqw, ${f.y + 6}cqw) rotate(${f.a}deg) scale(${f.s})`;
   }
 }
 rota();

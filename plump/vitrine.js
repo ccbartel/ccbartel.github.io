@@ -3,6 +3,61 @@ import * as THREE from "three";
 
 // src/plump/_bundle_tmp/vitrine.js
 
+// src/plump/_bundle_tmp/armazem.js
+var TOPO = (() => {
+  try {
+    return window.parent !== window && window.parent.location.origin === location.origin ? window.parent : window;
+  } catch (e) {
+    return window;
+  }
+})();
+if (TOPO.__portalPronto) {
+  try {
+    await TOPO.__portalPronto;
+  } catch (e) {
+  }
+}
+var PORTAL = TOPO.BG_PORTAL || null;
+if (PORTAL) {
+  document.documentElement.dataset.cg = "1";
+  try {
+    const I = window.PL_I18N, J = TOPO.PL_I18N;
+    if (TOPO !== window && I && J && I.setLang && I.lang !== J.lang) I.setLang(J.tag);
+  } catch (e) {
+  }
+}
+var D = PORTAL && PORTAL.data ? PORTAL.data() : null;
+var LS = (() => {
+  try {
+    return window.localStorage;
+  } catch (e) {
+    return null;
+  }
+})();
+var A = {
+  getItem(k) {
+    try {
+      return D ? D.getItem(k) : LS ? LS.getItem(k) : null;
+    } catch (e) {
+      return null;
+    }
+  },
+  setItem(k, v) {
+    try {
+      if (D) D.setItem(k, String(v));
+      else if (LS) LS.setItem(k, String(v));
+    } catch (e) {
+    }
+  },
+  removeItem(k) {
+    try {
+      if (D) D.removeItem(k);
+      else if (LS) LS.removeItem(k);
+    } catch (e) {
+    }
+  }
+};
+
 // src/plump/_bundle_tmp/progresso.js
 var P = "plump_";
 var ITENS = [
@@ -39,7 +94,7 @@ var ITENS = [
 var BAUS = [30, 40, "branco", 50, "chapeu", "noite", 70, 80, "arco", 90, "coroa", "galaxia"].map((r, i) => ({ k: i + 1, estrelas: (i + 1) * 10, premio: r }));
 var lista = () => {
   try {
-    return JSON.parse(localStorage.getItem(P + "itens") || "[]");
+    return JSON.parse(A.getItem(P + "itens") || "[]");
   } catch (e) {
     return [];
   }
@@ -48,7 +103,7 @@ var tem = (id) => id === "laranja" || lista().includes(id);
 function veste() {
   let v = {};
   try {
-    v = JSON.parse(localStorage.getItem(P + "veste") || "{}");
+    v = JSON.parse(A.getItem(P + "veste") || "{}");
   } catch (e) {
   }
   const ac = v.acess || (v.chapeu ? "chapeu" : null);
@@ -313,14 +368,14 @@ function animaAcessorios(no, t) {
 }
 function aplicaPadrao(THREE2, mt) {
   if (mt.userData.padrao) return mt.userData.padrao;
-  const u = { uTipo: { value: 0 }, uCor2: { value: new THREE2.Color(1, 1, 1) }, uT: { value: 0 }, uOff: { value: new THREE2.Vector2(0, 0) }, uRep: { value: new THREE2.Vector2(1, 1) } };
+  const u = { uSuper: { value: 0 }, uTipo: { value: 0 }, uCor2: { value: new THREE2.Color(1, 1, 1) }, uT: { value: 0 }, uOff: { value: new THREE2.Vector2(0, 0) }, uRep: { value: new THREE2.Vector2(1, 1) } };
   if (mt.map) {
     u.uOff.value.copy(mt.map.offset);
     u.uRep.value.copy(mt.map.repeat);
   }
   mt.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
-    sh.fragmentShader = "uniform int uTipo; uniform vec3 uCor2; uniform float uT; uniform vec2 uOff; uniform vec2 uRep;\nfloat sdEstrela5(vec2 p, float r, float rf) { const vec2 k1 = vec2(0.809016994375, -0.587785252292); const vec2 k2 = vec2(-k1.x, k1.y); p.x = abs(p.x); p -= 2.0 * max(dot(k1, p), 0.0) * k1; p -= 2.0 * max(dot(k2, p), 0.0) * k2; p.x = abs(p.x); p.y -= r; vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0); float h = clamp(dot(p, ba) / dot(ba, ba), 0.0, r); return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y); }\n" + sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
+    sh.fragmentShader = "uniform float uSuper; uniform int uTipo; uniform vec3 uCor2; uniform float uT; uniform vec2 uOff; uniform vec2 uRep;\nfloat sdEstrela5(vec2 p, float r, float rf) { const vec2 k1 = vec2(0.809016994375, -0.587785252292); const vec2 k2 = vec2(-k1.x, k1.y); p.x = abs(p.x); p -= 2.0 * max(dot(k1, p), 0.0) * k1; p -= 2.0 * max(dot(k2, p), 0.0) * k2; p.x = abs(p.x); p.y -= r; vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0); float h = clamp(dot(p, ba) / dot(ba, ba), 0.0, r); return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y); }\n" + sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
       if (uTipo > 0) {
         // projecao numa esfera (pedido dele: o Plump e uma bola, o desenho encolhe perto da borda): ponto da frente da esfera -> longitude/latitude
         vec2 pu = (vMapUv - uOff) / uRep; vec2 p = (pu - 0.5) * 2.0; float z = sqrt(max(0.0, 1.0 - dot(p, p))); float m = 0.0;
@@ -335,6 +390,16 @@ function aplicaPadrao(THREE2, mt) {
         else { float s = fract((lon + lat) * 1.3); m = smoothstep(0.48, 0.52, s) - smoothstep(0.96, 1.0, s); }
         float lum = dot(sampledDiffuseColor.rgb, vec3(0.299, 0.587, 0.114));
         diffuseColor.rgb = mix(diffuseColor.rgb, uCor2 * lum, m * smoothstep(0.35, 0.55, lum));
+      }
+      // Super Plump (pedido dele 2026-12-06): estrelinhas douradas piscando no corpo, como a galaxia; na skin Galaxia nao precisa (ja tem)
+      if (uSuper > 0.5 && uTipo != 4) {
+        vec2 pu = (vMapUv - uOff) / uRep; vec2 p = (pu - 0.5) * 2.0; float z = sqrt(max(0.0, 1.0 - dot(p, p)));
+        float lon = atan(p.x, z), lat = asin(clamp(p.y, -1.0, 1.0)); vec2 q = vec2(lon, lat) * 3.4 + 7.7; vec2 cel = floor(q); float h = fract(sin(dot(cel, vec2(12.9898, 78.233))) * 43758.5453);
+        float ci = uT * 1.7 + h; float n = floor(ci), f = fract(ci); float h2 = fract(sin(dot(cel + n * 17.31, vec2(39.346, 11.135))) * 43758.5453);
+        vec2 po = vec2(fract(h2 * 7.13), fract(h2 * 3.71)) * 0.6 + 0.2; vec2 v = fract(q) - po; float an = (h2 - 0.5) * 0.6; v = mat2(cos(an), -sin(an), sin(an), cos(an)) * v; v.y = -v.y; float r = mix(0.2, 0.3, fract(h2 * 13.7)) * sin(3.14159 * f);
+        float ms = step(0.12, h2) * (1.0 - smoothstep(-0.012, 0.012, sdEstrela5(v, r, 0.45)));
+        float lum2 = dot(sampledDiffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.78, 0.12), ms * smoothstep(0.1, 0.25, lum2));
       }`);
   };
   mt.customProgramCacheKey = () => "plumpPadrao";
