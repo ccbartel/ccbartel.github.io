@@ -248,7 +248,7 @@ async function buf(nome) {
 }
 function destrava() {
   if (!init()) return;
-  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state !== "running") ctx.resume();
   for (const k in SOM) buf(SOM[k][0]);
 }
 for (const ev of ["pointerdown", "keydown"]) window.addEventListener(ev, destrava, { capture: true });
@@ -280,8 +280,11 @@ function faixa(nome) {
   FAIXA = nome;
 }
 aoMudarMudo((mudo) => {
-  if (mudo) musica(false);
-  else if (musicaQuer) musica(true);
+  const quer = musicaQuer;
+  if (mudo) {
+    musica(false);
+    musicaQuer = quer;
+  } else if (quer) musica(true);
 });
 var musicaQuer = false;
 async function musica(on) {
@@ -1212,6 +1215,7 @@ function abreMapa(foco) {
   h += bausHTML() + '<div id="mPlump"></div>';
   TR.innerHTML = h;
   $("mTotal").lastChild.textContent = `${tot}/120`;
+  for (const b of TR.querySelectorAll(".bau.pronto")) olhoBau.observe(b);
   for (const b of TR.querySelectorAll(".no")) b.addEventListener("click", () => toqueFase(b));
   for (const b of TR.querySelectorAll(".bau")) b.addEventListener("click", () => toqueBau(b));
   const poe = (n) => {
@@ -1315,7 +1319,88 @@ function bauSVG2(aberto, roxo) {
   return bauSVG(aberto ? 105 : 0, roxo);
 }
 var bauRoxo = (b) => typeof b.premio === "string";
-var DEITADO = matchMedia("(pointer:fine) and (min-aspect-ratio: 1/1)");
+var DEITADO = matchMedia("(min-aspect-ratio: 1/1)");
+var olhoBau = new IntersectionObserver((es) => {
+  for (const e of es) if (e.isIntersecting) {
+    olhoBau.unobserve(e.target);
+    aqueceBau(e.target);
+    preparaQuadros(e.target);
+  }
+});
+function aqueceBau(el) {
+  if (aqueceBau.feito || !MOVE || el.dataset.abrindo) return;
+  aqueceBau.feito = 1;
+  const roxo = bauRoxo(BAUS[+el.dataset.k - 1]);
+  const d = document.createElement("div");
+  d.style.cssText = "position:absolute;inset:0;opacity:.01;pointer-events:none";
+  d.innerHTML = [30, 60, 85, 105, 125].map((a) => `<div style="position:absolute;inset:0">${bauSVG(a, roxo)}</div>`).join("") + '<i class="bauFlash"></i><i class="fumaca" style="left:50%;top:50%"></i><i class="voaDoce" style="left:50%;top:50%"></i><div class="anel" style="left:50%;top:50%"></div><i class="faisca" style="left:50%;top:50%"></i>';
+  el.appendChild(d);
+  const P2 = $("premio"), ver = !P2.classList.contains("on");
+  if (ver) P2.style.cssText = "display:flex;opacity:.01;pointer-events:none";
+  setTimeout(() => {
+    d.remove();
+    if (ver && !P2.classList.contains("on")) P2.style.cssText = "";
+  }, 400);
+}
+var angQ = (a) => a <= 25 ? Math.round(a) : a < 80 ? Math.round(a / 5) * 5 : Math.round(a / 2.5) * 2.5;
+function preparaQuadros(el) {
+  if (!MOVE || el._quadros || !window.createImageBitmap || el.dataset.abrindo) return;
+  const W0 = el.clientWidth, H0 = el.clientHeight;
+  if (!W0 || !H0) return;
+  const px = Math.min(2, devicePixelRatio || 1), W2 = Math.round(W0 * px), H2 = Math.round(H0 * px), roxo = bauRoxo(BAUS[+el.dataset.k - 1]);
+  const Q = el._quadros = { bm: /* @__PURE__ */ new Map(), ordem: [], para: false, cv: document.createElement("canvas") };
+  Q.cv.className = "bauCv";
+  Q.cv.width = W2;
+  Q.cv.height = H2;
+  const angs = [];
+  for (let a = 0; a <= 25; a++) angs.push({ a });
+  for (let a = 30; a < 80; a += 5) angs.push({ a });
+  for (let a = 80; a <= 125; a += 2.5) angs.push({ a });
+  for (const p of [8, 4, 2, 1]) for (let j = 0; j < angs.length; j += p) if (!angs[j].ok) {
+    angs[j].ok = 1;
+    Q.ordem.push(angs[j].a);
+  }
+  const k = Math.min(W2 / 91.5, H2 / 96.7), dw = 91.5 * k, dh = 96.7 * k, dx = (W2 - dw) / 2, dy = (H2 - dh) / 2;
+  let i = 0;
+  const um = () => {
+    if (i >= Q.ordem.length || Q.para) return;
+    const a = Q.ordem[i++], im = new Image();
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(bauSVG(a, roxo).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="91.5" height="96.7" '));
+    im.decode().then(() => {
+      const c = document.createElement("canvas");
+      c.width = W2;
+      c.height = H2;
+      c.getContext("2d").drawImage(im, dx, dy, dw, dh);
+      return createImageBitmap(c);
+    }).then((bm) => {
+      Q.bm.set(a, bm);
+      proxQ(um);
+    }).catch(() => {
+    });
+  };
+  proxQ(um);
+}
+var proxQ = (f) => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 120 }) : setTimeout(f, 30);
+function quadroBau(el, a) {
+  const Q = el._quadros;
+  if (!Q || Q.bm.size < 6) return false;
+  let bm = Q.bm.get(a), d = 1e9;
+  if (!bm) {
+    for (const [b, m] of Q.bm) if (Math.abs(b - a) < d) {
+      d = Math.abs(b - a);
+      bm = m;
+    }
+  }
+  if (Q.cv.parentNode !== el) {
+    const sv = el.querySelector("svg");
+    if (sv) sv.replaceWith(Q.cv);
+    else el.prepend(Q.cv);
+  }
+  const c = Q.cv.getContext("2d");
+  c.clearRect(0, 0, Q.cv.width, Q.cv.height);
+  c.drawImage(bm, 0, 0);
+  return true;
+}
 function bausHTML() {
   const tot = totalEstrelas();
   let h = BAU_DEFS;
@@ -1393,6 +1478,7 @@ function toqueBau(el) {
   const antes = doces();
   if (!abreBau(k)) return;
   el.dataset.abrindo = "1";
+  if (el._quadros) el._quadros.para = true;
   el.className = "bau abrindo";
   for (const id of ["mDoces", "cDoces"]) if ($(id)) $(id).querySelector("span").textContent = antes;
   const roxo = bauRoxo(b);
@@ -1464,8 +1550,9 @@ function toqueBau(el) {
     el.style.scale = `${sx.toFixed(3)} ${sy2.toFixed(3)}`;
     el.style.rotate = rot.toFixed(2) + "deg";
     el.style.translate = `0 ${ty.toFixed(2)}cqw`;
-    const a = Math.round(ang * 2) / 2;
-    if (a !== ultimoAng) {
+    const a = el._quadros && el._quadros.bm.size >= 6 ? angQ(ang) : Math.round(ang * 2) / 2;
+    if (a !== ultimoAng && quadroBau(el, a)) ultimoAng = a;
+    else if (a !== ultimoAng) {
       const sv = el.querySelector("svg");
       if (sv) sv.outerHTML = bauSVG(a, roxo);
       else el.insertAdjacentHTML("afterbegin", bauSVG(a, roxo));
@@ -1831,6 +1918,34 @@ function irPara(h) {
     location.hash = h;
   }, 450);
 }
+var cortina = { ok: false, fase: false };
+function seguraCortina() {
+  if (cortina.esperando) return;
+  cortina.esperando = true;
+  $("fade").classList.add("carga");
+  preCarrega();
+  const t02 = performance.now();
+  const solta = () => {
+    if (cortina.ok) return;
+    cortina.ok = true;
+    $("fade").classList.remove("carga");
+    $("fade").style.opacity = 0;
+    carregou();
+  };
+  const barra = $("cargaT") && $("cargaT").querySelector(".fill");
+  const olha = () => {
+    if (cortina.ok) return;
+    if (performance.now() - t02 > 1e4) return solta();
+    if (barra) barra.style.width = 12 + (window.__vitrine ? 40 : Math.min(30, (performance.now() - t02) / 60)) + (cortina.fase ? 48 : 0) + "%";
+    if (window.__vitrine && cortina.fase) {
+      let n = 0;
+      const f = () => ++n < 4 ? requestAnimationFrame(f) : solta();
+      return requestAnimationFrame(f);
+    }
+    setTimeout(olha, 50);
+  };
+  olha();
+}
 function rota() {
   saindo = false;
   if (tela === "colecao" && !/colecao/.test(location.hash) && window.__vitrine) window.__vitrine.recarrega();
@@ -1846,13 +1961,14 @@ function rota() {
   else if (f) abreMapa(f[1] ? Math.max(1, Math.min(40, +f[1])) : 0);
   else if (m) abreMapa({ 1: 1, 2: 17, 3: 33 }[Math.max(1, Math.min(3, +m[1]))]);
   else abreTitulo();
-  requestAnimationFrame(() => {
+  if (cortina.ok) requestAnimationFrame(() => {
     $("fade").style.opacity = 0;
   });
+  else seguraCortina();
 }
 window.addEventListener("hashchange", rota);
 var PAG = "play.html?fase=";
-var VIT = "./vitrine.js?v=b008fdd2";
+var VIT = "./vitrine.js?v=e0a602ca";
 var vitPedida = false;
 function vitrine() {
   if (vitPedida) return;
@@ -1889,6 +2005,7 @@ function criaQuadro(n, missao) {
 addEventListener("message", (e) => {
   if (e.origin !== location.origin || !quadroF || e.source !== quadroF.contentWindow || !e.data) return;
   const d = e.data;
+  if (d.plump === "aquecido") cortina.fase = true;
   if (d.plump === "pronto") {
     fPronta = true;
     if (pedido) {
@@ -1932,7 +2049,7 @@ function preCarrega() {
 }
 {
   const aoCarregar = () => {
-    carregou();
+    if (cortina.ok) carregou();
     setTimeout(preparaAnuncios, 2500);
   };
   if (document.readyState === "complete") aoCarregar();

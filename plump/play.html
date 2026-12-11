@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2a1408">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="i18n.js?v=079149f3"></script>
+<script src="i18n.js?v=d42f21ea"></script>
 <script src="../scorecard.js?v=6c095f5f" defer></script>
 <script src="../social.js?v=0582b627" defer></script>
 <script src="social-ui.js" defer></script>
@@ -37,7 +37,7 @@ html,body{margin:0;height:100%;background:#1a1020;overflow:hidden;touch-action:n
 #stage{position:relative;width:min(100cqw,56.25cqh);height:min(100cqh,177.78cqw);overflow:hidden;container-type:size;background:#f7b04c center bottom/cover no-repeat}
 @media (pointer:coarse) and (orientation:portrait),(max-width:520px){#app{padding:0}#stage{width:100cqw;height:100cqh}}
 /* computador com tela deitada (CrazyGames exige 16:9 no desktop; dele 2026-12-04): palco 16:9; a UI usa cqmin (= largura em pe, altura deitado) */
-@media (pointer:fine) and (min-aspect-ratio: 1/1){#stage{width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw)}.jan2 .cartao{zoom:.66}#stage #medidor{top:4cqmin}}
+@media (min-aspect-ratio: 1/1){#stage{width:min(100cqw,240cqh);height:min(100cqh,56.25cqw)}.jan2 .cartao{zoom:.66}#stage #medidor{top:4cqmin}}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hud{position:absolute;pointer-events:none;font-family:"Luckiest Guy","Arial Rounded MT Bold",Arial,sans-serif;font-weight:900;color:#ffe9b0;
   -webkit-text-stroke:.9cqmin #6b0f12;paint-order:stroke fill;text-shadow:0 .6cqmin 0 #0006}
@@ -192,11 +192,11 @@ html,body{background:var(--bg0)}
 #tut .on{display:block}
 .tAnel{width:24cqmin;height:24cqmin;margin:-12cqmin 0 0 -12cqmin;border-radius:50%;border:1.6cqmin solid #ffd21a;box-shadow:0 0 0 .7cqmin #4a1d06,inset 0 0 0 .7cqmin #4a1d06;animation:anel 1.1s ease-out infinite}
 @keyframes anel{0%{scale:.5;opacity:1}70%{opacity:1}100%{scale:1.15;opacity:0}}
-.tMao{width:17cqmin;height:25.2cqmin;background:url(assets/mao.webp) center/contain no-repeat;filter:drop-shadow(0 1cqmin .8cqmin #0006);transform-origin:33.5% 3%}
+.tMao{width:17cqmin;height:25.2cqmin;background:url(assets/mao.webp) center/contain no-repeat;filter:drop-shadow(0 1cqmin .8cqmin #0006);transform-origin:33.5% 3%;will-change:translate,scale} /* camada propria: a sombra fica pintada e a mao so se move (tranco ao aparecer no celular, 2026-12-10) */
 #tMao1{margin:-.8cqmin 0 0 -5.7cqmin;animation:toque 1.1s ease-in-out infinite}
 @keyframes toque{0%,100%{translate:3cqmin 7cqmin}45%{translate:0 0;scale:1}55%{translate:0 0;scale:.9}}
-#tMao2{margin:-.8cqmin 0 0 -5.7cqmin}
-#tGiro{left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .7cqmin 0 #0006)}
+#tMao2{margin:-.8cqmin 0 0 -5.7cqmin;left:0;top:0}
+#tGiro{left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .7cqmin 0 #0006);will-change:transform}
 #tSeta{width:12cqmin;height:12cqmin;margin:-24cqmin 0 0 -6cqmin;animation:seta .7s ease-in-out infinite alternate}
 @keyframes seta{to{translate:0 3cqmin}}
 /* janela Como jogar (substitui a janela Help antiga) */
@@ -215,12 +215,20 @@ html,body{background:var(--bg0)}
 #helpWin .pontos span{display:flex;align-items:center;gap:1.2cqmin;padding:1.2cqmin 3cqmin;border-radius:5cqmin;background:#fff;border:.5cqmin solid #a8662c66}
 #helpWin .pontos img,#helpWin .pontos svg{width:6cqmin;height:6cqmin}
 /* carregando (padrao do site): aparece antes do codigo baixar */
-#loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#2a1408;z-index:50;transition:opacity .35s}
+/* tela de carregamento A (escolhida por ele 2026-12-11): Plump quicando com sombra, barra e texto; a mesma na fase e na abertura do titulo */
+.cargaPl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin;background:radial-gradient(circle at 50% 45%,#5a2c0e,#2a1408 70%)}
+.cargaPl .ttl{font:400 min(15vmin,64px)/1 "Luckiest Guy",sans-serif;color:#ffc93a;-webkit-text-stroke:.06em #3a1204;paint-order:stroke fill;padding-top:.1em}
+.cargaPl .cena{position:relative;width:min(42vmin,190px);height:min(48vmin,215px)}
+.cargaPl .pl{position:absolute;left:50%;bottom:12%;width:74%;margin-left:-37%;transform-origin:50% 100%;animation:cpPula .9s cubic-bezier(.4,0,.6,1) infinite}
+.cargaPl .pl img{width:100%;display:block}
+.cargaPl .som{position:absolute;left:50%;bottom:6%;width:56%;height:10%;margin-left:-28%;border-radius:50%;background:radial-gradient(#000a,#0000 70%);animation:cpSombra .9s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes cpPula{0%,100%{translate:0 0;scale:1.18 .8}12%{scale:.9 1.12}50%{translate:0 -70%;scale:1 1}88%{scale:.95 1.06}}
+@keyframes cpSombra{0%,100%{scale:1.1;opacity:1}50%{scale:.55;opacity:.45}}
+.cargaPl .bar{width:min(60vmin,260px);height:14px;border-radius:7px;background:#ffffff1f;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff22}
+.cargaPl .fill{height:100%;width:6%;background:linear-gradient(90deg,#ff8a2a,#ffe27a);border-radius:7px;transition:width .3s}
+.cargaPl .tx{font:800 16px/1 "Baloo 2",sans-serif;color:#f0d8c0;letter-spacing:.04em}
+#loader{position:fixed;inset:0;z-index:50;transition:opacity .35s}
 #loader.done{opacity:0;pointer-events:none}
-#loader .ttl{font:400 clamp(40px,12vw,64px)/1 "Luckiest Guy",sans-serif;color:#ffc93a;-webkit-text-stroke:.06em #3a1204;paint-order:stroke fill;padding-top:.1em}
-#loader .bar{width:min(260px,64vw);height:14px;border-radius:7px;background:#ffffff1f;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff22}
-#loader .fill{height:100%;width:6%;background:linear-gradient(90deg,#ff8a2a,#ffe27a);border-radius:7px;transition:width .3s}
-#loader .tx{font:800 16px/1 "Baloo 2",sans-serif;color:#f0d8c0}
 #end .row2{gap:2cqmin}#end .row2 .big.sec{font-size:4.2cqmin;gap:.9cqmin;padding:.15em 1.2cqmin 0}#end .row2 .big.sec svg{width:4.7cqmin;height:4.7cqmin} /* fim de fase tem 3 botoes na linha: De novo nao cabia (dele 2026-12-06) */
 #btShare{flex:none;width:11.5cqmin;height:11.5cqmin;padding:0;border-radius:50%;border:.6cqmin solid #fff;cursor:pointer;display:grid;place-items:center;background:linear-gradient(#5fd1ff,#2f86d6);box-shadow:0 .9cqmin 0 #000a}#btShare svg{width:5.6cqmin;height:5.6cqmin}
 .jan2 .row2 .big.sec{display:flex;align-items:center;justify-content:center;gap:1.2cqmin;flex:1;min-width:0;white-space:nowrap;font-size:4.6cqmin;padding:.15em 1.5cqmin 0}.jan2 .row2 .big.sec svg{flex:none;width:5.2cqmin;height:5.2cqmin;margin-top:-.25em;filter:drop-shadow(0 .3cqmin 0 #7a2e00)}
@@ -229,7 +237,7 @@ html,body{background:var(--bg0)}
 .doceVoa{position:absolute;width:7cqmin;height:7cqmin;margin:-3.5cqmin 0 0 -3.5cqmin;background:center/contain no-repeat;z-index:8;pointer-events:none;filter:drop-shadow(0 .5cqmin .3cqmin #0006)}
 #medidor.bate{animation:bate .35s cubic-bezier(.3,1.8,.5,1)}
 @keyframes bate{0%{scale:1}40%{scale:1.18}100%{scale:1}}
-#misChip{position:absolute;left:50%;top:31cqmin;translate:-50% 0;z-index:5;display:flex;align-items:center;gap:1.4cqmin;padding:1.2cqmin 3.4cqmin .9cqmin;border-radius:5cqmin;background:linear-gradient(#ff8ac2,#e0458f);border:.6cqmin solid #fff;box-shadow:0 .9cqmin 0 #0007;font:800 3.6cqmin/1.1 var(--font);color:#fff;white-space:nowrap;pointer-events:none}
+#misChip{position:absolute;left:50%;bottom:5cqmin;translate:-50% 0;z-index:5;display:flex;align-items:center;gap:1.4cqmin;padding:1.2cqmin 3.4cqmin .9cqmin;border-radius:5cqmin;background:linear-gradient(#ff8ac2,#e0458f);border:.6cqmin solid #fff;box-shadow:0 .9cqmin 0 #0007;font:800 3.6cqmin/1.1 var(--font);color:#fff;white-space:nowrap;pointer-events:none}
 #misChip[hidden]{display:none}#misChip svg{width:5cqmin;height:5cqmin;flex:none}
 #misRes{padding:1.6cqmin 4cqmin 1.2cqmin;border-radius:5cqmin;font:400 5cqmin/1.1 var(--lg);text-align:center;color:#fff;background:#3fbf2a;padding-top:2cqmin}
 #misRes.falta{background:#e0458f;font:800 4cqmin/1.2 var(--font)}
@@ -238,6 +246,8 @@ html,body{background:var(--bg0)}
 #puTimer.acabando{background:linear-gradient(#ff9a8a,#e3262b);-webkit-text-stroke-color:#6a0a0a}
 #puTimer.bate{animation:bate .45s ease-out}
 html[data-cg]{--topH:env(safe-area-inset-top,0px);--adH:env(safe-area-inset-bottom,0px)}html[data-cg] #topbar,html[data-cg] #adbar,html[data-cg] #btShare{display:none!important} /* CrazyGames: sem barra do site, anuncio do site e compartilhar (proibido link/promocao externa) */
+
+@media (pointer:coarse) and (orientation:landscape){#app{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}#app::before{inset:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)!important}} /* celular deitado: sem margem de 16 px nas laterais (dele 2026-12-11), mas fora do entalhe (safe area) no app do CrazyGames */
 #topbar .toplike{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;cursor:pointer;font:800 17px/1 var(--font);color:#fff;background:#ffffff14;border:1.5px solid #ffffff38}
 #topbar .toplike:hover,#topbar .toplike:focus-visible{border-color:var(--gold);outline:none}
 #topbar .toplike .hf{display:none}#topbar .toplike[aria-pressed="true"] .hf{display:block}#topbar .toplike[aria-pressed="true"] .ho{display:none}
@@ -251,7 +261,7 @@ html[data-cg]{--topH:env(safe-area-inset-top,0px);--adH:env(safe-area-inset-bott
 <meta name="google-adsense-account" content="ca-pub-0483439498705157">
 </head>
 <body>
-<div id="loader"><div class="ttl">Plump</div><div class="bar"><div class="fill"></div></div><div class="tx" data-i18n="loading">Carregando</div></div>
+<div id="loader" class="cargaPl"><div class="ttl">Plump</div><div class="cena"><div class="som"></div><div class="pl"><img src="assets/menu/plump_laranja.webp" alt=""></div></div><div class="bar"><div class="fill"></div></div><div class="tx" data-i18n="loading">Carregando</div></div>
 <nav id="topbar"><a class="back" href="../"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="more">Mais jogos</span></a><span class="tb-r"><button class="topinfo topsnd" id="topsnd" type="button" aria-pressed="true" data-i18n-label="sound" aria-label="Som"><svg class="sf" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="so" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button><button class="topinfo" id="topinfo" type="button" aria-haspopup="dialog" aria-controls="howto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.6" fill="currentColor"/></svg><span class="sr" data-i18n="how">Como jogar</span></button><button class="toplike" id="toplike" type="button" aria-pressed="false" data-i18n-label="like" hidden><svg class="ho" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg><svg class="hf" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4z" fill="#ff3b5c" stroke="#ff3b5c" stroke-width="2.3" stroke-linejoin="round"/></svg><span class="lc"></span></button><button class="topshare" id="topshare" type="button" data-share><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="share">Compartilhar</span></button></span></nav>
 <dialog id="howto" aria-labelledby="howto-t"><h1 id="howto-t" tabindex="-1" data-i18n="title">Plump</h1><h2 data-i18n="how">How to play</h2><ol><li data-i18n="h1">Tap the purple pipe to launch Plump.</li><li data-i18n="h2">Drag your finger (or the mouse) to rotate the level and roll Plump to the blue pipe.</li><li data-i18n="h3">Eat candies to earn stars: reaching the blue pipe gives 1 star, half of the candies gives 2 and all of them give 3. Don’t let the time run out!</li><li data-i18n="h4">Watch out for spikes, enemies and lasers. Springs, bubbles and the spike power-up help you along the way.</li></ol><p data-i18n="ab">Plump is a free physics puzzle game: 40 levels in 3 worlds. Plays in your browser on phone or computer. No download, no sign-up.</p><form method="dialog"><button class="close" data-i18n="close">Close</button></form></dialog>
 <div id="toast" role="status"></div>
@@ -309,7 +319,7 @@ html[data-cg]{--topH:env(safe-area-inset-top,0px);--adH:env(safe-area-inset-bott
   <div id="err"></div>
 </div></div>
 <div id="adbar" aria-label="Advertisement" data-i18n-label="ad"><div class="ad-slot" data-ad-slot-key="ADSENSE_SLOT_GAME"></div></div>
-<script type="module" src="game.js?v=58683428"></script>
+<script type="module" src="game.js?v=ad12a11c"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7f9a5c4a463b4b799b86c338ccb2bc99"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

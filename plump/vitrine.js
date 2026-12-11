@@ -349,7 +349,7 @@ function poeAcessorio(THREE2, no, id) {
   const a = ACESS[id];
   if (!a) return null;
   const peca = (p, key) => {
-    const m2 = new THREE2.Mesh(new THREE2.PlaneGeometry(p.t[0], p.t[1]), new THREE2.MeshBasicMaterial({ map: textura(THREE2, key, p), transparent: true, depthWrite: false, side: THREE2.DoubleSide }));
+    const m2 = new THREE2.Mesh(new THREE2.PlaneGeometry(p.t[0], p.t[1]), new THREE2.MeshBasicMaterial({ map: textura(THREE2, key, p), transparent: true, depthWrite: false, side: THREE2.DoubleSide, forceSinglePass: true }));
     m2.position.set(p.c[0], p.c[1], p.c[2]);
     m2.rotation.set(0, Math.PI, p.rot || 0);
     if (p.gira) m2.userData.gira = p.gira;
@@ -510,7 +510,7 @@ function nodeObj(id, rootId) {
 async function material(e) {
   const m = e.mat || {}, key = (m.nome || "?") + "|" + (e.vcor || "") + (e.uvframe ? "|uv" + e.id : "");
   if (G.mats[key]) return G.mats[key];
-  const mt = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const mt = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true });
   if (m.tex) {
     let t = await tex(m.tex === "textures/elementosglobais.png" ? ATLAS : EXT + m.tex);
     const ti = m.tiling || [1, 1], of = m.offset || [0, 0];
