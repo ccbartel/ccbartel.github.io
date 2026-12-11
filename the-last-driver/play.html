@@ -615,6 +615,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
    1 = preso no carro (embaixo dele) | 2 = cantos de baixo | 3 = pente ao lado da arma + setas embaixo do para-choque */
 #hudx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 #hudx[hidden] { display: none; }
+#hudx.hxin { animation: hxIn .4s ease-out; } @keyframes hxIn { from { opacity: 0; } }
 body.hudx-on:not(.setas) #nuiHud .nctl.r { visibility: hidden; }
 #hudx .hx { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: center; gap: 4px; transition: opacity .2s; }   /* 2026-11-29: sem filter drop-shadow (recalculado enquanto o HUD anda = pesava no celular dele); os icones ja tem contorno escuro */
 #hudx .hx.zero { opacity: .45; }
@@ -1164,6 +1165,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=52c475ef"></script>
+<script type="module" src="game.js?v=173d1713"></script>
 
 </body></html>
