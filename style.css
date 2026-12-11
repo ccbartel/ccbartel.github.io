@@ -442,3 +442,5 @@ header.site #bg-today .td-go,header.site #bg-today .td-done,header.site #bg-toda
 .hx-card[data-game=bumpets-party]{background:linear-gradient(135deg,#1e3f8f,#0b1736);border-color:#f7b60c}
 .hx-card[data-game=crazy-parking]{background:linear-gradient(135deg,#2c7fd8,#124a92 55%,#0b1736);border-color:#ff8a2a}
 @media (max-width:640px){.hx.hx4{grid-template-columns:1fr;gap:10px}.hx4 .hx-card{padding:10px;row-gap:6px}}
+/* fundo das laterais no PC: personagens dos jogos (2026-12-11) */
+@media (min-width:1400px){body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:calc((100vw - 1080px)/2);z-index:0;pointer-events:none;background:no-repeat center/contain}body::before{left:0;background-image:url(/assets/home/fundo_esq.webp)}body::after{right:0;background-image:url(/assets/home/fundo_dir.webp)}body>header,body>main,body>footer{position:relative;z-index:1}}
