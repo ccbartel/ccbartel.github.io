@@ -52,7 +52,7 @@
   function T(k) { var t = TX[LG] || TX.en; return t[k] || TX.en[k] || k; }
   var KCOL = {idea: "#f7b60c", crit: "#ff7a59", mate: "#36c98e", chat: "#6aa8ff"};
 
-  var css = "#topbar .back span{white-space:nowrap}@media (max-width:430px){#topbar .tb-r{gap:5px}#topbar .back{padding:0 12px 0 8px}#topbar .topshare{padding:0 10px}}@media (max-width:400px){#topbar:has(.topsnd) .back span{display:none}#topbar:has(.topsnd) .back{padding:0 9px}}" + /* com o botao do mural a barra apertou no celular (2026-11-21) */
+  var css = "#topbar .back,#topbar .topinfo,#topbar .topshare,#topbar .toplike,#bSnd,#bgw-btn{position:relative}#topbar .back::before,#topbar .topinfo::before,#topbar .topshare::before,#topbar .toplike::before,#bSnd::before,#bgw-btn::before{content:\"\";position:absolute;inset:-3px}/* area de toque 44px sem mudar o visual (2026-12-11, revisao de UI) */#topbar .back span{white-space:nowrap}@media (max-width:430px){#topbar .tb-r{gap:5px}#topbar .back{padding:0 12px 0 8px}#topbar .topshare{padding:0 10px}}@media (max-width:400px){#topbar:has(.topsnd) .back span{display:none}#topbar:has(.topsnd) .back{padding:0 9px}}" + /* com o botao do mural a barra apertou no celular (2026-11-21) */
     "#bgw-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;cursor:pointer;color:#fff;background:#ffffff14;border:1.5px solid #ffffff38}" +
     "#bgw-btn{position:relative}#bgw-btn.new::after{content:\"\";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#ff3b5c;border:2px solid #0d1430}" +
     "#bgw-btn:hover,#bgw-btn:focus-visible{background:var(--gold,#f7b60c);border-color:var(--gold,#f7b60c);color:var(--navy,#0d1430);outline:none}" +
