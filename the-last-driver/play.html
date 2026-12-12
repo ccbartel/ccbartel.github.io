@@ -297,7 +297,7 @@ html.uilock #nuiGar .gtop { z-index: 41; }   /* o contador de moedas fica aceso:
 .ncoins b { font: 700 26px/1 var(--nf); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
 .ndist { position: absolute; left: 50%; top: -2px; transform: translateX(-50%); display: grid; place-items: center; white-space: nowrap; font: 700 54px/1 var(--nf); font-variant-numeric: tabular-nums; }
 .ndist > span { grid-area: 1 / 1; }
-.nhaz { position: absolute; left: calc(50% + min(31vw, 150px) + 4px); top: calc(var(--top) + 70px); height: 30px; display: flex; align-items: center; gap: 2px; filter: drop-shadow(0 3px 0 #000c); animation: nhazP .3s ease-in-out infinite alternate; transform-origin: left center; padding: 0 8px; border-radius: 999px; background: var(--panel); border: 3px solid #ffffffd0; }   /* LOTE 4: aviso de buraco; retrato: ao lado da barra de vida, fora da pista */
+.nhaz { position: absolute; left: calc(50% + min(31vw, 150px) + 4px); top: calc(var(--top) + 70px); height: 30px; display: flex; align-items: center; gap: 2px; box-shadow: 0 3px 0 #000c; will-change: transform; animation: nhazP .3s ease-in-out infinite alternate; transform-origin: left center; padding: 0 8px; border-radius: 999px; background: var(--panel); border: 3px solid #ffffffd0; }   /* LOTE 4: aviso de buraco; retrato: ao lado da barra de vida, fora da pista */
 .nhaz[hidden] { display: none; }
 .nhaz svg { width: 32px; height: 28px; flex: none; }
 .nhaz .hdir { width: 20px; height: 20px; transition: transform .1s; }
@@ -598,7 +598,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 /* v3: juice e dica da 1a partida */
 .nfloat { position: absolute; left: 0; top: 0; display: grid; place-items: center; font: 700 30px/1 var(--nf); pointer-events: none; white-space: nowrap; }
 .nfloat > span { grid-area: 1 / 1; } .nfloat .s { color: #2a1306; -webkit-text-stroke: 6px #2a1306; } .nfloat .f { position: relative; background: linear-gradient(180deg, #fff0a0 8%, #ffc93a 52%, #f08c00 94%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ncoinfly { position: absolute; left: 0; top: 0; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 2px 0 #2a1306); } .ncoinfly svg { width: 100%; height: 100%; }
+.ncoinfly { position: absolute; left: 0; top: 0; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 2px 0 #2a1306); will-change: transform; }   /* 2026-12-12: camada propria = sombra desenhada 1x, o voo so move a camada */ .ncoinfly svg { width: 100%; height: 100%; }
 @keyframes nhintp { 0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #000a, 0 0 18px 6px #ffd23a99; } 50% { transform: scale(1.16); box-shadow: 0 4px 0 #000a, 0 0 34px 14px #ffd23aee; } }
 @keyframes nhintg { 0%, 100% { box-shadow: 0 4px 0 #000a, 0 0 18px 6px #ffd23a99; } 50% { box-shadow: 0 4px 0 #000a, 0 0 34px 14px #ffd23aee; } }
 #nui .nround.nhint { animation: nhintp .45s ease-in-out 2; outline: 5px solid #f7b60c; outline-offset: 4px; }
@@ -644,7 +644,7 @@ body.hudx-on:not(.setas) #nuiHud .nctl.r { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { #nuiTut .tarw, #nuiTut .trip { animation: none !important; } }
 #nuiTut .tstk { display: none !important; position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; scale: var(--s); border-radius: 50%; background: radial-gradient(circle, #1d171455 0%, #1d1714a8 70%); border: 4px solid #ffffffb8; box-shadow: 0 6px 0 #0006; }
 #nuiTut .tstk i { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: linear-gradient(180deg, #ffe27a 0%, #f7b60c 100%); border: 4px solid #fff; box-shadow: 0 5px 0 #000a; animation: ntutx 1.6s ease-in-out infinite; }
-#nuiTut .thand { position: absolute; width: 76px; height: auto; margin: -3px 0 0 -25px; transform-origin: 25px 3px; scale: var(--s); filter: drop-shadow(0 4px 0 #0009); }
+#nuiTut .thand { position: absolute; width: 76px; height: auto; margin: -3px 0 0 -25px; transform-origin: 25px 3px; scale: var(--s); filter: drop-shadow(0 4px 0 #0009); will-change: translate; }   /* 2026-12-12: camada propria = sombra desenhada 1x enquanto a mao anda */
 #nuiTut.s0 .thand { width: 124px; margin: -5px 0 0 -41px; transform-origin: 41px 5px; animation: ntuth 2s ease-in-out infinite; }   /* 2026-12-08 (pedido dele): mao maior, varrendo de um lado ao outro da tela */
 #nuiTut.s1 .thand, #nuiTut.s2 .thand, #nuiTut.sb .thand { animation: ntutt .9s ease-in-out infinite; }
 #nuiTut.touch .tstk, #nuiTut.touch .thand, #nuiTut.ok .tstk, #nuiTut.ok .thand { display: none; }
@@ -1058,6 +1058,7 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
         <div class="nhs"><span class="nstk" aria-hidden="true"><i></i></span><span class="nmsI npcI" data-m="mv"></span><span class="ngest side" aria-hidden="true"><img src="p/mao.png" alt=""></span><span class="ntch" data-i="hStick">Arraste para virar</span><span class="npc" data-i="hMouse">Setas para virar</span><kbd class="nkeys">← →</kbd></div>
         <div class="nhd"><div class="j"><span class="nround act"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4.5 9.5h4.5V14h6V9.5h4.5zM5 16.5h14V19H5z"/></svg></span><span class="nmsI npcI" data-m="r"></span><span class="ngest up" aria-hidden="true"><img src="p/mao.png" alt=""></span><span class="ntch" data-i="hSwipe">Deslize para cima para pular</span><span class="npc" data-i="hRmb">S para pular</span><kbd class="nkeys">S</kbd></div><div class="g"><span class="nround act"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg></span><span class="nmsI npcI" data-m="l"></span><span class="ngest tap" aria-hidden="true"><img src="p/mao.png" alt=""></span><span class="ntch" data-i="hTap">Toque na tela para atirar</span><span class="npc" data-i="hLmb">A para atirar</span><kbd class="nkeys">A</kbd></div></div>
       </div>
+      <p class="ltip" style="margin:0 auto 4px;font-size:11px;opacity:.75">Sound effects: Stable Audio 3 &mdash; Powered by Stability AI &middot; Music: ACE-Step &middot; Illustration: FLUX.2</p>   <!-- 2026-12-12 (auditoria): credito dentro do jogo (vale tambem para o CrazyGames) -->
       <p class="ltip" style="margin:0 auto;font-size:11px;opacity:.75">T-Rex: <a href="https://sketchfab.com/3d-models/ps1low-poly-t-rex-c62dba5641d14d16a5c3cd3bb878f380" target="_blank" rel="noopener" style="color:inherit">"PS1/Low Poly T-Rex"</a> &middot; Jellypack (Sketchfab) &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a></p>
       <button class="nbtn primary" id="nuiHelpOk" style="justify-content:center"><b data-i="ok">OK</b></button>
     </div>
@@ -1165,6 +1166,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=173d1713"></script>
+<script type="module" src="game.js?v=21a7fd9a"></script>
 
 </body></html>
