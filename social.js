@@ -199,7 +199,9 @@
     return br + "-" + os;
   }
   function evBase() {
-    var ref = ""; try { if (document.referrer) { var h = new URL(document.referrer).hostname.toLowerCase(); if (h && h !== location.hostname) ref = h.replace(/^www\./, "").slice(0, 80); } } catch (e) {}
+    // Origem marcada no link (?src=tiktok etc.), guardada na sessao para as paginas seguintes (2026-12-12)
+    var ref = ""; try { var sq = new URLSearchParams(location.search).get("src"); if (sq) { sq = sq.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30); if (sq) sessionStorage.setItem("bg_src", sq); } var ss = sessionStorage.getItem("bg_src"); if (ss) ref = "src:" + ss; } catch (e) {}
+    if (!ref) try { if (document.referrer) { var h = new URL(document.referrer).hostname.toLowerCase(); if (h && h !== location.hostname) ref = h.replace(/^www\./, "").slice(0, 80); } } catch (e) {}
     var mob = false; try { mob = matchMedia("(pointer:coarse)").matches; } catch (e) {}
     return {lang: String(document.documentElement.lang || "").slice(0, 2).toLowerCase(), mobile: mob, ref: ref};
   }
