@@ -21,14 +21,19 @@
     if (!arOff && fine.matches && W > H && Math.abs(W / H - 16 / 9) > 0.02) { B.on = true; if (W / H > 16 / 9) { B.w = Math.round(H * 16 / 9); B.x = Math.round((W - B.w) / 2); } else { B.h = Math.round(W * 9 / 16); B.y = Math.round((H - B.h) / 2); } } }
   try { Object.defineProperty(window, 'innerWidth', { configurable: true, get: function () { return window.GBOX.on ? window.GBOX.w : rw(); } });
         Object.defineProperty(window, 'innerHeight', { configurable: true, get: function () { return window.GBOX.on ? window.GBOX.h : rh(); } }); } catch (e) {}
-  function z() { if (off) return 1; var w = innerWidth, h = innerHeight; return w >= h ? Math.max(1, Math.min(3, h / 720)) : 1; }
+  function z() { if (off) return 1; var w = innerWidth, h = innerHeight;
+    /* 2026-12-13 (dito por ele: no celular deitado a garagem virava folha de baixo com carro pequeno; no PC 16:9 fica painel do lado): celular deitado na GARAGEM = zoom < 1
+       (altura de referencia 560 px), a largura passa de 900 e entra o mesmo layout do PC (painel a direita, carro grande a esquerda) */
+    if (window.UIZ_GAR && !fine.matches && w > h && h < 560 && w * 560 / h >= 900) return h / 560;
+    if (window.UIZ_HUD && !fine.matches && w > h && h < 480) return h / 480;   /* 2026-12-13 (dito por ele): na CORRIDA com o celular deitado o HUD ocupava meia altura; "nao precisa diminuir muito" -> ref 480 (M34: ~20% menor) */
+    return w >= h ? Math.max(1, Math.min(3, h / 720)) : 1; }
   function aplica() { box(); var k = z(), B = window.GBOX, d = document.documentElement; d.style.zoom = k === 1 ? '' : String(k); d.style.setProperty('--uiz', String(k)); window.UIZ = k;
-    d.style.setProperty('--bw', (B.w / 100 / k) + 'px'); d.style.setProperty('--bh', (B.h / 100 / k) + 'px'); d.classList.toggle('arbox', B.on);
+    d.style.setProperty('--bw', (B.w / 100 / k) + 'px'); d.style.setProperty('--bh', (B.h / 100 / k) + 'px'); d.classList.toggle('arbox', B.on); d.classList.toggle('gw', B.w / k >= 900);   /* garagem larga: largura em px DO LAYOUT (as media queries nao enxergam o zoom) */
     d.style.setProperty('--bx', (B.x / k) + 'px'); d.style.setProperty('--by', (B.y / k) + 'px'); d.style.setProperty('--bwp', (B.w / k) + 'px'); d.style.setProperty('--bhp', (B.h / k) + 'px'); }
   function css() { var ss = document.querySelectorAll('style'); for (var i = 0; i < ss.length; i++) { var st = ss[i]; if (st.dataset.uiz && st.textContent.length === +st.dataset.uiz) continue;
     st.textContent = st.textContent.replace(/(-?\d*\.?\d+)(vw|vh|vmin|vmax|dvh|svh|lvh)\b/g, function (m, n, u) { var v = u === 'vw' ? 'var(--bw)' : u === 'vmin' ? 'min(var(--bw),var(--bh))' : u === 'vmax' ? 'max(var(--bw),var(--bh))' : 'var(--bh)'; return 'calc(' + n + ' * ' + v + ')'; });
     st.dataset.uiz = String(st.textContent.length); } }
-  css(); aplica(); addEventListener('resize', aplica); document.addEventListener('DOMContentLoaded', css);   // estilos que chegam aos pedacos: refaz no fim
+  css(); aplica(); window.UIZ_APLICA = aplica; addEventListener('resize', aplica); document.addEventListener('DOMContentLoaded', css);   // estilos que chegam aos pedacos: refaz no fim
   new MutationObserver(css).observe(document.documentElement, { childList: true, subtree: true });
 })();</script>
 <style>html.arbox { background: #000; } html.arbox body { position: fixed; left: var(--bx); top: var(--by); width: var(--bwp); height: var(--bhp); overflow: hidden; transform: translateZ(0); }</style>
@@ -450,7 +455,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 .gtop { position: absolute; top: calc(var(--top) + 6px); left: 12px; right: 12px; height: 52px; display: flex; justify-content: space-between; align-items: center; }
 .gtop .nchip { pointer-events: none; }
 .gsheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 60%; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: #1d1714f2; border-top: 4px solid #ffffffd0; border-radius: 24px 24px 0 0; pointer-events: auto; }
-@media (min-width: 900px) { .gsheet { left: auto; top: calc(var(--top) + 70px); width: 440px; max-height: none; right: 12px; bottom: 12px; border: 4px solid #ffffffd0; border-radius: 24px; } }
+html.gw .gsheet { left: auto; top: calc(var(--top) + 70px); width: 440px; max-height: none; right: 12px; bottom: 12px; border: 4px solid #ffffffd0; border-radius: 24px; }   /* era @media (min-width: 900px); classe gw = largura com o zoom */
 .gtabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: none; }
 .gtab { height: 48px; border-radius: 14px; color: #fff; background: #0006; border: 3px solid #ffffff60; font: 700 17px/1 var(--nf) !important; text-transform: uppercase !important; }
 .gtab[aria-selected="true"] { color: #2a1306; background: linear-gradient(180deg, #ffe27a, #f7b60c); border-color: #fff; }
@@ -529,7 +534,7 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
   .nstrip { top: calc(var(--top) + 106px); } .ntoast { top: calc(var(--top) + 106px); width: auto; max-width: min(40vw, 420px); }
 }
 /* garagem deitada: painel a direita com ~40% da largura (max 520), sem encostar embaixo; a vista 3D e deslocada (nuiGarOffset) */
-@media (min-width: 900px) { .gsheet { width: min(40vw, 520px); bottom: auto; max-height: calc(100dvh - var(--top) - 88px); } }
+html.gw .gsheet { width: min(40vw, 520px); bottom: auto; max-height: calc(100dvh - var(--top) - 88px); box-sizing: border-box; }   /* 2026-12-13: a altura maxima inclui borda e espacamento (antes passava ~12 px da tela na aba Melhorias) */
 /* v2d: cena Unity 'Load' (ilustracao + carro 3D ficam; dica e barra em HTML) */
 #nuiLoad2 { box-sizing: border-box; position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 520px); display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; border-radius: 20px; background: #1d1714e6; border: 4px solid #ffffffd0; box-shadow: 0 6px 0 #0008; }
 #nuiLoad2 b { font: 700 18px/1 var(--nf); text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
@@ -588,9 +593,9 @@ body:not(.setas) #nuiJump { right: 12px; bottom: 139px; }
 }
 @media (min-aspect-ratio: 1/1) { .nnotes { left: max(12px, env(safe-area-inset-left, 0px)); transform: none; align-items: flex-start; width: min(40vw, 420px); top: calc(var(--top) + 106px); } #nui .nnotes .nstrip { width: 100%; } }
 #nuiGar .gvig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 44% at var(--gx, 50%) var(--gy, 30%), #0000 62%, #0009 100%); }   /* 2026-12-04 (dito por ele: escurecia o carro): area limpa maior */
-@media (min-width: 900px) { #nuiGar .gvig { background: radial-gradient(ellipse 52% 75% at var(--gx, 30%) var(--gy, 50%), #0000 62%, #0009 100%); } }
+html.gw #nuiGar .gvig { background: radial-gradient(ellipse 52% 75% at var(--gx, 30%) var(--gy, 50%), #0000 62%, #0009 100%); }
 /* v2f: garagem showroom + pulso da missao 'melhore a blindagem' */
-@media (max-width: 899px) { .gsheet { max-height: 50%; } }
+html:not(.gw) .gsheet { max-height: 50%; }
 @keyframes ngpulse { 0%, 100% { transform: scale(1); box-shadow: 0 3px 0 #000a, 0 0 0 0 #f7b60c00; } 50% { transform: scale(1.08); box-shadow: 0 3px 0 #000a, 0 0 18px 4px #f7b60caa; } }
 @keyframes ngglow { 0%, 100% { box-shadow: 0 3px 0 #000a, 0 0 0 0 #f7b60c00; } 50% { box-shadow: 0 3px 0 #000a, 0 0 18px 4px #f7b60caa; } }
 #nui .nbuy[data-pulse] { animation: ngpulse 1s ease-in-out infinite; }
@@ -767,14 +772,14 @@ html.adlock #nui button { pointer-events: none; } html.adlock #nui::after { cont
 .nadmsg { position: fixed; left: 50%; bottom: calc(18% + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 95; max-width: min(90vw, 420px); padding: 10px 18px; border-radius: 16px; background: #1d1714f0; border: 3px solid #ffffffd0; box-shadow: 0 4px 0 #000a; font: 700 18px/1.2 var(--nf); color: #fff; text-align: center; pointer-events: none; }
 .nadmsg[hidden] { display: none; }
 .gright { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; align-self: flex-start; }
-@media (min-width: 900px) { .gright { flex-direction: row-reverse; align-items: center; align-self: center; } }
+html.gw .gright { flex-direction: row-reverse; align-items: center; align-self: center; }
 .gadc { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 8px; border-radius: 20px; pointer-events: auto; font: 700 20px/1 var(--nf); color: #2a1306; background: linear-gradient(180deg, #ffe27a, #f7b60c); border: 3px solid #fff; box-shadow: 0 3px 0 #000a; }
 .gadc[hidden] { display: none; } .gadc .nvid { width: 22px; height: 22px; color: #2a1306; } .gadc .nvid path { fill: #ffe27a; } .gadc svg.c { width: 20px; height: 20px; }
 .gadc:disabled { background: #1d1714e6; color: #ffffffb0; }
 /* 2026-12-08 (dele: botao de moedas gratis 'amontoado numa capsula'; escolheu o MEDALHAO e pediu arte mais profissional): medalhao em SVG (aro com bisel, fundo escuro, reflexo), fita dobrada, selo de video */
 .adx { position: relative; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; width: 96px; height: 112px; margin: 0 16px 0 0; -webkit-tap-highlight-color: transparent; }
 #nuiGar .adx, #nuiGar .adx:hover, #nuiGar .adx:active { background: none; border: 0; box-shadow: none; padding: 0; } #nuiGar #nuiGAdC.adx { margin: 0 16px 0 0; }
-@media (min-aspect-ratio: 1/1) and (max-width: 899px) { #nuiGar .gright { flex-direction: row-reverse; align-items: flex-start; gap: 4px; } #nuiGar #nuiGAdC.adx { margin: -6px -4px -34px -18px; scale: .7; transform-origin: 50% 0; } }   /* 2026-12-08 (dele: cuidar da tela deitada): celular deitado (<900 px) tem pouca altura; medalhao menor ao lado das moedas, longe do painel de baixo */   /* a fita sai 14 px para a direita do medalhao: sem essa margem cortava na borda */
+@media (min-aspect-ratio: 1/1) { html:not(.gw) #nuiGar .gright { flex-direction: row-reverse; align-items: flex-start; gap: 4px; } html:not(.gw) #nuiGar #nuiGAdC.adx { margin: -6px -4px -34px -18px; scale: .7; transform-origin: 50% 0; } }   /* 2026-12-08 (dele: cuidar da tela deitada): celular deitado (<900 px) tem pouca altura; medalhao menor ao lado das moedas, longe do painel de baixo */   /* a fita sai 14 px para a direita do medalhao: sem essa margem cortava na borda */
 .adx[hidden] { display: none; }
 .adx > svg { position: absolute; display: block; overflow: visible; }
 .adx .adx-med { left: 0; top: 0; width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 4px 4px #000a; }   /* 2026-12-08 (checklist de peso): sem filter drop-shadow e sem animacao em loop; brilho/balanco so 3x ao aparecer */
@@ -1166,6 +1171,6 @@ html.emb #nui { --top: calc(8px + env(safe-area-inset-top, 0px)); }   /* no site
   "three/addons/": "/lib/three/0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="game.js?v=21a7fd9a"></script>
+<script type="module" src="game.js?v=9b402c2f"></script>
 
 </body></html>
